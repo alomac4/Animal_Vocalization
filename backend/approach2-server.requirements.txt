@@ -1,0 +1,3 @@
+# Approach 2 publisher validates matching vectors as well as serving the API.
+-r requirements.txt
+numpy==1.26.4

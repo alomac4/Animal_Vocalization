@@ -1,0 +1,16 @@
+{
+  "execution_platform": "Windows",
+  "selected_config": "server.approach2.local.json",
+  "wall_seconds": 62.297,
+  "real_cuda_visual": true,
+  "upscaler_enabled": false,
+  "imgsz": 640,
+  "breed_imgsz": 640,
+  "isolated_audio_and_tf": true,
+  "bark_count": 2,
+  "visual_dogs": 2,
+  "range_and_event_exports_verified": true,
+  "cleanup_verified": true,
+  "phone_tested": false,
+  "accuracy_validated": false
+}

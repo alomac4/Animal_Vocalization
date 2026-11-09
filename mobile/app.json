@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "BARK!",
-    "slug": "bark-video",
+    "name": "BARK! Approach 2",
+    "slug": "bark-approach2",
     "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,7 +11,7 @@
     },
     "android": {
       "versionCode": 4,
-      "package": "com.animalvocalization.bark",
+      "package": "com.animalvocalization.bark.approach2",
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

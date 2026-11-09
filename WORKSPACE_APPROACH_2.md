@@ -1,5 +1,16 @@
 # Approach 2: isolated audio-visual research copy
 
+## Windows build/deployment follow-up
+
+The preservation notes below describe the original transfer, not current build
+status. A separate personal-test APK, isolated server/audio/TF environments,
+explicit opt-in local config and a full model inventory have since been prepared.
+Start with `C:\Work\Classes\Animal_Vocalization_Approach2\docs\APPROACH_2_PIPELINE.md`
+and `C:\Work\Classes\Animal_Vocalization_Approach2\docs\APPROACH_2_VALIDATION.md`.
+The APK now has a distinct package ID; phone testing is still outstanding.
+The existing Approach 1 CUDA interpreter is reused without package changes;
+no unrelated-history merge or live-credential migration was performed.
+
 This folder is separate from Approach 1 at
 `C:\Work\Classes\Animal_Vocalization`.
 

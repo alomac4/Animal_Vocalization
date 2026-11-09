@@ -1,0 +1,659 @@
+{
+  "scope": "File integrity and deployment selection, not deserialization safety, model accuracy or complete Docker backup",
+  "workspace": "C:\\Work\\Classes\\Animal_Vocalization_Approach2",
+  "external_inventory_source": "C:\\Work\\Classes\\Animal_Vocalization_Approach2_Review\\docker-external-artifact-inventory.json",
+  "excluded_directories": [
+    ".audio-venv",
+    ".depth-venv",
+    ".git",
+    ".tf-venv",
+    ".venv",
+    "__pycache__",
+    "android",
+    "dist",
+    "ios",
+    "node_modules",
+    "runtime",
+    "tools"
+  ],
+  "active_weight_count": 6,
+  "local_weights": [
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\baseline-yolo12s.pt",
+      "relative_path": "backend/assets/baseline-yolo12s.pt",
+      "bytes": 19006455,
+      "sha256": "e915c2c4286e3f6f8610ef106fa3f94a7b8c19b30eccede5887e22c33ef75f58",
+      "status": "unused_baseline",
+      "role": "Original visual baseline, not selected by server"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\breed-full-best.pt",
+      "relative_path": "backend/assets/breed-full-best.pt",
+      "bytes": 19041562,
+      "sha256": "935fd470fb3694408464dd2112e23f47fee33a8a5086823ffe0ae1607c6c9247",
+      "status": "active",
+      "role": "Crop-only visual breed detector; CUDA"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\depth_pro.pt",
+      "relative_path": "backend/assets/depth_pro.pt",
+      "bytes": 1904446787,
+      "sha256": "3eb35ca68168ad3d14cb150f8947a4edf85589941661fdb2686259c80685c0ce",
+      "status": "optional_disabled",
+      "role": "Depth Pro distance estimation; distance is disabled"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\dog-openimages-aug-best.pt",
+      "relative_path": "backend/assets/dog-openimages-aug-best.pt",
+      "bytes": 18938522,
+      "sha256": "6822500a4bf2f503f4c16eb44c7475d7795bfbceb973a7af80d8f00f51ed34c8",
+      "status": "active",
+      "role": "Fine-tuned dog boxes; CUDA visual worker"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\realesr-general-x4v3.pth",
+      "relative_path": "backend/assets/realesr-general-x4v3.pth",
+      "bytes": 4885111,
+      "sha256": "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292",
+      "status": "optional_high_resolution",
+      "role": "Real-ESRGAN crop enhancement; only high-resolution preset, disabled in matching demo"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\audio\\Cnn6.pth",
+      "relative_path": "backend/assets/audio/Cnn6.pth",
+      "bytes": 23698321,
+      "sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275",
+      "status": "active",
+      "role": "Frozen PANNs 527-class AudioSet CPU proposals"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\audio\\dogspeak-full-best.pt",
+      "relative_path": "backend/assets/audio/dogspeak-full-best.pt",
+      "bytes": 107847,
+      "sha256": "bf5634a94f9f6ca6707cdae608e2a2f4627f32de464b4dcb0c96669d0d9a3fff",
+      "status": "active",
+      "role": "Five-breed full-data DogSpeak CNN; exploratory 256-D features, not dog ID"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\audio\\dogflw\\dog_face_landmarks_full.tflite",
+      "relative_path": "backend/assets/audio/dogflw/dog_face_landmarks_full.tflite",
+      "bytes": 11549008,
+      "sha256": "4036cd3d332f75be99e267b414ab74e08d4c3a2d4e123d5df7db543b995dcaca",
+      "status": "active",
+      "role": "DogFLW 46 landmarks; isolated TF CPU"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\assets\\audio\\dogflw\\dog_face_localizer.tflite",
+      "relative_path": "backend/assets/audio/dogflw/dog_face_localizer.tflite",
+      "bytes": 17268364,
+      "sha256": "bf13f179335cec6046f5f158e218d4f5ef577f04af2896dbe8afbddc1e814b9d",
+      "status": "active",
+      "role": "DogFLW face localization; isolated TF CPU"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_detection\\runs\\smoke_layout_validation\\weights\\best.pt",
+      "relative_path": "models/breed_detection/runs/smoke_layout_validation/weights/best.pt",
+      "bytes": 19102554,
+      "sha256": "b4b83d8ab597505591ec195cd953e842aeb79d17b895c65e4dde7913a4ffcc66",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_detection\\runs\\smoke_layout_validation\\weights\\last.pt",
+      "relative_path": "models/breed_detection/runs/smoke_layout_validation/weights/last.pt",
+      "bytes": 19102554,
+      "sha256": "24c26fe571f946be5d11b1318cac50901e56687e85e6fcdb18fe68f7b5d9253c",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_detection\\runs\\smoke_yolo12s_130breeds_992\\weights\\best.pt",
+      "relative_path": "models/breed_detection/runs/smoke_yolo12s_130breeds_992/weights/best.pt",
+      "bytes": 19102426,
+      "sha256": "0a34741b3f2625f9d3e5fa2bf856a0f7406aff11b50336393f565057a9cd0acd",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_detection\\runs\\smoke_yolo12s_130breeds_992\\weights\\last.pt",
+      "relative_path": "models/breed_detection/runs/smoke_yolo12s_130breeds_992/weights/last.pt",
+      "bytes": 19102426,
+      "sha256": "470c85525dc2206fb9cc3cb741518d611a65aaf26bfe2ae653f67c6796ba82d4",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_detection\\runs\\smoke_yolo12s_992\\weights\\best.pt",
+      "relative_path": "models/breed_detection/runs/smoke_yolo12s_992/weights/best.pt",
+      "bytes": 18999258,
+      "sha256": "da711f43961b86d27715cf9e34337af3977c4cd9f4618cb28373546d4fb3384f",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_detection\\runs\\smoke_yolo12s_992\\weights\\last.pt",
+      "relative_path": "models/breed_detection/runs/smoke_yolo12s_992/weights/last.pt",
+      "bytes": 18999258,
+      "sha256": "1d09df7b5bd955be8c07460e7acd550a076499a2ec9ae7fe4d79dd0b10ce303c",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\best.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/best.pt",
+      "bytes": 19041562,
+      "sha256": "935fd470fb3694408464dd2112e23f47fee33a8a5086823ffe0ae1607c6c9247",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch0.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch0.pt",
+      "bytes": 56336970,
+      "sha256": "67d9456f3607630a3a249a730441e596e65259f63620fff93e1781b932d6846b",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch10.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch10.pt",
+      "bytes": 56338762,
+      "sha256": "8f264b40ccccebe485368eb59e142d3bd6bfb0bedec2249cdd07aca9db357274",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch20.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch20.pt",
+      "bytes": 56340490,
+      "sha256": "bc1bb183162297a45be114c502c7b7482983815d9de0cda864ce01e209304b16",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch30.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch30.pt",
+      "bytes": 56342218,
+      "sha256": "cd4c25103be19b00bb8cdf37741c2b5e7c44fb791ec8542b978c0ba89df2d390",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch40.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch40.pt",
+      "bytes": 56343946,
+      "sha256": "83ef9631a76d880d0b5a14cb9f5e40eaefa1686a839d3559bbb01106ec2aee4c",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch50.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch50.pt",
+      "bytes": 56345674,
+      "sha256": "52b0ae8a960df7936dccdecb0bf23381d726c93e2d310707c0b8f1bc09968ecc",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch60.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch60.pt",
+      "bytes": 56347402,
+      "sha256": "1cd0c2ef75cc6b27d93676a1ca40914bb18cb1974cf8ca5ce66fe7f168677e7d",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch70.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch70.pt",
+      "bytes": 56349130,
+      "sha256": "b6203c25d9c673eac2d60c3e5ce82cd20616f4e9bd69d5d66ecdf86f0c224e70",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch80.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch80.pt",
+      "bytes": 56350858,
+      "sha256": "0107788def8fcf5432e8c7dffe2413b4855b29b713b0c71ca0cc7916660886e9",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch90.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/epoch90.pt",
+      "bytes": 56352586,
+      "sha256": "0ba50663de1672ee48771844ff4b693b7d2e6c2a791f19aef12f995a8e579b0b",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\breed_recognition\\yolo12s_960_full_701515_20261007_014943\\weights\\last.pt",
+      "relative_path": "models/breed_recognition/yolo12s_960_full_701515_20261007_014943/weights/last.pt",
+      "bytes": 19041562,
+      "sha256": "a466b330aed4f75842bc1e7a71651d6df3ce260186ee56e2330b570912f839ca",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s.pt",
+      "relative_path": "models/dog_recognition/yolo12s.pt",
+      "bytes": 19006455,
+      "sha256": "e915c2c4286e3f6f8610ef106fa3f94a7b8c19b30eccede5887e22c33ef75f58",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\smoke_yolo12s_960_openimages_aug_20261011_150702\\weights\\best.pt",
+      "relative_path": "models/dog_recognition/smoke_yolo12s_960_openimages_aug_20261011_150702/weights/best.pt",
+      "bytes": 18991642,
+      "sha256": "564eec18f9c966deb0347ee9d61840ef956211f09bb8d7a7dc02ac6954685c26",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\smoke_yolo12s_960_openimages_aug_20261011_150702\\weights\\last.pt",
+      "relative_path": "models/dog_recognition/smoke_yolo12s_960_openimages_aug_20261011_150702/weights/last.pt",
+      "bytes": 18991642,
+      "sha256": "65c1732276102f665d8bcbf961359c7f1bbe30070b4b030b9c41ef8e215e25d4",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\best.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/best.pt",
+      "bytes": 18938522,
+      "sha256": "6822500a4bf2f503f4c16eb44c7475d7795bfbceb973a7af80d8f00f51ed34c8",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch0.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch0.pt",
+      "bytes": 56035018,
+      "sha256": "c8ed168f5c32c2cfb8ec9926fecbb2dd58252848961f412d96c9100d29188572",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch10.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch10.pt",
+      "bytes": 56036746,
+      "sha256": "20a44dd8897a16b928b415deced188af3720fd0427ec042c38217d45ea2cfc3e",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch20.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch20.pt",
+      "bytes": 56038474,
+      "sha256": "c42e24c98f914c5e07d6c3b852f4f1963e3e0c6b0aa756cd56dacdbbbf7c606d",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch30.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch30.pt",
+      "bytes": 56040202,
+      "sha256": "ec536dfdfaf3aeae53c8e80b50a09144604f510dc2f9bae1294bff1881cd2fd8",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch40.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch40.pt",
+      "bytes": 56041930,
+      "sha256": "8199c62f586c1641c2c22684ddb12bd6febb5a7b1eaa5372706ed64d303d9b59",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch50.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch50.pt",
+      "bytes": 56043658,
+      "sha256": "bfc6e760e09ae8037d50592c9a97231fa1bb86dfaaa12a72917432b4d40762cd",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch60.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch60.pt",
+      "bytes": 56045386,
+      "sha256": "29221d5f9edf66f661c949fc8418d1e10bc729efd37b0c55ebb7810cde477abf",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch70.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch70.pt",
+      "bytes": 56047114,
+      "sha256": "9ab354ce02d3a391d7c15263ba9309fab0958d1df1c4e4cce9bed553ceb6b96a",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch80.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch80.pt",
+      "bytes": 56048842,
+      "sha256": "f68452af1eefe55b6703a6ce6cb4d4e9a6435cfae3d6c72d610e5f5f88553a5d",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\epoch90.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/epoch90.pt",
+      "bytes": 56050634,
+      "sha256": "08485d33bca09ee91e17e097bb9b4e0866e38452db1312ea1bac193ffc6d22db",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\dog_recognition\\yolo12s_960_openimages_aug_20261011_150702\\weights\\last.pt",
+      "relative_path": "models/dog_recognition/yolo12s_960_openimages_aug_20261011_150702/weights/last.pt",
+      "bytes": 18938522,
+      "sha256": "5b9cd817c925e557991dcdda0afcf5086386d7e950c3b4c2a938c6d19ad7fac0",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\pretrained\\yolo12s.pt",
+      "relative_path": "models/pretrained/yolo12s.pt",
+      "bytes": 19006455,
+      "sha256": "e915c2c4286e3f6f8610ef106fa3f94a7b8c19b30eccede5887e22c33ef75f58",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\models\\pretrained\\yolo26n.pt",
+      "relative_path": "models/pretrained/yolo26n.pt",
+      "bytes": 5544453,
+      "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\smoke_yolo12s_960_full_701515_20261007_014943\\weights\\best.pt",
+      "relative_path": "weights/smoke_yolo12s_960_full_701515_20261007_014943/weights/best.pt",
+      "bytes": 19094682,
+      "sha256": "b38d3be28e16ba76799a9ed8f9b1e640f0b15173dfc416ae24e8f0456ecc04e5",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\smoke_yolo12s_960_full_701515_20261007_014943\\weights\\last.pt",
+      "relative_path": "weights/smoke_yolo12s_960_full_701515_20261007_014943/weights/last.pt",
+      "bytes": 19094682,
+      "sha256": "03aafe117b6e88794e5025cb53f11604797c99a866c704fcc4fd14b3f121c330",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_existing_20261007_013950\\weights\\best.pt",
+      "relative_path": "weights/yolo12s_960_existing_20261007_013950/weights/best.pt",
+      "bytes": 75235907,
+      "sha256": "4005cbdc83c8e791148feba159f3828c7bcbabdf421f8e95713e4420a2b390e6",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_existing_20261007_013950\\weights\\epoch0.pt",
+      "relative_path": "weights/yolo12s_960_existing_20261007_013950/weights/epoch0.pt",
+      "bytes": 75235267,
+      "sha256": "306deb58aa77651b61648819422bb52c65531a23166eefce5de0aa73bcdbf074",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_existing_20261007_013950\\weights\\last.pt",
+      "relative_path": "weights/yolo12s_960_existing_20261007_013950/weights/last.pt",
+      "bytes": 75236291,
+      "sha256": "8937ddd5e1bbd360898ea80070e81433968f7b2c1f38d5b836e24550cdb23c20",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\best.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/best.pt",
+      "bytes": 19041562,
+      "sha256": "935fd470fb3694408464dd2112e23f47fee33a8a5086823ffe0ae1607c6c9247",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch0.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch0.pt",
+      "bytes": 56336970,
+      "sha256": "67d9456f3607630a3a249a730441e596e65259f63620fff93e1781b932d6846b",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch10.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch10.pt",
+      "bytes": 56338762,
+      "sha256": "8f264b40ccccebe485368eb59e142d3bd6bfb0bedec2249cdd07aca9db357274",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch20.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch20.pt",
+      "bytes": 56340490,
+      "sha256": "bc1bb183162297a45be114c502c7b7482983815d9de0cda864ce01e209304b16",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch30.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch30.pt",
+      "bytes": 56342218,
+      "sha256": "cd4c25103be19b00bb8cdf37741c2b5e7c44fb791ec8542b978c0ba89df2d390",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch40.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch40.pt",
+      "bytes": 56343946,
+      "sha256": "83ef9631a76d880d0b5a14cb9f5e40eaefa1686a839d3559bbb01106ec2aee4c",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch50.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch50.pt",
+      "bytes": 56345674,
+      "sha256": "52b0ae8a960df7936dccdecb0bf23381d726c93e2d310707c0b8f1bc09968ecc",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch60.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch60.pt",
+      "bytes": 56347402,
+      "sha256": "1cd0c2ef75cc6b27d93676a1ca40914bb18cb1974cf8ca5ce66fe7f168677e7d",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch70.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch70.pt",
+      "bytes": 56349130,
+      "sha256": "b6203c25d9c673eac2d60c3e5ce82cd20616f4e9bd69d5d66ecdf86f0c224e70",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch80.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch80.pt",
+      "bytes": 56350858,
+      "sha256": "0107788def8fcf5432e8c7dffe2413b4855b29b713b0c71ca0cc7916660886e9",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\epoch90.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/epoch90.pt",
+      "bytes": 56352586,
+      "sha256": "0ba50663de1672ee48771844ff4b693b7d2e6c2a791f19aef12f995a8e579b0b",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    },
+    {
+      "path": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\weights\\yolo12s_960_full_701515_20261007_014943\\weights\\last.pt",
+      "relative_path": "weights/yolo12s_960_full_701515_20261007_014943/weights/last.pt",
+      "bytes": 19041562,
+      "sha256": "a466b330aed4f75842bc1e7a71651d6df3ce260186ee56e2330b570912f839ca",
+      "status": "not_selected",
+      "role": "Preserved base/research weight; not selected by deployed config"
+    }
+  ],
+  "configuration_references": [
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\audio-visual.matching.example.json",
+      "field": "checkpoint",
+      "value": "C:/REPLACE_WITH_AUDIO_MODEL_FOLDER/Cnn6.pth",
+      "declared_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\audio-visual.matching.example.json",
+      "field": "bark_matching.checkpoint",
+      "value": "C:/REPLACE_WITH_AUDIO_MODEL_FOLDER/dogspeak-full-best.pt",
+      "declared_sha256": "bf5634a94f9f6ca6707cdae608e2a2f4627f32de464b4dcb0c96669d0d9a3fff"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\audio-visual.panns.example.json",
+      "field": "checkpoint",
+      "value": "C:/REPLACE_WITH_AUDIO_MODEL_FOLDER/Cnn6.pth",
+      "declared_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\server.sandbox.example.json",
+      "field": "weights",
+      "value": "/workspace/Animal_Vocalization/backend/assets/dog-openimages-aug-best.pt",
+      "declared_sha256": null
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\backend\\server.sandbox.example.json",
+      "field": "breed_weights",
+      "value": "/workspace/Animal_Vocalization/backend/assets/breed-full-best.pt",
+      "declared_sha256": null
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\configs\\audio_visual.m1.panns.json",
+      "field": "checkpoint",
+      "value": "/workspace/av_m1_artifacts/panns/Cnn6.pth",
+      "declared_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\configs\\audio_visual.m1.sed.chunked.json",
+      "field": "checkpoint",
+      "value": "/workspace/av_m1_artifacts/panns/Cnn14_DecisionLevelMax.pth",
+      "declared_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\configs\\audio_visual.m1.sed.json",
+      "field": "checkpoint",
+      "value": "/workspace/av_m1_artifacts/panns/Cnn14_DecisionLevelMax.pth",
+      "declared_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\configs\\audio_visual.m1.yamnet.json",
+      "field": "checkpoint",
+      "value": "/workspace/av_m1_artifacts/yamnet/yamnet.h5",
+      "declared_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744"
+    },
+    {
+      "config": "C:\\Work\\Classes\\Animal_Vocalization_Approach2\\configs\\audio_visual.m2.visual_encoder.json",
+      "field": "checkpoint",
+      "value": "/workspace/av_m2_artifacts/mobilenet_v3_small.pth",
+      "declared_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f"
+    }
+  ],
+  "docker_inventory_weights": [
+    {
+      "path": "/workspace/av_m2_artifacts/mobilenet_v3_small.pth",
+      "bytes": 10306551,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/uta_breed_full_artifacts/best.pt",
+      "bytes": 107847,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m1_artifacts/panns/Cnn14_DecisionLevelMax.pth",
+      "bytes": 327428481,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m1_artifacts/panns/Cnn6.pth",
+      "bytes": 23698321,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m1_artifacts/yamnet/yamnet.h5",
+      "bytes": 15296092,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m1_artifacts/event-head-v1/weights.npz",
+      "bytes": 161690,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m3_artifacts/dogflw/dog_face_localizer.tflite",
+      "bytes": 17268364,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m3_artifacts/dogflw/dog_face_landmarks_full.tflite",
+      "bytes": 11549008,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/av_m3_artifacts/avatar-active-barker-head-100epochs/head.npz",
+      "bytes": 19487,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/bark_matching_demo/review-bundle/models/Cnn6.pth",
+      "bytes": 23698321,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/bark_matching_demo/review-bundle/models/dogspeak-full-best.pt",
+      "bytes": 107847,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/bark_matching_demo/review-bundle/models/dogflw/dog_face_localizer.tflite",
+      "bytes": 17268364,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/bark_matching_demo/review-bundle/models/dogflw/dog_face_landmarks_full.tflite",
+      "bytes": 11549008,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    },
+    {
+      "path": "/workspace/uta_breed_artifacts/best.pt",
+      "bytes": 107847,
+      "locally_verified_sha256": null,
+      "status": "Docker inventory only; may duplicate a transferred local file"
+    }
+  ],
+  "deployed_preset": "640-input matching demo; six active weights, Real-ESRGAN retained for high-resolution preset"
+}

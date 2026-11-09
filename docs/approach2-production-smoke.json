@@ -1,0 +1,20 @@
+{
+  "execution_platform": "Windows",
+  "selected_config": "server.approach2.local.json",
+  "visual_status": "ready",
+  "audio_visual_status": "ready",
+  "matching_status": "unavailable",
+  "real_cuda_visual": true,
+  "upscaler_enabled": true,
+  "imgsz": 1536,
+  "breed_imgsz": 960,
+  "visual_worker_seconds": 26.7933,
+  "isolated_audio_and_tf_configured": true,
+  "bark_count": 2,
+  "visual_dogs": 2,
+  "range_and_event_exports_verified": true,
+  "cleanup_verified": true,
+  "phone_tested": false,
+  "accuracy_validated": false,
+  "limitation": "1536/upscaled selected preset preserved video and bark proposals, but individual matching was unavailable on this clip; cause not exposed in sanitized public result. The separate 640-input real-model smoke completed matching with no suggestions."
+}

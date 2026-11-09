@@ -201,7 +201,12 @@ def _source_digest(source, *, cancel=None, max_bytes=256 * 1024 * 1024):
                 raise MediaError('Input exceeds regular-file budget')
             digest.update(chunk)
         after = os.fstat(handle.fileno())
-    fingerprint = lambda st: (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+    # CPython 3.12 on Windows reports different ctime semantics in stat/fstat
+    # (creation time vs. metadata-change time). Compare creation time there;
+    # retain POSIX ctime elsewhere, alongside inode, size, mtime and full hash.
+    def fingerprint(st):
+        metadata_time = st.st_birthtime_ns if os.name == 'nt' else st.st_ctime_ns
+        return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, metadata_time)
     if fingerprint(before) != fingerprint(after) or fingerprint(after) != fingerprint(source.stat()):
         raise MediaError('Input changed during media processing')
     return digest.hexdigest(), fingerprint(after)
@@ -306,7 +311,7 @@ def inspect_media(source, *, ffprobe='ffprobe', cancel=None, timeout=30,
             if stream is None:
                 continue
             frames_command = [*common, '-select_streams', str(stream['index']), '-show_frames',
-                '-show_entries', 'frame=media_type,stream_index,pts,best_effort_timestamp,pkt_duration,nb_samples',
+                '-show_entries', 'frame=media_type,stream_index,pts,best_effort_timestamp,pkt_duration,duration,nb_samples',
                 '-of', 'json', str(source)]
             frames = json.loads(probe(frames_command)).get('frames', [])
             if any(frame['stream_index'] != stream['index'] for frame in frames):
@@ -336,7 +341,9 @@ def inspect_media(source, *, ffprobe='ffprobe', cancel=None, timeout=30,
                 expected_audio_time = audio_time + Fraction(count, int(audio['sample_rate']))
             if video and frame['stream_index'] == video['index']:
                 # Do not silently substitute nominal FPS or best-effort timestamps.
-                video_frames.append((int(frame['pts']), frame.get('pkt_duration')))
+                # Recent FFprobe exposes decoded frame duration as `duration`.
+                # Retain the legacy field without guessing a nominal frame rate.
+                video_frames.append((int(frame['pts']), frame.get('pkt_duration', frame.get('duration'))))
         table = []
         if video:
             base = seconds(video['time_base'])

@@ -26,3 +26,8 @@ mobile/android/
 mobile/ios/
 mobile/.env
 *.local.json
+backend/.audio-venv/
+backend/.tf-venv/
+backend/tools/
+backend/assets/audio/
+backend/*.local.py

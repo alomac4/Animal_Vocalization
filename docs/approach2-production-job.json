@@ -1,0 +1,120 @@
+{
+  "id": "fff97baabbac433ea89ee88e7bbd1d36",
+  "status": "ready",
+  "progress": 1.0,
+  "error": null,
+  "detection_count": 642,
+  "breed_crop_count": 642,
+  "breed_labeled_count": 530,
+  "tracked_dog_count": 2,
+  "breed_labeled_track_count": 2,
+  "consensus_labeled_count": 595,
+  "rendered_frames": 301,
+  "frames": 301,
+  "expires_at": 1794196487.6084657,
+  "performance": {
+    "dog_seconds": 7.0495,
+    "upscale_seconds": 12.7511,
+    "breed_seconds": 5.6448,
+    "decode_seconds": 0.0942,
+    "draw_encode_seconds": 0.302,
+    "tracking_seconds": 0.4418,
+    "render_decode_seconds": 0.0721,
+    "depth_seconds": 0.0,
+    "depth_load_seconds": 0.0,
+    "total_seconds": 26.7933,
+    "video_seconds": 10.0434,
+    "frames": 301,
+    "tracked_dog_count": 2,
+    "breed_labeled_track_count": 2,
+    "confirmed_tracklet_count": 2,
+    "linked_tracklet_count": 0,
+    "dog_batch": 1,
+    "breed_batch": 4,
+    "upscaler_batch": 8,
+    "candidate_track_count": 2,
+    "tracker_backend": "ocsort",
+    "distance_estimated_boxes": 0,
+    "distance_unavailable_boxes": 0,
+    "depth_frames": 0,
+    "depth_peak_allocated_mib": 0,
+    "recovered_track_count": 0,
+    "presence_rejected_identities": 0,
+    "presence_rejected_tracklets": 0,
+    "presence_minimum_frames": 90,
+    "discarded_candidate_track_count": 0,
+    "consensus_labeled_count": 595,
+    "neural_upscaled_crops": 642,
+    "upscaler_bypassed_crops": 0,
+    "upscaler_tiles": 2127,
+    "upscaler_model_calls": 2087,
+    "upscaler_host_transfers": 642,
+    "upscaler_host_bytes": 1906646208
+  },
+  "dog_statistics": [
+    {
+      "dog_id": 1,
+      "name": "Dog #1",
+      "breed": "Siberian husky",
+      "votes": 232,
+      "known_votes": 242,
+      "observed_frames": 294
+    },
+    {
+      "dog_id": 2,
+      "name": "Dog #2",
+      "breed": "Labrador retriever",
+      "votes": 262,
+      "known_votes": 281,
+      "observed_frames": 301
+    }
+  ],
+  "distance_estimation": null,
+  "video_path": "/jobs/fff97baabbac433ea89ee88e7bbd1d36/video",
+  "audio_visual": {
+    "status": "ready",
+    "experimental": true,
+    "calibration_status": "uncalibrated",
+    "identity_status": "not_run",
+    "event_count": 3,
+    "exports": {
+      "jsonl": "/jobs/fff97baabbac433ea89ee88e7bbd1d36/audio-visual/jsonl",
+      "csv": "/jobs/fff97baabbac433ea89ee88e7bbd1d36/audio-visual/csv"
+    },
+    "error": null,
+    "bark_analysis": {
+      "status": "ready",
+      "audio_status": "present",
+      "bark_count": 2,
+      "events": [
+        {
+          "start_seconds": 0.0,
+          "end_seconds": 1.0,
+          "source_status": "unknown",
+          "seek_seconds": 0.0
+        },
+        {
+          "start_seconds": 1.5,
+          "end_seconds": 10.0,
+          "source_status": "unknown",
+          "seek_seconds": 1.5
+        }
+      ],
+      "events_truncated": false,
+      "analyzed_duration_seconds": 10.0,
+      "timeline_duration_seconds": 10.043366666666667,
+      "audio_stream_index": 1,
+      "source_status": "unknown",
+      "calibration_status": "uncalibrated",
+      "boundary_status": "coarse_model_window",
+      "timestamp_reference": "original_video_start",
+      "timing_status": "container_clock_only",
+      "physical_alignment_verified": false,
+      "seek_target": "original_video",
+      "seek_status": "available",
+      "matching_status": "unavailable",
+      "profile_scope": "this_video_only",
+      "automatic_enrollment_enabled": false
+    }
+  }
+}
