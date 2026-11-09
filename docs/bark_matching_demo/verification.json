@@ -1,0 +1,32 @@
+{
+  "backend": {
+    "tests": 497,
+    "optional_skips": 4,
+    "exit_code": 0
+  },
+  "root": {
+    "tests": 118,
+    "exit_code": 0
+  },
+  "mobile": {
+    "tests": 36,
+    "typecheck": true
+  },
+  "focused": {
+    "tests": 12,
+    "exit_code": 0
+  },
+  "android_js_export": true,
+  "native_prebuild": true,
+  "native_apk_built": false,
+  "native_failure": "Required Gradle plugin resolution blocked; proxy CONNECT403 on SDK/Maven/plugin endpoints",
+  "lint": "Missing npm lint script; not installed",
+  "host_server_activated": false,
+  "source_attribution_accuracy": null,
+  "serving_embedding_training_cache_cosine": 0.9999999403953552,
+  "owner_build_download_approval": true,
+  "jdk_version": "21.0.13+9",
+  "gradle_version": "9.3.1",
+  "sdk_installed": false,
+  "sdk_license_command_executed": false
+}

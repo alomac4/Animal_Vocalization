@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0",
+  "purpose": "provisional_landmark_deformation_control_not_aperture",
+  "source_sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+  "preparation_sha256": "0a75494c4daaa3c641bc2e16147b478ac917b2275b50678aba1a2d5499589977",
+  "face_report_sha256": [
+    "4ec6edbddfa7a0ad14a07f12cad9e5db943374bcb6752b204dd5f9facfe667db",
+    "c4c61db9c5a415e6f88ee3ac4a820fd72e326b4fc21a5703ff085fe268438353"
+  ],
+  "landmark_model_sha256": "4036cd3d332f75be99e267b414ab74e08d4c3a2d4e123d5df7db543b995dcaca",
+  "source_video_interval_seconds": [
+    "79079/15000",
+    "103103/15000"
+  ],
+  "available_pairs": 187,
+  "reason_counts": {
+    "predicted_deformation_not_anatomical_aperture": 187,
+    "landmark_quality_unavailable": 90,
+    "nonmouth_translation_exceeds_budget": 2,
+    "nonmouth_scale_exceeds_budget": 2,
+    "reflection_in_nonmouth_fit": 1
+  },
+  "wall_seconds": {
+    "geometry": 0.02534021099563688,
+    "controls": 0.08616138799698092,
+    "total": 0.1269515569874784
+  },
+  "mouth_aperture": null,
+  "mouth_open_status": "not_inferred",
+  "assigned_source_tracklet_id": null,
+  "trusted_enrollment_enabled": false,
+  "limitations": [
+    "All46coordinates are model predictions; hidden landmarks may be estimated, not observed.",
+    "Region35..45 is a publisher coarse grouping, not verified upper/lower lip pairs.",
+    "Normalized geometric deformation is not pixel MAD or calibrated confidence.",
+    "No source labels, attribution accuracy, winning lag/track or sequence-model training."
+  ],
+  "original_full_report_sha256": "45004196801fdaded1f7c20c971542a03bc4073ecd8f51f345c029483047c5ef",
+  "controls": [
+    {
+      "tracklet_id": "ocsort_1",
+      "available_pairs": 47,
+      "fixed_zero_correction_primary": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": 0.022324450158106142,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "global": {
+          "correlation": 0.2026658365662903,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": -0.08678343044819656,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        }
+      },
+      "shuffled_audio": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": -0.06907911709061172,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "global": {
+          "correlation": -0.07369893650219499,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": -0.03012395283667194,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        }
+      },
+      "physical_alignment_verified": false
+    },
+    {
+      "tracklet_id": "ocsort_2",
+      "available_pairs": 47,
+      "fixed_zero_correction_primary": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": 0.43091263624269355,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "global": {
+          "correlation": 0.17823817409019602,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": 0.2672821144181694,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        }
+      },
+      "shuffled_audio": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": -0.1854955460434387,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "global": {
+          "correlation": -0.21998549663621986,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": 0.1087196559877302,
+          "paired_points": 77,
+          "coverage_fraction": 0.9506172839506173,
+          "status": "available"
+        }
+      },
+      "physical_alignment_verified": false
+    },
+    {
+      "tracklet_id": "ocsort_3",
+      "available_pairs": 38,
+      "fixed_zero_correction_primary": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": -0.11322045443210081,
+          "paired_points": 53,
+          "coverage_fraction": 0.654320987654321,
+          "status": "available"
+        },
+        "global": {
+          "correlation": -0.09755990418184261,
+          "paired_points": 53,
+          "coverage_fraction": 0.654320987654321,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": -0.01533369262174266,
+          "paired_points": 53,
+          "coverage_fraction": 0.654320987654321,
+          "status": "available"
+        }
+      },
+      "shuffled_audio": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": 0.18148677454803672,
+          "paired_points": 53,
+          "coverage_fraction": 0.654320987654321,
+          "status": "available"
+        },
+        "global": {
+          "correlation": 0.3405544170505139,
+          "paired_points": 53,
+          "coverage_fraction": 0.654320987654321,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": -0.20258570105049412,
+          "paired_points": 53,
+          "coverage_fraction": 0.654320987654321,
+          "status": "available"
+        }
+      },
+      "physical_alignment_verified": false
+    },
+    {
+      "tracklet_id": "ocsort_4",
+      "available_pairs": 14,
+      "fixed_zero_correction_primary": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": -0.3214970737567822,
+          "paired_points": 20,
+          "coverage_fraction": 0.24691358024691357,
+          "status": "available"
+        },
+        "global": {
+          "correlation": -0.31715954419287373,
+          "paired_points": 20,
+          "coverage_fraction": 0.24691358024691357,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": -0.25863885091332883,
+          "paired_points": 20,
+          "coverage_fraction": 0.24691358024691357,
+          "status": "available"
+        }
+      },
+      "shuffled_audio": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": -0.12135058466924992,
+          "paired_points": 20,
+          "coverage_fraction": 0.24691358024691357,
+          "status": "available"
+        },
+        "global": {
+          "correlation": -0.1077683265104336,
+          "paired_points": 20,
+          "coverage_fraction": 0.24691358024691357,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": -0.11699323437526701,
+          "paired_points": 20,
+          "coverage_fraction": 0.24691358024691357,
+          "status": "available"
+        }
+      },
+      "physical_alignment_verified": false
+    },
+    {
+      "tracklet_id": "ocsort_5",
+      "available_pairs": 36,
+      "fixed_zero_correction_primary": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": 0.047457661832832274,
+          "paired_points": 58,
+          "coverage_fraction": 0.7160493827160493,
+          "status": "available"
+        },
+        "global": {
+          "correlation": -0.003993572779925562,
+          "paired_points": 58,
+          "coverage_fraction": 0.7160493827160493,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": 0.047371636869309924,
+          "paired_points": 58,
+          "coverage_fraction": 0.7160493827160493,
+          "status": "available"
+        }
+      },
+      "shuffled_audio": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": 0.18261947564301306,
+          "paired_points": 58,
+          "coverage_fraction": 0.7160493827160493,
+          "status": "available"
+        },
+        "global": {
+          "correlation": 0.11995902928502285,
+          "paired_points": 58,
+          "coverage_fraction": 0.7160493827160493,
+          "status": "available"
+        },
+        "compensated": {
+          "correlation": 0.021508425582786428,
+          "paired_points": 58,
+          "coverage_fraction": 0.7160493827160493,
+          "status": "available"
+        }
+      },
+      "physical_alignment_verified": false
+    },
+    {
+      "tracklet_id": "ocsort_7",
+      "available_pairs": 5,
+      "fixed_zero_correction_primary": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": null,
+          "paired_points": 3,
+          "coverage_fraction": 0.037037037037037035,
+          "status": "insufficient_paired_evidence"
+        },
+        "global": {
+          "correlation": null,
+          "paired_points": 3,
+          "coverage_fraction": 0.037037037037037035,
+          "status": "insufficient_paired_evidence"
+        },
+        "compensated": {
+          "correlation": null,
+          "paired_points": 3,
+          "coverage_fraction": 0.037037037037037035,
+          "status": "insufficient_paired_evidence"
+        }
+      },
+      "shuffled_audio": {
+        "lag_seconds": "0",
+        "local": {
+          "correlation": null,
+          "paired_points": 3,
+          "coverage_fraction": 0.037037037037037035,
+          "status": "insufficient_paired_evidence"
+        },
+        "global": {
+          "correlation": null,
+          "paired_points": 3,
+          "coverage_fraction": 0.037037037037037035,
+          "status": "insufficient_paired_evidence"
+        },
+        "compensated": {
+          "correlation": null,
+          "paired_points": 3,
+          "coverage_fraction": 0.037037037037037035,
+          "status": "insufficient_paired_evidence"
+        }
+      },
+      "physical_alignment_verified": false
+    }
+  ]
+}

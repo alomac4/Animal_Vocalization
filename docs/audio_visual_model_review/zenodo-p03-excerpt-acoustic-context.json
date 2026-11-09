@@ -1,0 +1,247 @@
+{
+  "purpose": "expert acoustic event context on measured embedded soundtrack; not visible source labels",
+  "participant": "P-03",
+  "session": "P-03-S-P_1",
+  "annotation_member": "04 Annotations/SecondLayer/P-03-S-P_1.Table",
+  "annotation_member_sha256": "4a26809627074bd0d4a60a66928cdb3b32e3554bab885e043011803a3b23b04b",
+  "parent_video_sha256": "edc7b80cec984963cf096a6449946bf89d2145b55e3cc29842fc1f8659ed4c1b",
+  "session_audio_sha256": "ebad3e5d1e9aecc966aa3d9e8a224dfbd771714c7be553665424df53df8f0eec",
+  "parent_excerpt_interval_seconds": [
+    "50",
+    "60"
+  ],
+  "measured_embedded_offset_seconds": "46.35",
+  "mapping_grid_seconds": ".01",
+  "physical_av_offset_verified": false,
+  "visible_source_ground_truth": false,
+  "events": [
+    {
+      "annotation_row_index": 0,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "0.982423",
+        "3.819012"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "47332423/1000000",
+        "12542253/250000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "0",
+        "42253/250000"
+      ],
+      "clipped_to_excerpt": true,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 2,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "4.757629",
+        "5.229990"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "51107629/1000000",
+        "5157999/100000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "1107629/1000000",
+        "157999/100000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 3,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "6.326572",
+        "7.073157"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "13169143/250000",
+        "53423157/1000000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "669143/250000",
+        "3423157/1000000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 4,
+      "tier": "calls",
+      "label": "Grunt",
+      "session_interval_seconds": [
+        "7.073157",
+        "7.603722"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "53423157/1000000",
+        "26976861/500000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "3423157/1000000",
+        "1976861/500000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 5,
+      "tier": "calls",
+      "label": "Bark/yelp",
+      "session_interval_seconds": [
+        "7.758774",
+        "8.074143"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "27054387/500000",
+        "54424143/1000000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "2054387/500000",
+        "4424143/1000000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 6,
+      "tier": "calls",
+      "label": "Grunt",
+      "session_interval_seconds": [
+        "8.171581",
+        "8.391946"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "54521581/1000000",
+        "27370973/500000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "4521581/1000000",
+        "2370973/500000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 7,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "8.838408",
+        "9.109143"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "6898551/125000",
+        "55459143/1000000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "648551/125000",
+        "5459143/1000000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 8,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "10.045361",
+        "10.295608"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "56395361/1000000",
+        "7080701/125000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "6395361/1000000",
+        "830701/125000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 9,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "11.796826",
+        "12.142195"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "29073413/500000",
+        "11698439/200000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "4073413/500000",
+        "1698439/200000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 10,
+      "tier": "calls",
+      "label": "Grunt",
+      "session_interval_seconds": [
+        "12.456945",
+        "12.667566"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "11761389/200000",
+        "29508783/500000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "1761389/200000",
+        "4508783/500000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 11,
+      "tier": "calls",
+      "label": "Pant",
+      "session_interval_seconds": [
+        "12.667566",
+        "12.809696"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "29508783/500000",
+        "3697481/62500"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "4508783/500000",
+        "572481/62500"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    },
+    {
+      "annotation_row_index": 12,
+      "tier": "calls",
+      "label": "Bark/yelp",
+      "session_interval_seconds": [
+        "12.809696",
+        "13.134089"
+      ],
+      "parent_embedded_audio_interval_seconds": [
+        "3697481/62500",
+        "59484089/1000000"
+      ],
+      "derived_excerpt_interval_seconds": [
+        "572481/62500",
+        "9484089/1000000"
+      ],
+      "clipped_to_excerpt": false,
+      "assigned_source_tracklet_id": null
+    }
+  ]
+}

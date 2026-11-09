@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "experiment": "oracle_reference_boxes_tracker_only",
+  "tracker_fps": 30,
+  "category": "koi",
+  "split": "test"
+}

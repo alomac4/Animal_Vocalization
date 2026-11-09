@@ -1,0 +1,1916 @@
+{
+  "schema_version": "1.0",
+  "dataset": "DESED_public_eval",
+  "dataset_version": "10.5281/zenodo.4560759",
+  "dataset_license": "CC-BY-4.0",
+  "source_license_scope": "All selected original recordings marked Creative Commons Attribution license (reuse allowed) in upstream license_public_eval.tsv; uploader attribution retained.",
+  "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+  "split_id": "desed-public-eval-20clip-dogcat-strong-pilot-v1",
+  "annotation_semantics": "Dataset-provided strong temporal labels for dog/cat within 10 target-class DESED inventory; completeness does not establish absence of unannotated species.",
+  "selection": "First8 dog, first4 cat without dog, first8 neither dog nor cat in pinned mirror manifest order, each with a distinct YouTube group and verified CC attribution. Test only; no threshold fitting.",
+  "training_overlap": "Unknown overlap with pretrained AudioSet models; not proof of independent generalization.",
+  "downloaded_audio_bytes": 33869680,
+  "official_metadata_url": "https://raw.githubusercontent.com/turpaultn/DESED/0686178dd218b431ef1606e5a2139df7c543b07b/data/real/metadata/eval/public.tsv",
+  "official_metadata_sha256": "da3f978674311b6a7a86224a58ebab9e45d66c1d0b32ad3bd6c126cb4af76f5d",
+  "license_tsv_sha256": "e66443fa46386f4b561fcbd7724b6fa361d386c962c87640fcc10335c21608a1",
+  "recordings": [
+    {
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "source": "local_audio/HTVUJA1_yss_31_41.wav",
+      "filename": "HTVUJA1_yss_31_41.wav",
+      "source_sha256": "b92d47e80e5368a97157de6d4ac6f41ac1e8e9a8d63f475fd484005e56df6bdf",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:HTVUJA1_yss"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 1,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_39007610ca699923bee5aabf",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 71662,
+          "end_sample": 112191,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.625",
+          "original_offset_seconds": "2.544"
+        },
+        {
+          "event_id": "ref_b906db111dae236ce03c9456",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 158451,
+          "end_sample": 170667,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "3.593",
+          "original_offset_seconds": "3.870"
+        },
+        {
+          "event_id": "ref_4205a7f6eca1f07c5e3397f2",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 228217,
+          "end_sample": 254898,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "5.175",
+          "original_offset_seconds": "5.780"
+        },
+        {
+          "event_id": "ref_a730478b8b51736835f726e2",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 387947,
+          "end_sample": 441000,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "8.797",
+          "original_offset_seconds": "10.000"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "HTVUJA1_yss_31_41.wav",
+          "onset": "1.625",
+          "offset": "2.544",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "HTVUJA1_yss_31_41.wav",
+          "onset": "3.593",
+          "offset": "3.870",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "HTVUJA1_yss_31_41.wav",
+          "onset": "5.175",
+          "offset": "5.780",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "HTVUJA1_yss_31_41.wav",
+          "onset": "8.797",
+          "offset": "10.000",
+          "event_label": "Dog"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "HTVUJA1_yss_31_41.wav",
+        "uploader": "Weldon Sams",
+        "uploader_id": "UC7LEsfqsunwJ3VAog0JrgNA",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 22445568,
+        "range_bytes": 882044,
+        "source_sha256": "b92d47e80e5368a97157de6d4ac6f41ac1e8e9a8d63f475fd484005e56df6bdf",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/HTVUJA1_yss_31_41.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_8c2a67d90e20b45c5bffdf4f",
+      "source": "local_audio/6nh51gqR47k_1970_1980.wav",
+      "filename": "6nh51gqR47k_1970_1980.wav",
+      "source_sha256": "8c2a67d90e20b45c5bffdf4fefd9fd35b988713cb9b99b26c85fbe324c677bb6",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:6nh51gqR47k"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_ede2e236cee7b83ee85335e1",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 0,
+          "end_sample": 38588,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "0.000",
+          "original_offset_seconds": "0.875"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "0.000",
+          "offset": "9.996",
+          "event_label": "Frying"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "0.000",
+          "offset": "0.875",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "1.569",
+          "offset": "2.121",
+          "event_label": "Dishes"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "1.569",
+          "offset": "2.755",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "2.386",
+          "offset": "2.636",
+          "event_label": "Dishes"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "3.827",
+          "offset": "4.147",
+          "event_label": "Dishes"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "5.299",
+          "offset": "7.362",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "6nh51gqR47k_1970_1980.wav",
+          "onset": "7.697",
+          "offset": "9.118",
+          "event_label": "Speech"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "6nh51gqR47k_1970_1980.wav",
+        "uploader": "MIKE & NAMI plus",
+        "uploader_id": "namiiness",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 64876032,
+        "range_bytes": 1764044,
+        "source_sha256": "8c2a67d90e20b45c5bffdf4fefd9fd35b988713cb9b99b26c85fbe324c677bb6",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/6nh51gqR47k_1970_1980.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_a7b1bee2a465413e02f24d93",
+      "source": "local_audio/-EIf0pkjwm8_22_32.wav",
+      "filename": "-EIf0pkjwm8_22_32.wav",
+      "source_sha256": "a7b1bee2a465413e02f24d93c292a46a1fb6b9499227323998a3a70c77f301e4",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:-EIf0pkjwm8"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_dfab2787b6dbfa0310f42e8b",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 108794,
+          "end_sample": 119820,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "2.467",
+          "original_offset_seconds": "2.717"
+        },
+        {
+          "event_id": "ref_876b56417056a0289604782c",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 327574,
+          "end_sample": 338600,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.428",
+          "original_offset_seconds": "7.678"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "-EIf0pkjwm8_22_32.wav",
+          "onset": "2.004",
+          "offset": "4.934",
+          "event_label": "Alarm_bell_ringing"
+        },
+        {
+          "filename": "-EIf0pkjwm8_22_32.wav",
+          "onset": "2.467",
+          "offset": "2.717",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "-EIf0pkjwm8_22_32.wav",
+          "onset": "7.413",
+          "offset": "10.000",
+          "event_label": "Alarm_bell_ringing"
+        },
+        {
+          "filename": "-EIf0pkjwm8_22_32.wav",
+          "onset": "7.428",
+          "offset": "7.678",
+          "event_label": "Dog"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "-EIf0pkjwm8_22_32.wav",
+        "uploader": "Michael Nichols",
+        "uploader_id": "MichaelandIggy",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 71946752,
+        "range_bytes": 1764044,
+        "source_sha256": "a7b1bee2a465413e02f24d93c292a46a1fb6b9499227323998a3a70c77f301e4",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/-EIf0pkjwm8_22_32.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "source": "local_audio/QsnRCPlG2WI_7_17.wav",
+      "filename": "QsnRCPlG2WI_7_17.wav",
+      "source_sha256": "b07fbedf791363ce5fea1752d762ecfb222f3be3fb41ef3a972139786c1c8209",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:QsnRCPlG2WI"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_98ad88f7ea7c7b4d27944971",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 0,
+          "end_sample": 41807,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "0.000",
+          "original_offset_seconds": "0.948"
+        },
+        {
+          "event_id": "ref_9da61c5fe6cbd43fc1113d84",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 52390,
+          "end_sample": 63416,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.188",
+          "original_offset_seconds": "1.438"
+        },
+        {
+          "event_id": "ref_ac9ff1e100fe0f59eaa14895",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 73602,
+          "end_sample": 115895,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.669",
+          "original_offset_seconds": "2.628"
+        },
+        {
+          "event_id": "ref_be2e6343a1b4a6f2fdd0afbe",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 125111,
+          "end_sample": 143105,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "2.837",
+          "original_offset_seconds": "3.245"
+        },
+        {
+          "event_id": "ref_780269bd8e3c0e9a790fd3b2",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 153953,
+          "end_sample": 236068,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "3.491",
+          "original_offset_seconds": "5.353"
+        },
+        {
+          "event_id": "ref_aefd16058d6ca8974879811c",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 249914,
+          "end_sample": 312890,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "5.667",
+          "original_offset_seconds": "7.095"
+        },
+        {
+          "event_id": "ref_7951b0498587988cfda05454",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 346317,
+          "end_sample": 357343,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.853",
+          "original_offset_seconds": "8.103"
+        },
+        {
+          "event_id": "ref_bc29dff8c912a048a4693b82",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 415907,
+          "end_sample": 439722,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "9.431",
+          "original_offset_seconds": "9.971"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "0.000",
+          "offset": "0.948",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "1.188",
+          "offset": "1.438",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "1.669",
+          "offset": "2.628",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "2.837",
+          "offset": "3.245",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "3.491",
+          "offset": "5.353",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "5.667",
+          "offset": "7.095",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "7.853",
+          "offset": "8.103",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "QsnRCPlG2WI_7_17.wav",
+          "onset": "9.431",
+          "offset": "9.971",
+          "event_label": "Dog"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "QsnRCPlG2WI_7_17.wav",
+        "uploader": "Jhon Diez",
+        "uploader_id": "jhonalexanderdiez",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 102349312,
+        "range_bytes": 1764044,
+        "source_sha256": "b07fbedf791363ce5fea1752d762ecfb222f3be3fb41ef3a972139786c1c8209",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/QsnRCPlG2WI_7_17.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "source": "local_audio/ly1dAtX0_uU_50_60.wav",
+      "filename": "ly1dAtX0_uU_50_60.wav",
+      "source_sha256": "d72dcc5920a165334b71b4e53b4d1016343741f4acb97a5f0d019275ff5e6be2",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:ly1dAtX0_uU"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_27e89bd345120920fe56adaa",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 68796,
+          "end_sample": 111397,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.560",
+          "original_offset_seconds": "2.526"
+        },
+        {
+          "event_id": "ref_ee0c326e138bdf47298570aa",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 190115,
+          "end_sample": 267114,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "4.311",
+          "original_offset_seconds": "6.057"
+        },
+        {
+          "event_id": "ref_ad07a8b24dfa24b41e9833c0",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 312448,
+          "end_sample": 441000,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.085",
+          "original_offset_seconds": "10.000"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "1.523",
+          "offset": "2.598",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "1.560",
+          "offset": "2.526",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "3.418",
+          "offset": "4.359",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "4.311",
+          "offset": "6.057",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "4.636",
+          "offset": "7.034",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "7.085",
+          "offset": "10.000",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "7.700",
+          "offset": "9.067",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "ly1dAtX0_uU_50_60.wav",
+          "onset": "9.475",
+          "offset": "10.000",
+          "event_label": "Speech"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "ly1dAtX0_uU_50_60.wav",
+        "uploader": "Media Indonesia",
+        "uploader_id": "UC5WGakcN_jPV8YbRbkN21Xw",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 115608064,
+        "range_bytes": 1764044,
+        "source_sha256": "d72dcc5920a165334b71b4e53b4d1016343741f4acb97a5f0d019275ff5e6be2",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/ly1dAtX0_uU_50_60.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_bad4ddaa97e5dc99463b97c1",
+      "source": "local_audio/_Nn6I3eEt9g_17_27.wav",
+      "filename": "_Nn6I3eEt9g_17_27.wav",
+      "source_sha256": "bad4ddaa97e5dc99463b97c1795e2f47028c3d774ad035685b6f36eb2559dd77",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:_Nn6I3eEt9g"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_f67dc4c51459d376d5b6be58",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 226938,
+          "end_sample": 244094,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "5.146",
+          "original_offset_seconds": "5.535"
+        },
+        {
+          "event_id": "ref_5151a066c9c1a68a84d42931",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 255206,
+          "end_sample": 293706,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "5.787",
+          "original_offset_seconds": "6.660"
+        },
+        {
+          "event_id": "ref_3307f9caae73e66b5b45e96b",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 302481,
+          "end_sample": 318006,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "6.859",
+          "original_offset_seconds": "7.211"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "_Nn6I3eEt9g_17_27.wav",
+          "onset": "0.744",
+          "offset": "2.970",
+          "event_label": "Alarm_bell_ringing"
+        },
+        {
+          "filename": "_Nn6I3eEt9g_17_27.wav",
+          "onset": "5.146",
+          "offset": "5.535",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "_Nn6I3eEt9g_17_27.wav",
+          "onset": "5.787",
+          "offset": "6.660",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "_Nn6I3eEt9g_17_27.wav",
+          "onset": "6.859",
+          "offset": "7.211",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "_Nn6I3eEt9g_17_27.wav",
+          "onset": "9.622",
+          "offset": "10.000",
+          "event_label": "Alarm_bell_ringing"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "_Nn6I3eEt9g_17_27.wav",
+        "uploader": "\u2593\u2592UTOOBASAURUS\u2592\u2593",
+        "uploader_id": "utoobasaurus",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 156434432,
+        "range_bytes": 1764044,
+        "source_sha256": "bad4ddaa97e5dc99463b97c1795e2f47028c3d774ad035685b6f36eb2559dd77",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/_Nn6I3eEt9g_17_27.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "source": "local_audio/HJJO1JL6kxA_0_10.wav",
+      "filename": "HJJO1JL6kxA_0_10.wav",
+      "source_sha256": "787e5f1d04aec2e4f7c486d1b335b945aa90cba9fbf53742c7ca8af3ddd3edce",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:HJJO1JL6kxA"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_a42661c11ced2f60bf5ffbb3",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 102356,
+          "end_sample": 114264,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "2.321",
+          "original_offset_seconds": "2.591"
+        },
+        {
+          "event_id": "ref_f55c0104a8d2ab68f2736b88",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 258999,
+          "end_sample": 270730,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "5.873",
+          "original_offset_seconds": "6.139"
+        },
+        {
+          "event_id": "ref_03f7c8ffe0b07a8f80a33d07",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 323297,
+          "end_sample": 334323,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.331",
+          "original_offset_seconds": "7.581"
+        },
+        {
+          "event_id": "ref_d337261498a816ecb441a3ee",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 346493,
+          "end_sample": 379216,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.857",
+          "original_offset_seconds": "8.599"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "HJJO1JL6kxA_0_10.wav",
+          "onset": "2.321",
+          "offset": "2.591",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "HJJO1JL6kxA_0_10.wav",
+          "onset": "5.873",
+          "offset": "6.139",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "HJJO1JL6kxA_0_10.wav",
+          "onset": "7.331",
+          "offset": "7.581",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "HJJO1JL6kxA_0_10.wav",
+          "onset": "7.857",
+          "offset": "8.599",
+          "event_label": "Dog"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "HJJO1JL6kxA_0_10.wav",
+        "uploader": "sixthenergy",
+        "uploader_id": "sixthenergy",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 168804864,
+        "range_bytes": 1764044,
+        "source_sha256": "787e5f1d04aec2e4f7c486d1b335b945aa90cba9fbf53742c7ca8af3ddd3edce",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/HJJO1JL6kxA_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "source": "local_audio/LKABaHrgJbs_0_10.wav",
+      "filename": "LKABaHrgJbs_0_10.wav",
+      "source_sha256": "b5dd2ed9529acefbc884094f0d70d8eceadfd5ad319efbf023807fee259e997a",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:LKABaHrgJbs"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_4f98c5c5481a556a3826f7fa",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 69589,
+          "end_sample": 99005,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.578",
+          "original_offset_seconds": "2.245"
+        },
+        {
+          "event_id": "ref_859f192a5270025b01f559fc",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 154129,
+          "end_sample": 177768,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "3.495",
+          "original_offset_seconds": "4.031"
+        },
+        {
+          "event_id": "ref_71f2ed03c0a156d8652de826",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 202022,
+          "end_sample": 227071,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "4.581",
+          "original_offset_seconds": "5.149"
+        },
+        {
+          "event_id": "ref_b1cfae330357a96ec321db1b",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 293794,
+          "end_sample": 337983,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "6.662",
+          "original_offset_seconds": "7.664"
+        },
+        {
+          "event_id": "ref_86c2cc89873af06ca1914048",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 345876,
+          "end_sample": 386052,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.843",
+          "original_offset_seconds": "8.754"
+        },
+        {
+          "event_id": "ref_316b1bc5b1413ec1af4d522c",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 397296,
+          "end_sample": 410483,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "9.009",
+          "original_offset_seconds": "9.308"
+        },
+        {
+          "event_id": "ref_ab9ccf4c1ee443a6943cf793",
+          "category": "dog",
+          "sample_rate": 44100,
+          "start_sample": 429975,
+          "end_sample": 441000,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "9.750",
+          "original_offset_seconds": "10.000"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "1.578",
+          "offset": "2.245",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "3.495",
+          "offset": "4.031",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "4.581",
+          "offset": "5.149",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "6.662",
+          "offset": "7.664",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "7.843",
+          "offset": "8.754",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "9.009",
+          "offset": "9.308",
+          "event_label": "Dog"
+        },
+        {
+          "filename": "LKABaHrgJbs_0_10.wav",
+          "onset": "9.750",
+          "offset": "10.000",
+          "event_label": "Dog"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "LKABaHrgJbs_0_10.wav",
+        "uploader": "Nick Judy",
+        "uploader_id": "UC1G-yh8Xvv1cMxzR_PUQlpw",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 174991360,
+        "range_bytes": 1764044,
+        "source_sha256": "b5dd2ed9529acefbc884094f0d70d8eceadfd5ad319efbf023807fee259e997a",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/LKABaHrgJbs_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_15c08d4e89a7b9b987b0fd99",
+      "source": "local_audio/koJve7Bst98_0_10.wav",
+      "filename": "koJve7Bst98_0_10.wav",
+      "source_sha256": "15c08d4e89a7b9b987b0fd99998b775829a5b868bdb9ddd441e18ec2c1a6736a",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:koJve7Bst98"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_1558d3bca1530ce8b63cd4a0",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 0,
+          "end_sample": 149147,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "0.000",
+          "original_offset_seconds": "3.382"
+        },
+        {
+          "event_id": "ref_6ba8f05237f5d5d3fcb75fa3",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 159421,
+          "end_sample": 441000,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "3.615",
+          "original_offset_seconds": "10.000"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "koJve7Bst98_0_10.wav",
+          "onset": "0.000",
+          "offset": "3.382",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "koJve7Bst98_0_10.wav",
+          "onset": "3.615",
+          "offset": "10.000",
+          "event_label": "Cat"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "koJve7Bst98_0_10.wav",
+        "uploader": "Kant 1",
+        "uploader_id": "UCsQSSqs6sQ84FD7DlzK7UUQ",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 8836608,
+        "range_bytes": 1764044,
+        "source_sha256": "15c08d4e89a7b9b987b0fd99998b775829a5b868bdb9ddd441e18ec2c1a6736a",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/koJve7Bst98_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "source": "local_audio/vtfwmLelXDM_26_36.wav",
+      "filename": "vtfwmLelXDM_26_36.wav",
+      "source_sha256": "9bbd0a6361da5ebc0fde72382c4c22e67c6afd4ec1dba568a20e93cc2564426f",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:vtfwmLelXDM"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_b2495d0caa6b7fc815903049",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 28929,
+          "end_sample": 70075,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "0.656",
+          "original_offset_seconds": "1.589"
+        },
+        {
+          "event_id": "ref_b1ca154deef2d870a0c12424",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 142090,
+          "end_sample": 184162,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "3.222",
+          "original_offset_seconds": "4.176"
+        },
+        {
+          "event_id": "ref_a996e255de40142e1999421d",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 260190,
+          "end_sample": 291369,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "5.900",
+          "original_offset_seconds": "6.607"
+        },
+        {
+          "event_id": "ref_1ab986c1113bb7a944d99d20",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 361752,
+          "end_sample": 394695,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "8.203",
+          "original_offset_seconds": "8.950"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "0.656",
+          "offset": "1.589",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "1.829",
+          "offset": "2.369",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "3.222",
+          "offset": "4.176",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "4.774",
+          "offset": "5.372",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "5.900",
+          "offset": "6.607",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "7.274",
+          "offset": "7.850",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "vtfwmLelXDM_26_36.wav",
+          "onset": "8.203",
+          "offset": "8.950",
+          "event_label": "Cat"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "vtfwmLelXDM_26_36.wav",
+        "uploader": "Animal chanel",
+        "uploader_id": "UCPmEu_4izcxYs-kdm3-rz9w",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 14137344,
+        "range_bytes": 1764044,
+        "source_sha256": "9bbd0a6361da5ebc0fde72382c4c22e67c6afd4ec1dba568a20e93cc2564426f",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/vtfwmLelXDM_26_36.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "source": "local_audio/i014L3ZZdsE_50_60.wav",
+      "filename": "i014L3ZZdsE_50_60.wav",
+      "source_sha256": "4143570c52fd5813ffd308654af3accdbef8e8c966eb32ba139158094efbc0c5",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:i014L3ZZdsE"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_03ce44dab1eb748028109a07",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 7541,
+          "end_sample": 35016,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "0.171",
+          "original_offset_seconds": "0.794"
+        },
+        {
+          "event_id": "ref_f182f07e17a50294cb6bb125",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 54331,
+          "end_sample": 79072,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.232",
+          "original_offset_seconds": "1.793"
+        },
+        {
+          "event_id": "ref_084303e9d469af6bb691db86",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 91287,
+          "end_sample": 106722,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "2.070",
+          "original_offset_seconds": "2.420"
+        },
+        {
+          "event_id": "ref_416dbd4f1d260dd33ef55f6f",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 141605,
+          "end_sample": 164890,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "3.211",
+          "original_offset_seconds": "3.739"
+        },
+        {
+          "event_id": "ref_2bf483c3459110401245b428",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 196862,
+          "end_sample": 217281,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "4.464",
+          "original_offset_seconds": "4.927"
+        },
+        {
+          "event_id": "ref_506661976f316ae3c6ac1d53",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 267907,
+          "end_sample": 290399,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "6.075",
+          "original_offset_seconds": "6.585"
+        },
+        {
+          "event_id": "ref_f94e5e7e347b98904756832a",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 338643,
+          "end_sample": 362414,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "7.679",
+          "original_offset_seconds": "8.218"
+        },
+        {
+          "event_id": "ref_4587f434faf24e42edf4319e",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 408851,
+          "end_sample": 430549,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "9.271",
+          "original_offset_seconds": "9.763"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "0.171",
+          "offset": "0.794",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "1.232",
+          "offset": "1.793",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "2.030",
+          "offset": "3.254",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "2.070",
+          "offset": "2.420",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "3.211",
+          "offset": "3.739",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "4.242",
+          "offset": "5.638",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "4.464",
+          "offset": "4.927",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "6.075",
+          "offset": "6.585",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "7.679",
+          "offset": "8.218",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "8.345",
+          "offset": "8.932",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "i014L3ZZdsE_50_60.wav",
+          "onset": "9.271",
+          "offset": "9.763",
+          "event_label": "Cat"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "i014L3ZZdsE_50_60.wav",
+        "uploader": "Tiffany Spies",
+        "uploader_id": "chrisbabygurl07",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 29517824,
+        "range_bytes": 1764044,
+        "source_sha256": "4143570c52fd5813ffd308654af3accdbef8e8c966eb32ba139158094efbc0c5",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/i014L3ZZdsE_50_60.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "source": "local_audio/TB3ON-iSiT4_0_10.wav",
+      "filename": "TB3ON-iSiT4_0_10.wav",
+      "source_sha256": "575bef89cf63d4d9b42fc8fcad65993a90db4377bda0f5a9d379eb3d52497c0b",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:TB3ON-iSiT4"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [
+        {
+          "event_id": "ref_1959f17dd011312d2ca87ce0",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 49480,
+          "end_sample": 77131,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "1.122",
+          "original_offset_seconds": "1.749"
+        },
+        {
+          "event_id": "ref_597c139abd9c9ea45aa9269d",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 218559,
+          "end_sample": 245902,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "4.956",
+          "original_offset_seconds": "5.576"
+        },
+        {
+          "event_id": "ref_5f6a66fa47d7ee11162de3d8",
+          "category": "cat",
+          "sample_rate": 44100,
+          "start_sample": 376393,
+          "end_sample": 394695,
+          "label_source": "dataset_strong",
+          "original_onset_seconds": "8.535",
+          "original_offset_seconds": "8.950"
+        }
+      ],
+      "official_all_class_annotations": [
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "0.415",
+          "offset": "0.743",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "1.122",
+          "offset": "1.749",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "1.924",
+          "offset": "4.337",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "4.956",
+          "offset": "5.576",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "5.765",
+          "offset": "8.054",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "8.535",
+          "offset": "8.950",
+          "event_label": "Cat"
+        },
+        {
+          "filename": "TB3ON-iSiT4_0_10.wav",
+          "onset": "9.206",
+          "offset": "10.000",
+          "event_label": "Speech"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "TB3ON-iSiT4_0_10.wav",
+        "uploader": "Ann",
+        "uploader_id": "UCE5NXAokdSxatd8URCNn6UQ",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 31286272,
+        "range_bytes": 1764044,
+        "source_sha256": "575bef89cf63d4d9b42fc8fcad65993a90db4377bda0f5a9d379eb3d52497c0b",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/TB3ON-iSiT4_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_ecf24cc48e28be423dcba6ab",
+      "source": "local_audio/K1Ryqf0RWpc_0_10.wav",
+      "filename": "K1Ryqf0RWpc_0_10.wav",
+      "source_sha256": "ecf24cc48e28be423dcba6ab3ecc6d1405171ea2079068839cc778c22436a417",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:K1Ryqf0RWpc"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "K1Ryqf0RWpc_0_10.wav",
+          "onset": "1.013",
+          "offset": "10.000",
+          "event_label": "Blender"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "K1Ryqf0RWpc_0_10.wav",
+        "uploader": "Sounds of Changes",
+        "uploader_id": "UCjB-IQrc61I77sMDL_5g4Xw",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 3535360,
+        "range_bytes": 1764044,
+        "source_sha256": "ecf24cc48e28be423dcba6ab3ecc6d1405171ea2079068839cc778c22436a417",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/K1Ryqf0RWpc_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_3661c8880380f939a311acd6",
+      "source": "local_audio/lR9fFjPFZ4g_0_10.wav",
+      "filename": "lR9fFjPFZ4g_0_10.wav",
+      "source_sha256": "3661c8880380f939a311acd648fbbb73e520866546cdf480d53051753c21b7d9",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:lR9fFjPFZ4g"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "lR9fFjPFZ4g_0_10.wav",
+          "onset": "0.386",
+          "offset": "2.668",
+          "event_label": "Alarm_bell_ringing"
+        },
+        {
+          "filename": "lR9fFjPFZ4g_0_10.wav",
+          "onset": "3.717",
+          "offset": "5.940",
+          "event_label": "Alarm_bell_ringing"
+        },
+        {
+          "filename": "lR9fFjPFZ4g_0_10.wav",
+          "onset": "7.187",
+          "offset": "10.000",
+          "event_label": "Alarm_bell_ringing"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "lR9fFjPFZ4g_0_10.wav",
+        "uploader": "Some Sounds",
+        "uploader_id": "ALLAN2K5",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 5302272,
+        "range_bytes": 1764044,
+        "source_sha256": "3661c8880380f939a311acd648fbbb73e520866546cdf480d53051753c21b7d9",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/lR9fFjPFZ4g_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_97731306ab20fc6e75022e39",
+      "source": "local_audio/qqM6LUEDx3w_89_99.wav",
+      "filename": "qqM6LUEDx3w_89_99.wav",
+      "source_sha256": "97731306ab20fc6e75022e39a06cf2c4e18fb88a25ec0f9b5241c6f8111f52cb",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:qqM6LUEDx3w"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "qqM6LUEDx3w_89_99.wav",
+          "onset": "0.000",
+          "offset": "10.000",
+          "event_label": "Vacuum_cleaner"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "qqM6LUEDx3w_89_99.wav",
+        "uploader": "Javier Mota",
+        "uploader_id": "autosjaviermota",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 7069696,
+        "range_bytes": 1764044,
+        "source_sha256": "97731306ab20fc6e75022e39a06cf2c4e18fb88a25ec0f9b5241c6f8111f52cb",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/qqM6LUEDx3w_89_99.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_5e4efdec1e63cf6c10adff2c",
+      "source": "local_audio/KYslcyTKq4Q_33_43.wav",
+      "filename": "KYslcyTKq4Q_33_43.wav",
+      "source_sha256": "5e4efdec1e63cf6c10adff2c6bd94cc8e5284e686b42a247afd9b7c6eecf6817",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:KYslcyTKq4Q"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "KYslcyTKq4Q_33_43.wav",
+          "onset": "0.000",
+          "offset": "10.000",
+          "event_label": "Running_water"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "KYslcyTKq4Q_33_43.wav",
+        "uploader": "imanity",
+        "uploader_id": "1ma2ty",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 12370432,
+        "range_bytes": 1764044,
+        "source_sha256": "5e4efdec1e63cf6c10adff2c6bd94cc8e5284e686b42a247afd9b7c6eecf6817",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/KYslcyTKq4Q_33_43.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_65a49fa36f9d6a47a7a62ca4",
+      "source": "local_audio/qoctnXzSYnk_0_7.wav",
+      "filename": "qoctnXzSYnk_0_7.wav",
+      "source_sha256": "65a49fa36f9d6a47a7a62ca458c4803c0e1ed7867ad05127f7643d652e1808ef",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:qoctnXzSYnk"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 308700,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "qoctnXzSYnk_0_7.wav",
+          "onset": "1.152",
+          "offset": "3.551",
+          "event_label": "Alarm_bell_ringing"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "qoctnXzSYnk_0_7.wav",
+        "uploader": "Free Sounds Library",
+        "uploader_id": "UCiIJK9wQDAvc2MByAltv2jA",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 15905280,
+        "range_bytes": 1234844,
+        "source_sha256": "65a49fa36f9d6a47a7a62ca458c4803c0e1ed7867ad05127f7643d652e1808ef",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/qoctnXzSYnk_0_7.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 308700,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_39ed1a0333406db49d028059",
+      "source": "local_audio/K19FcMyXHqY_300_310.wav",
+      "filename": "K19FcMyXHqY_300_310.wav",
+      "source_sha256": "39ed1a0333406db49d0280592fc1a95b28311624fb2d3649b544fc0ce0319b1c",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:K19FcMyXHqY"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "0.000",
+          "offset": "10.000",
+          "event_label": "Frying"
+        },
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "1.130",
+          "offset": "2.245",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "3.531",
+          "offset": "4.728",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "4.889",
+          "offset": "5.366",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "5.651",
+          "offset": "5.913",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "7.157",
+          "offset": "8.360",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "K19FcMyXHqY_300_310.wav",
+          "onset": "9.708",
+          "offset": "10.000",
+          "event_label": "Speech"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "K19FcMyXHqY_300_310.wav",
+        "uploader": "1SEXYTINA1",
+        "uploader_id": "1SEXYTINA1",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 17142784,
+        "range_bytes": 1764044,
+        "source_sha256": "39ed1a0333406db49d0280592fc1a95b28311624fb2d3649b544fc0ce0319b1c",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/K19FcMyXHqY_300_310.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_ef9d9c2b282858d19201e1b6",
+      "source": "local_audio/zFB78vEUjBE_0_10.wav",
+      "filename": "zFB78vEUjBE_0_10.wav",
+      "source_sha256": "ef9d9c2b282858d19201e1b6773ea9b35f04abc1bcc493e5a21c47daa0f773e7",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:zFB78vEUjBE"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "zFB78vEUjBE_0_10.wav",
+          "onset": "0.155",
+          "offset": "10.000",
+          "event_label": "Frying"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "zFB78vEUjBE_0_10.wav",
+        "uploader": "Montana Riches",
+        "uploader_id": "montanariches",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 18910720,
+        "range_bytes": 1764044,
+        "source_sha256": "ef9d9c2b282858d19201e1b6773ea9b35f04abc1bcc493e5a21c47daa0f773e7",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/zFB78vEUjBE_0_10.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    },
+    {
+      "recording_id": "rec_0ee9e5a4370206c79b92b92a",
+      "source": "local_audio/3awAJGoAyeI_456_466.wav",
+      "filename": "3awAJGoAyeI_456_466.wav",
+      "source_sha256": "0ee9e5a4370206c79b92b92afe69cd64fdbeb1ba9103399baeb84c8ae6b8cb6b",
+      "split": "test",
+      "source_group_ids": [
+        "youtube:3awAJGoAyeI"
+      ],
+      "sample_rate": 44100,
+      "sample_frames": 441000,
+      "channels": 2,
+      "category_coverage": {
+        "dog": "complete",
+        "cat": "complete",
+        "bird": "unlabeled"
+      },
+      "coverage_label_source": "dataset_strong",
+      "events": [],
+      "official_all_class_annotations": [
+        {
+          "filename": "3awAJGoAyeI_456_466.wav",
+          "onset": "0.000",
+          "offset": "10.000",
+          "event_label": "Vacuum_cleaner"
+        },
+        {
+          "filename": "3awAJGoAyeI_456_466.wav",
+          "onset": "0.907",
+          "offset": "1.828",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "3awAJGoAyeI_456_466.wav",
+          "onset": "3.270",
+          "offset": "3.727",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "3awAJGoAyeI_456_466.wav",
+          "onset": "4.244",
+          "offset": "5.004",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "3awAJGoAyeI_456_466.wav",
+          "onset": "5.816",
+          "offset": "7.086",
+          "event_label": "Speech"
+        },
+        {
+          "filename": "3awAJGoAyeI_456_466.wav",
+          "onset": "9.366",
+          "offset": "9.738",
+          "event_label": "Speech"
+        }
+      ],
+      "original_recording_attribution": {
+        "filename": "3awAJGoAyeI_456_466.wav",
+        "uploader": "ListReview Didin",
+        "uploader_id": "Naitsil",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 20677632,
+        "range_bytes": 1764044,
+        "source_sha256": "0ee9e5a4370206c79b92b92afe69cd64fdbeb1ba9103399baeb84c8ae6b8cb6b",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/3awAJGoAyeI_456_466.wav"
+      },
+      "clock_validation": {
+        "tool": "ffprobe",
+        "decoded_sample_frames": 441000,
+        "clock_status": "available"
+      }
+    }
+  ]
+}

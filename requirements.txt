@@ -1,0 +1,6 @@
+# Install the CUDA wheels first; see README.md.
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.4.173
+lap==0.5.12
+Pillow>=11.0,<13

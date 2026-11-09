@@ -1,0 +1,67 @@
+{
+  "source_sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+  "local_root": "/workspace/av_m3_artifacts/sequence-final-v2",
+  "artifacts": [
+    {
+      "relative_path": "experiment-protocol.json",
+      "bytes": 1436,
+      "sha256": "4b5c24822986bb62495749f2e8f5df971613fa8d326d7afd750afeaa00b06ded"
+    },
+    {
+      "relative_path": "experiment-complete.json",
+      "bytes": 1909,
+      "sha256": "ede63cff4589b16bbe7e1dd1cd03450e2ab50d647b229b15856e01e932e3ffe7"
+    },
+    {
+      "relative_path": "preparation.json",
+      "bytes": 159924,
+      "sha256": "0a75494c4daaa3c641bc2e16147b478ac917b2275b50678aba1a2d5499589977"
+    },
+    {
+      "relative_path": "face_batch_00.json",
+      "bytes": 50134,
+      "sha256": "05667ba88468053534af3c708c331e6245390c90e4106dbc751459342b80c3ea"
+    },
+    {
+      "relative_path": "face_batch_01.json",
+      "bytes": 29020,
+      "sha256": "5ac23bbcdd76388abe54aa5a1ddd6ce9d7cdbabe16ab2582c18571b6e75fa9a3"
+    },
+    {
+      "relative_path": "face-v2/face_predictions_00.json",
+      "bytes": 731169,
+      "sha256": "4ec6edbddfa7a0ad14a07f12cad9e5db943374bcb6752b204dd5f9facfe667db"
+    },
+    {
+      "relative_path": "face-v2/face_predictions_01.json",
+      "bytes": 423313,
+      "sha256": "c4c61db9c5a415e6f88ee3ac4a820fd72e326b4fc21a5703ff085fe268438353"
+    },
+    {
+      "relative_path": "analysis-v3.json",
+      "bytes": 823040,
+      "sha256": "04ca5283f54da7e508a192481f9f893f198f3318226be80feae5711e22e9876e"
+    },
+    {
+      "relative_path": "sparse-v1/face_batch_00.json",
+      "bytes": 14249,
+      "sha256": "8437a0863d58973ece9a6ec036febb7e815c21f2268a31c94ea544d3be06fd86"
+    },
+    {
+      "relative_path": "sparse-v1/selection.json",
+      "bytes": 499,
+      "sha256": "697398d124dcf924be394c4d121e31b4950bbf9dbc4ed59af2e1c264656f9f4f"
+    },
+    {
+      "relative_path": "sparse-v1/face_predictions_00.json",
+      "bytes": 206685,
+      "sha256": "abda1f00f35caa2c2f76e9909d02981c207b47ce0042e658131141f7561f4a20"
+    },
+    {
+      "relative_path": "sparse-v1/comparison-v2.json",
+      "bytes": 525468,
+      "sha256": "eb560a56904b72e3f3ea026cafaabeb609b6a6f30a8b6af27da9666e2c2b2ca4"
+    }
+  ],
+  "retention": "Full raw frames/crops/reports retained locally; no owner media or audio committed."
+}

@@ -1,0 +1,149 @@
+{
+  "purpose": "nondeployed_source_correspondence_feasibility",
+  "dataset_revision": "a7f0146ff704799d044133e61137836cacc1c233",
+  "source_partition": {
+    "_4rolMIFkgQ": "test",
+    "5SFxo4VFhBM": "test",
+    "KfCBT0XvTPw": "validation",
+    "GKg2m4lweM0": "validation",
+    "9UYSs3XoEvA": "train",
+    "c5nYE9kEul0": "train",
+    "AZSGKyV5424": "train",
+    "MBVmnJ7b1rE": "train",
+    "i86L3VY3NSg": "train"
+  },
+  "excluded_frames": [],
+  "acquisitions": [
+    {
+      "clip": "5SFxo4VFhBM_00015",
+      "sha256": "06c8a589a50c0e1e5daf66625e9ba141a5a58fe8eb16aa319d4546509da6542a",
+      "member": {
+        "name": "video/5SFxo4VFhBM_00015.mp4",
+        "compressed": 772686,
+        "size": 787182,
+        "offset": 3772984298,
+        "method": 8,
+        "crc": 420052036
+      }
+    },
+    {
+      "clip": "9UYSs3XoEvA_00028",
+      "sha256": "3e2dd32a9bb43856e54020e74a885e123a81bcdf55c22a845cf294a6393a1a45",
+      "member": {
+        "name": "video/9UYSs3XoEvA_00028.mp4",
+        "compressed": 1118438,
+        "size": 1129512,
+        "offset": 3738826140,
+        "method": 8,
+        "crc": 4215831737
+      }
+    },
+    {
+      "clip": "AZSGKyV5424_00020",
+      "sha256": "586490cbd7aefc0d00cb15504354134fcad3bf59c19169beaeccf0854165cd0d",
+      "member": {
+        "name": "video/AZSGKyV5424_00020.mp4",
+        "compressed": 772205,
+        "size": 778984,
+        "offset": 2231096,
+        "method": 8,
+        "crc": 3207135949
+      }
+    },
+    {
+      "clip": "GKg2m4lweM0_00017",
+      "sha256": "4859bd4f74df764886868360acdff0da55dad7993fd4d3827d0a00332828b06e",
+      "member": {
+        "name": "video/GKg2m4lweM0_00017.mp4",
+        "compressed": 1041037,
+        "size": 1055110,
+        "offset": 1645954160,
+        "method": 8,
+        "crc": 2748908495
+      }
+    },
+    {
+      "clip": "KfCBT0XvTPw_00008",
+      "sha256": "cd8f3d06c81f3e663af8c69996ef80543e1644766a04f8e714ab6fb1f96ec5da",
+      "member": {
+        "name": "video/KfCBT0XvTPw_00008.mp4",
+        "compressed": 612187,
+        "size": 619428,
+        "offset": 2803767526,
+        "method": 8,
+        "crc": 4007807280
+      }
+    },
+    {
+      "clip": "MBVmnJ7b1rE_00016",
+      "sha256": "39d26344b41906e79c28ad6120d8fd1e25406ee78066389fd5f169f4a177f54e",
+      "member": {
+        "name": "video/MBVmnJ7b1rE_00016.mp4",
+        "compressed": 557478,
+        "size": 572612,
+        "offset": 3269272293,
+        "method": 8,
+        "crc": 4241440191
+      }
+    },
+    {
+      "clip": "_4rolMIFkgQ_00028",
+      "sha256": "a8166cccd3c5de63c553828379baa46e6266d5c8dd4bbb5a1c87596bc4bd4754",
+      "member": {
+        "name": "video/_4rolMIFkgQ_00028.mp4",
+        "compressed": 627479,
+        "size": 634477,
+        "offset": 2828841365,
+        "method": 8,
+        "crc": 2886193847
+      }
+    },
+    {
+      "clip": "c5nYE9kEul0_00035",
+      "sha256": "869b809c6be08feca63359ecde504eb19f439051ed553b89c17736a6c104732e",
+      "member": {
+        "name": "video/c5nYE9kEul0_00035.mp4",
+        "compressed": 522538,
+        "size": 529698,
+        "offset": 2576215193,
+        "method": 8,
+        "crc": 3937060230
+      }
+    },
+    {
+      "clip": "i86L3VY3NSg_00000",
+      "sha256": "cb6220a99b5cc383049af3783921a7ad3049024e0b0e274c79f3ab24c54903b3",
+      "member": {
+        "name": "video/i86L3VY3NSg_00000.mp4",
+        "compressed": 1026953,
+        "size": 1033916,
+        "offset": 1919853274,
+        "method": 8,
+        "crc": 152893550
+      }
+    }
+  ],
+  "network_bytes_this_run": 0,
+  "encoder_version": "mobilenet-v3-small-pool576:torchvision0.22.1:047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f:resize256-centercrop224-imagenet-rgb-v1",
+  "detector_sha256": "6822500a4bf2f503f4c16eb44c7475d7795bfbceb973a7af80d8f00f51ed34c8",
+  "descriptor_dimensions": 2304,
+  "offsets": [
+    -7,
+    -5,
+    -3,
+    -1,
+    1,
+    3,
+    5,
+    7
+  ],
+  "feature_sha256": "abd985a3de67a99430cb740339d2b50c92d769f9c903d7a456ba745f9e25aceb",
+  "script_sha256": "fd19d943a60ca171932832634fe39ad425cbec668cf29807f8540d0a39368984",
+  "protocol_sha256": "8bdf8a07cceca26e098f12a822c0f032607f2e7a1bfb3e6686391477eac42ba9",
+  "physical_av_alignment_verified": false,
+  "source_assignments_enabled": false,
+  "label_scope": "Correspondence to human-verified Multi-Entity Bark box; unselected candidates are not independently verified silent dogs.",
+  "wall_seconds": 11.004093747003935,
+  "total_candidate_samples": 53,
+  "reference_frame_count": 30
+}

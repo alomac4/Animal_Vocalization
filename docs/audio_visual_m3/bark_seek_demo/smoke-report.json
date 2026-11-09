@@ -1,0 +1,80 @@
+{
+  "source_sha256": "bf31e4e6be4f535b76b6a2211ed29bbfa613466598c820b4896824a60e27fdd6",
+  "input_duration_seconds": "10",
+  "audio_model_config_sha256": "74850269754003839518f8a4f62c912dfc9c62176a12081221378abef45aef4c",
+  "script_sha256": "0c60a751e71fef287f435c7b71725c8acfab7d95c348f13b47e12dfac070bb50",
+  "implementation_sha256": {
+    "backend/app.py": "1ecc0369bf41758c5702af4b8729f08d9eabbcc456be2651583335e92c5826f0",
+    "backend/jobs.py": "db1d82958f855ac1197b53cd1020f1481078106f871db2bb71b4b40e8369d498",
+    "backend/settings.py": "a99584826909720d5913ef66bbc649329a73b87067834c9ed1cc4bfdd92df469",
+    "backend/audio_visual/application.py": "0c0173bbbb6da6ea0dba6b962ec3bf88a6c58b10b28985da15412cf3975c0dcb",
+    "backend/audio_visual/bark_results.py": "8aed5171739dab2e9fc41bc6122e41b6aa714bccda6f8cf0b3728a720433d201",
+    "backend/audio_visual/pipeline.py": "f87f17ae8ccf7bd074650ac47d78dd7d4d0a7efb1fc155efee1e18df5b551868",
+    "backend/audio_visual/media.py": "33bf9893de15cbe22bc752fdb2a6efb134b9610c52c9a73940b7224a71e67523",
+    "backend/audio_visual/worker.py": "ff1341eb38646a393fd76514a5b12720b23f0cdebb4cdbf3db1214cf7a979828",
+    "backend/audio_visual/worker_runtime.py": "0445ad3c9ba896bad61b9bbe1b3a165a1428bae0f2a562ba3ca3cad7fe7a49e5",
+    "backend/audio_visual/playback.py": "74d1aafd78c7235a716b068190148987c26c1f1066ffe83a3656cb6ff649b89d"
+  },
+  "source_snapshots_verified_unchanged": true,
+  "wall_seconds_including_upload_and_audio_worker": 5.4323256030038465,
+  "job_states_observed": [
+    "rendering",
+    "ready"
+  ],
+  "bark_analysis": {
+    "status": "ready",
+    "audio_status": "present",
+    "bark_count": 2,
+    "events": [
+      {
+        "start_seconds": 3.5,
+        "end_seconds": 5.0,
+        "source_status": "unknown",
+        "seek_seconds": 3.5
+      },
+      {
+        "start_seconds": 8.5,
+        "end_seconds": 10.0,
+        "source_status": "unknown",
+        "seek_seconds": 8.5
+      }
+    ],
+    "events_truncated": false,
+    "analyzed_duration_seconds": 10.005333333333333,
+    "timeline_duration_seconds": 10.0,
+    "audio_stream_index": 1,
+    "source_status": "unknown",
+    "calibration_status": "uncalibrated",
+    "boundary_status": "coarse_model_window",
+    "timestamp_reference": "original_video_start",
+    "timing_status": "container_clock_only",
+    "physical_alignment_verified": false,
+    "seek_target": "analysis_playback",
+    "seek_status": "available",
+    "seek_path": "/jobs/cd7ae71f3abe4410af03c186a911a080/bark-playback"
+  },
+  "exports": {
+    "jsonl": {
+      "bytes": 1416,
+      "sha256": "400e9daf58990f7d907e8671e1ac95efd3af2d1b4ddb514a5104479705c0bd23"
+    },
+    "csv": {
+      "bytes": 295,
+      "sha256": "e8515594ff9d1f50d2df3d7ae03324ddca9eece4d881ba17f4831bd03b76be67"
+    }
+  },
+  "analysis_playback_verification": {
+    "authenticated_download": true,
+    "range_response_verified": true,
+    "single_analyzed_audio_pcm_verified": true,
+    "original_video_pts_verified": true,
+    "sha256": "3a2bc07c83302f31bb98e5b17f864afcb6e4b560337a5e664c6cf799c8b1808e",
+    "bytes": 1101698
+  },
+  "authentication_rejection_verified": true,
+  "deletion_and_retention_cleanup_verified": true,
+  "real_pretrained_audio_executed": true,
+  "isolated_audio_worker_requested": true,
+  "visual_renderer": "passthrough_fixture_not_detector_validation",
+  "phone_tailscale_gpu_validated": false
+}

@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0",
+  "acquisition_date": "2026-11-05",
+  "panns_revision": "d2f4b8c18eab44737fcc0de1248ae21eb43f6aa4",
+  "yamnet_revision": "19f287775ae950e22a9b5fb82727e72cff2e3664",
+  "esc50_revision": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+  "artifacts": [
+    {
+      "path": "esc50/LICENSE",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE",
+      "bytes": 284523,
+      "sha256": "f6aec3a3283a2efdcbb1feff334adad7ab17c097bdec0cbb4eebdb9e16886074"
+    },
+    {
+      "path": "yamnet/yamnet.h5",
+      "url": "https://storage.googleapis.com/audioset/yamnet.h5",
+      "bytes": 15296092,
+      "sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744"
+    },
+    {
+      "path": "panns/Cnn6.pth",
+      "url": "https://zenodo.org/api/records/3987831/files/Cnn6_mAP=0.343.pth/content",
+      "bytes": 23698321,
+      "sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275"
+    },
+    {
+      "path": "esc50/audio/5-181766-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-181766-A-10.wav",
+      "bytes": 441044,
+      "sha256": "608fcc0bef32512e2a984c7d3d2cac8ea161f6337ec0056850a6d34f07f8db35"
+    },
+    {
+      "path": "esc50/audio/5-188655-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-188655-A-10.wav",
+      "bytes": 441044,
+      "sha256": "9ed876436c72f36c230c275744818829912a2299bcbd8ccca6eccce9df6f8a57"
+    },
+    {
+      "path": "esc50/audio/5-193339-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-193339-A-10.wav",
+      "bytes": 441044,
+      "sha256": "aec7a17013e61faedb111983e0699a8b63c0e1af9569bb4a819ffba86a28f778"
+    },
+    {
+      "path": "esc50/audio/5-194892-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-194892-A-10.wav",
+      "bytes": 441044,
+      "sha256": "12df0d996db614fff7148063232490f76413448b6b193034b5f9655ec5172a37"
+    },
+    {
+      "path": "esc50/audio/5-194930-A-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-194930-A-1.wav",
+      "bytes": 441044,
+      "sha256": "785615790c00a2ac8d5f4d579873a8b1bd1f5a77fc990eafbd05725974d63659"
+    },
+    {
+      "path": "esc50/audio/5-194930-B-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-194930-B-1.wav",
+      "bytes": 441044,
+      "sha256": "b263df738b703f0001765438cd95cdd83c8926b281ce36edce49ee91df5eb82f"
+    },
+    {
+      "path": "esc50/audio/5-195710-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-195710-A-10.wav",
+      "bytes": 441044,
+      "sha256": "939959e3cb6df01e3a67d47cf1b1d0429785a1906562dd143805e8fb8db909c0"
+    },
+    {
+      "path": "esc50/audio/5-198321-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-198321-A-10.wav",
+      "bytes": 441044,
+      "sha256": "a16dbc1f4320ade2754c13c9540e4cfdbdfdc44008c3ba699f00476d9a70fe63"
+    },
+    {
+      "path": "esc50/audio/5-200334-A-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-200334-A-1.wav",
+      "bytes": 441044,
+      "sha256": "6c5e64aad993a023cf4748b96759f97793b4c9d55db0fcf3d42754912cdabdbd"
+    },
+    {
+      "path": "esc50/audio/5-200334-B-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-200334-B-1.wav",
+      "bytes": 441044,
+      "sha256": "e98e4171fea916bcf7de6c6803ff7ee518bc0728f49e59d6c04ae0070ddfbbb4"
+    },
+    {
+      "path": "esc50/audio/5-200339-A-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-200339-A-1.wav",
+      "bytes": 441044,
+      "sha256": "a29c86e2ebae1084f18a17ff73f6de34a3470a974de6c44f714801fc3eb49fde"
+    },
+    {
+      "path": "esc50/audio/5-201194-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-201194-A-38.wav",
+      "bytes": 441044,
+      "sha256": "61599b9d388e887b0318d4b008ca3f545b28f327ba3ecb12afdff7a128162c28"
+    },
+    {
+      "path": "esc50/audio/5-202898-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-202898-A-10.wav",
+      "bytes": 441044,
+      "sha256": "06ba576df5efc793523c7adebfca21094e1d3cbdd924c0655a16ac5aa5785b78"
+    },
+    {
+      "path": "esc50/audio/5-203128-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-203128-A-0.wav",
+      "bytes": 441044,
+      "sha256": "435e476d5d429aa1cc51c23c9b5e5f8f472faf022846996ade18a457621d0552"
+    },
+    {
+      "path": "esc50/audio/5-203128-B-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-203128-B-0.wav",
+      "bytes": 441044,
+      "sha256": "2a253659c2c3c86a0fbaf1e928d8a30933e90c7e7d4be43a3e4b4217e5be0c26"
+    },
+    {
+      "path": "esc50/audio/5-203739-A-10.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-203739-A-10.wav",
+      "bytes": 441044,
+      "sha256": "226ca7d5b50f0b45fed093765ac1eb3d243812c7940cec7c7d696aa65e67f447"
+    },
+    {
+      "path": "esc50/audio/5-208030-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-208030-A-0.wav",
+      "bytes": 441044,
+      "sha256": "8b3f5052dad5383ea171aa8feaead47879bf7b5ae3acaf5a26c5167838a49494"
+    },
+    {
+      "path": "esc50/audio/5-208624-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-208624-A-38.wav",
+      "bytes": 441044,
+      "sha256": "536288f95505f82775b97445bfb95839520ebd4e11fb28d4be175f99adcd5060"
+    },
+    {
+      "path": "esc50/audio/5-209698-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-209698-A-38.wav",
+      "bytes": 441044,
+      "sha256": "a1b535c73dfcdba86fdf04c44a10fde902698ca6c84d2ce0d823651c6356fb24"
+    },
+    {
+      "path": "esc50/audio/5-209833-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-209833-A-38.wav",
+      "bytes": 441044,
+      "sha256": "30ad821df0ab0cdc69a6aadd99861f02a087901dfac2727c86106d096cc994c2"
+    },
+    {
+      "path": "esc50/audio/5-210571-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-210571-A-38.wav",
+      "bytes": 441044,
+      "sha256": "740bb48c0f990654d90ad56c54b74a9fdbf1617c0092dd9dbf72f890d7860fac"
+    },
+    {
+      "path": "esc50/audio/5-212181-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-212181-A-38.wav",
+      "bytes": 441044,
+      "sha256": "b920b5a43853cfe138924b3e9278b09f1c45af9e7ee065598605c7d589d57ce7"
+    },
+    {
+      "path": "esc50/audio/5-212454-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-212454-A-0.wav",
+      "bytes": 441044,
+      "sha256": "a3f7089d31d506d7a5c80f0af79afebfdb8fd61759eab03891b01c809d210e5a"
+    },
+    {
+      "path": "esc50/audio/5-213855-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-213855-A-0.wav",
+      "bytes": 441044,
+      "sha256": "1013f545442642bd8a7788279d75d131754127a4bdee39dc9c5299c04c4962c8"
+    },
+    {
+      "path": "esc50/audio/5-217158-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-217158-A-0.wav",
+      "bytes": 441044,
+      "sha256": "170df4aad8dd13df6e418c8ff4e5a8cf8bec6fece5e3d0150b94d391e91b1356"
+    },
+    {
+      "path": "esc50/audio/5-219342-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-219342-A-38.wav",
+      "bytes": 441044,
+      "sha256": "08c0a65319a5bf24b1fe37bb3ed9dcbf3f384f6185f292d8fc8a532c37b6336b"
+    },
+    {
+      "path": "esc50/audio/5-231762-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-231762-A-0.wav",
+      "bytes": 441044,
+      "sha256": "cb686222c5eeb07c8c8ee508adce7bedbabb3358aee5c46b051788075835bd96"
+    },
+    {
+      "path": "esc50/audio/5-233160-A-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-233160-A-1.wav",
+      "bytes": 441044,
+      "sha256": "efa062fe484e9c4ec3ac72227f630152cd9b9622631afc26129a47d62155f527"
+    },
+    {
+      "path": "esc50/audio/5-234879-A-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-234879-A-1.wav",
+      "bytes": 441044,
+      "sha256": "89cfcee14646d5f23317afd07c2ef80e590fb12471029a3cd0cfa438a473c7af"
+    },
+    {
+      "path": "esc50/audio/5-234879-B-1.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-234879-B-1.wav",
+      "bytes": 441044,
+      "sha256": "8f0a677caef84cd230aac3377a8db8a357971816e1943a5ca646289950b54024"
+    },
+    {
+      "path": "esc50/audio/5-235671-A-38.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-235671-A-38.wav",
+      "bytes": 441044,
+      "sha256": "28a721a5db87aed186e7cd63439c798ba9c0e44cf6654340d7b1ac2e7af02eee"
+    },
+    {
+      "path": "esc50/audio/5-9032-A-0.wav",
+      "url": "https://raw.githubusercontent.com/karoldvl/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/5-9032-A-0.wav",
+      "bytes": 441044,
+      "sha256": "e49492e3cd7be48c3e5f82a121e71f23687ecb047609085231e06a0cccb2b12d"
+    },
+    {
+      "path": "panns/models.py",
+      "bytes": 121525,
+      "sha256": "7f9af440395ace5160bbb51d654a0dc35fb887fbf5edecb12da61ff6efb306d9"
+    },
+    {
+      "path": "panns/LICENSE",
+      "bytes": 1081,
+      "sha256": "7e540655d851d9737fafaa9f0cbd064c3a29bdfe5e937ee07a09360f85161975"
+    },
+    {
+      "path": "panns/pytorch_utils.py",
+      "bytes": 8309,
+      "sha256": "1464fcfbfc0fe4c55f690f6b39e1c80eeed5de1e7fd1b7fd30334d304de7dbe9"
+    },
+    {
+      "path": "panns/class_labels_indices.csv",
+      "bytes": 14675,
+      "sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429"
+    },
+    {
+      "path": "yamnet/yamnet_class_map.csv",
+      "bytes": 14096,
+      "sha256": "cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2"
+    },
+    {
+      "path": "yamnet/yamnet.py",
+      "bytes": 5541,
+      "sha256": "7ef3df32b7ecb782490b5a04d7581a23cfcf701dbf476bc4d03deefe22cdb040"
+    },
+    {
+      "path": "yamnet/params.py",
+      "bytes": 1847,
+      "sha256": "925bb1e62461016031f98aea09aeac28975dd516f5747513767de5d1b06b6145"
+    },
+    {
+      "path": "yamnet/LICENSE",
+      "bytes": 11512,
+      "sha256": "5b17814bf0de8cf65069bc6d7cc38cff19fcaa864d243423ad3ef3db01b52385"
+    },
+    {
+      "path": "yamnet/features.py",
+      "bytes": 7490,
+      "sha256": "e6cd53f81d072c7c43be4c7fff2b9dd0c5ccc7d64f2fbcfc85b44013d6d2ed5e"
+    }
+  ],
+  "license_sha256": {
+    "panns/LICENSE": "7e540655d851d9737fafaa9f0cbd064c3a29bdfe5e937ee07a09360f85161975",
+    "yamnet/LICENSE": "5b17814bf0de8cf65069bc6d7cc38cff19fcaa864d243423ad3ef3db01b52385",
+    "esc50/LICENSE": "f6aec3a3283a2efdcbb1feff334adad7ab17c097bdec0cbb4eebdb9e16886074"
+  },
+  "panns_checkpoint_license": {
+    "id": "cc-by-4.0"
+  },
+  "esc50_evaluation_rows": [
+    {
+      "filename": "5-181766-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "181766",
+      "take": "A"
+    },
+    {
+      "filename": "5-188655-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "188655",
+      "take": "A"
+    },
+    {
+      "filename": "5-193339-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "193339",
+      "take": "A"
+    },
+    {
+      "filename": "5-194892-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "194892",
+      "take": "A"
+    },
+    {
+      "filename": "5-194930-A-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "194930",
+      "take": "A"
+    },
+    {
+      "filename": "5-194930-B-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "194930",
+      "take": "B"
+    },
+    {
+      "filename": "5-195710-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "195710",
+      "take": "A"
+    },
+    {
+      "filename": "5-198321-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "198321",
+      "take": "A"
+    },
+    {
+      "filename": "5-200334-A-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "200334",
+      "take": "A"
+    },
+    {
+      "filename": "5-200334-B-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "200334",
+      "take": "B"
+    },
+    {
+      "filename": "5-200339-A-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "200339",
+      "take": "A"
+    },
+    {
+      "filename": "5-201194-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "201194",
+      "take": "A"
+    },
+    {
+      "filename": "5-202898-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "202898",
+      "take": "A"
+    },
+    {
+      "filename": "5-203128-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "203128",
+      "take": "A"
+    },
+    {
+      "filename": "5-203128-B-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "203128",
+      "take": "B"
+    },
+    {
+      "filename": "5-203739-A-10.wav",
+      "fold": "5",
+      "target": "10",
+      "category": "rain",
+      "esc10": "True",
+      "src_file": "203739",
+      "take": "A"
+    },
+    {
+      "filename": "5-208030-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "208030",
+      "take": "A"
+    },
+    {
+      "filename": "5-208624-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "208624",
+      "take": "A"
+    },
+    {
+      "filename": "5-209698-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "209698",
+      "take": "A"
+    },
+    {
+      "filename": "5-209833-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "209833",
+      "take": "A"
+    },
+    {
+      "filename": "5-210571-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "210571",
+      "take": "A"
+    },
+    {
+      "filename": "5-212181-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "212181",
+      "take": "A"
+    },
+    {
+      "filename": "5-212454-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "212454",
+      "take": "A"
+    },
+    {
+      "filename": "5-213855-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "213855",
+      "take": "A"
+    },
+    {
+      "filename": "5-217158-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "217158",
+      "take": "A"
+    },
+    {
+      "filename": "5-219342-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "219342",
+      "take": "A"
+    },
+    {
+      "filename": "5-231762-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "231762",
+      "take": "A"
+    },
+    {
+      "filename": "5-233160-A-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "233160",
+      "take": "A"
+    },
+    {
+      "filename": "5-234879-A-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "234879",
+      "take": "A"
+    },
+    {
+      "filename": "5-234879-B-1.wav",
+      "fold": "5",
+      "target": "1",
+      "category": "rooster",
+      "esc10": "True",
+      "src_file": "234879",
+      "take": "B"
+    },
+    {
+      "filename": "5-235671-A-38.wav",
+      "fold": "5",
+      "target": "38",
+      "category": "clock_tick",
+      "esc10": "True",
+      "src_file": "235671",
+      "take": "A"
+    },
+    {
+      "filename": "5-9032-A-0.wav",
+      "fold": "5",
+      "target": "0",
+      "category": "dog",
+      "esc10": "True",
+      "src_file": "9032",
+      "take": "A"
+    }
+  ]
+}

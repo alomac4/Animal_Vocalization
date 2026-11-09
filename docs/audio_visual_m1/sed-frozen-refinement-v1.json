@@ -1,0 +1,1808 @@
+{
+  "schema_version": "1.0",
+  "kind": "validation_frozen_boundary_postprocessor",
+  "validation_manifest_sha256": "b82974143cfa76a79458daa6a7ecf301d3ed6723f306a035f8e35b54ccf5af19",
+  "validation_recording_ids": [
+    "rec_140d7274025d85c5572f9819",
+    "rec_17f8632d9bfa86809d58d55d",
+    "rec_188c9f189ccaca6fc2644f9c",
+    "rec_2375f38129b978e072209924",
+    "rec_3ddafffc34c3d414e68556d2",
+    "rec_3f8f3691c6ae38544104788f",
+    "rec_429421d13c8ca231866b7cf2",
+    "rec_4d62394dd3ae21688dfa3951",
+    "rec_4ecbf2d9c0e8e9cb248e1ba4",
+    "rec_55db9df8533fc6caf2e12f79",
+    "rec_5b1d8c97a6ba1005e1ac67ad",
+    "rec_5d255df0e4eaf1a1010fde53",
+    "rec_5ef9fda07b04526aeead7da0",
+    "rec_6aceab4d084a1c4ca3898150",
+    "rec_792ae84cd224bfe928c21c40",
+    "rec_980f0138a0f0b78fa6f408d6",
+    "rec_98723070935d2397e8ce6b08",
+    "rec_9c9ae8dab6a8c52547502ea6",
+    "rec_a2e9e5cbf7ca4281f35a04e3",
+    "rec_ac8854827685d357b7d9428c",
+    "rec_b01dab9139adc5b631cbd083",
+    "rec_b2e5930cf929382840be1330",
+    "rec_ca1ab05d0d9a59a2700793c5",
+    "rec_caecb6337e597dfa13187425",
+    "rec_d13aed1b414f49dc367434cc",
+    "rec_d1aa97388ae41b9680975e05",
+    "rec_d1bf88bd4ef2b5f678cefec9",
+    "rec_f22fb8a9ffdce3b0adbed8b3",
+    "rec_f6c4018e71c05c6c473777c8",
+    "rec_f8f45fb1f809c86180072d36"
+  ],
+  "validation_source_group_ids": [
+    "youtube:1LKP1ZyHgVg",
+    "youtube:4Fhqokd_lpE",
+    "youtube:8ORBpGTScPQ",
+    "youtube:BTC4nw4Mg5c",
+    "youtube:Byfno7q1T-w",
+    "youtube:EjOoZ3_3ADA",
+    "youtube:FRNo-gYhgbM",
+    "youtube:KQSCAjR8Q5U",
+    "youtube:KkyFhpZOikA",
+    "youtube:PfOrbtKdC8E",
+    "youtube:QsY7F-ecD_U",
+    "youtube:Rion2W9pBmM",
+    "youtube:VonB8ACTcR4",
+    "youtube:WuTzULvSYPo",
+    "youtube:_U8mQlib8Do",
+    "youtube:cKgGzyBosrA",
+    "youtube:e0CcD1uOlrY",
+    "youtube:f4_7OgNkl-4",
+    "youtube:j_bFuiLtHzw",
+    "youtube:l6bTwm_udWY",
+    "youtube:lcGGi9YQzEQ",
+    "youtube:n0WZG1v9wV0",
+    "youtube:nIMVxFJ2AQg",
+    "youtube:oGrS0avLh8I",
+    "youtube:qWPuyhb3iu4",
+    "youtube:sHwD7NxzihQ",
+    "youtube:t4nbHLc79wM",
+    "youtube:tIbMQmPBBlU",
+    "youtube:y06xeitDfcs",
+    "youtube:yLH1KHxw6TQ"
+  ],
+  "validation_source_sha256": [
+    "140d7274025d85c5572f9819e6614c043e50a260ac312fa1f22735cb4b9dac3c",
+    "17f8632d9bfa86809d58d55df0ab0dfbb6910f6048cdb1faa14c4633529aabc5",
+    "188c9f189ccaca6fc2644f9cf65ac75c334ba54b2f8e2ae568691668c3afddd3",
+    "2375f38129b978e072209924c326ef9219909ff005c4d5a482afc42e6613fd2a",
+    "3ddafffc34c3d414e68556d26ba81f355bee77663062494ce89c46b46bddb444",
+    "3f8f3691c6ae38544104788fd661d2784946907ea5f551c20243471932bc80eb",
+    "429421d13c8ca231866b7cf28e9bdf0a46b8440f194313659f9b9f180ac67ffe",
+    "4d62394dd3ae21688dfa395187c7458ffaac79299a9907814ed05fe703e15dbd",
+    "4ecbf2d9c0e8e9cb248e1ba49b46b25e48c1a687083fc3d276240204e222a6a6",
+    "55db9df8533fc6caf2e12f79ddda075a20c6e9cc18fe8699a7e8c8b98613210e",
+    "5b1d8c97a6ba1005e1ac67ad46fe34c715bbea832170d67d7c3c4f159f2568fe",
+    "5d255df0e4eaf1a1010fde534f187b9a6f31fea7c8d9061ce763735b8c0d65b5",
+    "5ef9fda07b04526aeead7da0ca0b495a126be87b34cda7a47cd0061855e9cc5d",
+    "6aceab4d084a1c4ca3898150b82f43ce42659c891ccd5dd7e0541637e4fb2ff4",
+    "792ae84cd224bfe928c21c4046738253a8b7a236fef85e42a1b6f4b95b2db078",
+    "980f0138a0f0b78fa6f408d677f6b2d0a5b3383653f2018c1c3f9e0b373e6c2b",
+    "98723070935d2397e8ce6b085d1a21fa45f560662ef5aca3dfc2064e0330f91d",
+    "9c9ae8dab6a8c52547502ea65be85c90ca6990b15658bb18e460b1f6447e5620",
+    "a2e9e5cbf7ca4281f35a04e361d143e3931e98f0db810d1c65c0a419f760f2db",
+    "ac8854827685d357b7d9428cd850ce289a9398ad8b1d3d19b0ef028ba15121d1",
+    "b01dab9139adc5b631cbd0830cb606387c9794c70f4da55677d02c127785c410",
+    "b2e5930cf929382840be13307d36292e035e67a79df4cd0bcc1730aaa94afd72",
+    "ca1ab05d0d9a59a2700793c533cf57acbafed632831724f18a51c0242c62c23d",
+    "caecb6337e597dfa131874256b60efb69099ad261d16f0eb090f4c443a64f40b",
+    "d13aed1b414f49dc367434cc928fe860c97680c890ec51858edcd42eca8f9f86",
+    "d1aa97388ae41b9680975e0513d1529bd107e1d50af448a3bf4a35270d9760fb",
+    "d1bf88bd4ef2b5f678cefec94a401be0984af06cc8fa7665f0dff2c6a2ffb968",
+    "f22fb8a9ffdce3b0adbed8b3fcd56ba1367f820a18c900255a31175cae03883f",
+    "f6c4018e71c05c6c473777c84ba00a36d8d206a00c7372e5d9e5a8d6aefa1744",
+    "f8f45fb1f809c86180072d36496808e4388c9352aa56b321f1c6160a7c0ccb92"
+  ],
+  "audit_manifest_sha256": "4f57aea9268f2f4ebeb2fd41a15edca2ecf0e69c137d58647a40ed2e1e34c2cf",
+  "model_fingerprint_sha256": "9e179c4d53533b8734b8b566f1c01e2ea87cced88e0c7b63a415fcf64f8a86ec",
+  "class_map_sha256": "8825af6700301fa9e8fc2d4d2d578a8abc2bc39e742a49bae0d7b9a7f54631d4",
+  "category_mids_sha256": "48ce122c66f0bef9b9dd73f9e5cc7918ddf5f1195335fea640273309261028f2",
+  "category_mids": {
+    "dog": [
+      "/m/0bt9lr",
+      "/m/05tny_",
+      "/m/07qf0zm",
+      "/m/07rc7d9",
+      "/m/0ghcn6",
+      "/t/dd00136"
+    ],
+    "cat": [
+      "/m/01yrx",
+      "/m/02yds9",
+      "/m/07qrkrw"
+    ]
+  },
+  "native_score_grid_seconds": ".32",
+  "selected": {
+    "thresholds": {
+      "dog": "0.2",
+      "cat": "0.2"
+    },
+    "onset_correction_seconds": "0.32",
+    "offset_correction_seconds": "0"
+  },
+  "postprocessor_id": "refine_3f1c2ef4d867e5503a219ff6",
+  "search": {
+    "thresholds": [
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.5",
+      "0.7"
+    ],
+    "onset_corrections_seconds": [
+      "-0.32",
+      "0",
+      "0.32"
+    ],
+    "offset_corrections_seconds": [
+      "-0.32",
+      "0",
+      "0.32"
+    ],
+    "candidate_count": 45,
+    "objective": "validation_micro_f1",
+    "tie_break": "precision,fewer_false_alarms,smallest_total_correction,higher_threshold,grid_order"
+  },
+  "validation_report": {
+    "schema_version": "1.0",
+    "split": "validation",
+    "recordings": 30,
+    "evaluated_recording_category_pairs": 60,
+    "known_negative_recording_category_pairs": 40,
+    "reference_events": 84,
+    "evaluated_predictions": 33,
+    "ignored_unlabeled_predictions": [],
+    "criteria": {
+      "onset_tolerance_seconds": "1/5",
+      "offset_tolerance_seconds": "1/5",
+      "minimum_iou": null,
+      "matching": "deterministic_maximum_cardinality",
+      "boundary_error_population": "collar_matched_events_only"
+    },
+    "micro": {
+      "true_positive": 8,
+      "false_positive": 25,
+      "false_negative": 76,
+      "precision": 0.24242424242424243,
+      "recall": 0.09523809523809523,
+      "f1": 0.13675213675213677
+    },
+    "by_category": {
+      "cat": {
+        "true_positive": 7,
+        "false_positive": 8,
+        "false_negative": 27,
+        "precision": 0.4666666666666667,
+        "recall": 0.20588235294117646,
+        "f1": 0.2857142857142857
+      },
+      "dog": {
+        "true_positive": 1,
+        "false_positive": 17,
+        "false_negative": 49,
+        "precision": 0.05555555555555555,
+        "recall": 0.02,
+        "f1": 0.029411764705882353
+      }
+    },
+    "onset_error": {
+      "count": 8,
+      "mean_absolute_seconds": 0.09674036281179138,
+      "mean_signed_seconds": -0.08174036281179138,
+      "max_absolute_seconds": 0.17598639455782314
+    },
+    "offset_error": {
+      "count": 8,
+      "mean_absolute_seconds": 0.1069954648526077,
+      "mean_signed_seconds": 0.031740362811791385,
+      "max_absolute_seconds": 0.16798185941043084
+    },
+    "matches": [
+      {
+        "recording_id": "rec_2375f38129b978e072209924",
+        "category": "cat",
+        "prediction_event_id": "evt_ab6ddb0aa005be91f03335fb",
+        "reference_event_id": "ref_0a105e65da795b00796c6ee2",
+        "onset_error_seconds": 0.06,
+        "offset_error_seconds": -0.03800453514739229
+      },
+      {
+        "recording_id": "rec_4ecbf2d9c0e8e9cb248e1ba4",
+        "category": "dog",
+        "prediction_event_id": "evt_83a062415d0fd6d974c898a3",
+        "reference_event_id": "ref_7489455483eed2436f2d000f",
+        "onset_error_seconds": -0.13498866213151928,
+        "offset_error_seconds": 0.15299319727891156
+      },
+      {
+        "recording_id": "rec_5ef9fda07b04526aeead7da0",
+        "category": "cat",
+        "prediction_event_id": "evt_01dbea28b309f3ee698d2a12",
+        "reference_event_id": "ref_ce78ed12d1d95bbf2679bbb9",
+        "onset_error_seconds": -0.10498866213151928,
+        "offset_error_seconds": -0.10501133786848073
+      },
+      {
+        "recording_id": "rec_5ef9fda07b04526aeead7da0",
+        "category": "cat",
+        "prediction_event_id": "evt_a5ddb9c42f1f1a07173046ab",
+        "reference_event_id": "ref_08d0db98a4e695b5921a3751",
+        "onset_error_seconds": -0.08299319727891157,
+        "offset_error_seconds": 0.0
+      },
+      {
+        "recording_id": "rec_6aceab4d084a1c4ca3898150",
+        "category": "cat",
+        "prediction_event_id": "evt_b42a5ea27584005b0f68e0d8",
+        "reference_event_id": "ref_cb1d4611b611b6271fb7711d",
+        "onset_error_seconds": -0.10099773242630386,
+        "offset_error_seconds": 0.0789795918367347
+      },
+      {
+        "recording_id": "rec_f6c4018e71c05c6c473777c8",
+        "category": "cat",
+        "prediction_event_id": "evt_4800e9ab87f9db46bb904098",
+        "reference_event_id": "ref_04847e2a105044466ea12cce",
+        "onset_error_seconds": -0.08498866213151927,
+        "offset_error_seconds": 0.15498866213151927
+      },
+      {
+        "recording_id": "rec_f6c4018e71c05c6c473777c8",
+        "category": "cat",
+        "prediction_event_id": "evt_a4b5b52b2f9b0bd0299eed6e",
+        "reference_event_id": "ref_822e45f151f88fc9c37a8c8a",
+        "onset_error_seconds": -0.17598639455782314,
+        "offset_error_seconds": 0.16798185941043084
+      },
+      {
+        "recording_id": "rec_f6c4018e71c05c6c473777c8",
+        "category": "cat",
+        "prediction_event_id": "evt_34e88b37f99c4d8532072cdb",
+        "reference_event_id": "ref_9ab50244d4e13e57d3f2f681",
+        "onset_error_seconds": -0.028979591836734694,
+        "offset_error_seconds": -0.1580045351473923
+      }
+    ],
+    "misses": [
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_9e2001348c1ef3d3e0044c1e"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_74f4540cc960a752c5d6213e"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_18d7b48d89e19c5723a576b1"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_bcacd9dba0fbf064289031b8"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_a2de17845a85aa1bd66fb827"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_b9fdebec38d0489f6290a486"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "ref_38be4899fe3e5c25e13fdac1"
+      },
+      {
+        "recording_id": "rec_17f8632d9bfa86809d58d55d",
+        "category": "dog",
+        "event_id": "ref_af9883ae83cb363ee4778285"
+      },
+      {
+        "recording_id": "rec_188c9f189ccaca6fc2644f9c",
+        "category": "dog",
+        "event_id": "ref_1c488b083ca1eaf0d73a6ac0"
+      },
+      {
+        "recording_id": "rec_188c9f189ccaca6fc2644f9c",
+        "category": "dog",
+        "event_id": "ref_8a8d16277b3b97d2dc891509"
+      },
+      {
+        "recording_id": "rec_188c9f189ccaca6fc2644f9c",
+        "category": "dog",
+        "event_id": "ref_69beafed4f262519f1abdc42"
+      },
+      {
+        "recording_id": "rec_188c9f189ccaca6fc2644f9c",
+        "category": "dog",
+        "event_id": "ref_d19ee9702e33b8c113da8773"
+      },
+      {
+        "recording_id": "rec_2375f38129b978e072209924",
+        "category": "cat",
+        "event_id": "ref_b47a90b719b0ea32416591c8"
+      },
+      {
+        "recording_id": "rec_2375f38129b978e072209924",
+        "category": "cat",
+        "event_id": "ref_2cbda74b2a38e9de36871c6c"
+      },
+      {
+        "recording_id": "rec_2375f38129b978e072209924",
+        "category": "cat",
+        "event_id": "ref_69d027664f2aabd3926c4ad2"
+      },
+      {
+        "recording_id": "rec_2375f38129b978e072209924",
+        "category": "cat",
+        "event_id": "ref_8ed13e1c325949cc0483e817"
+      },
+      {
+        "recording_id": "rec_3ddafffc34c3d414e68556d2",
+        "category": "cat",
+        "event_id": "ref_6c62b0cb9a6324a400081e18"
+      },
+      {
+        "recording_id": "rec_3ddafffc34c3d414e68556d2",
+        "category": "cat",
+        "event_id": "ref_66f208e130a0da7b36394bd2"
+      },
+      {
+        "recording_id": "rec_3ddafffc34c3d414e68556d2",
+        "category": "cat",
+        "event_id": "ref_c117a4f8a28532d881770325"
+      },
+      {
+        "recording_id": "rec_3ddafffc34c3d414e68556d2",
+        "category": "cat",
+        "event_id": "ref_cc79cb1383d821f4e1edde9c"
+      },
+      {
+        "recording_id": "rec_429421d13c8ca231866b7cf2",
+        "category": "dog",
+        "event_id": "ref_6dcc809d38e3b47bbf2c5c0d"
+      },
+      {
+        "recording_id": "rec_429421d13c8ca231866b7cf2",
+        "category": "dog",
+        "event_id": "ref_9b755ebf6a44585bd3650fed"
+      },
+      {
+        "recording_id": "rec_429421d13c8ca231866b7cf2",
+        "category": "dog",
+        "event_id": "ref_a96435b7075bb14c195b8ef4"
+      },
+      {
+        "recording_id": "rec_4ecbf2d9c0e8e9cb248e1ba4",
+        "category": "dog",
+        "event_id": "ref_a7f00c3360b42130c0bdc3bd"
+      },
+      {
+        "recording_id": "rec_4ecbf2d9c0e8e9cb248e1ba4",
+        "category": "dog",
+        "event_id": "ref_9e18d0d5ae4d567a449f3418"
+      },
+      {
+        "recording_id": "rec_5b1d8c97a6ba1005e1ac67ad",
+        "category": "dog",
+        "event_id": "ref_8856b29a364eb04a49183507"
+      },
+      {
+        "recording_id": "rec_5b1d8c97a6ba1005e1ac67ad",
+        "category": "dog",
+        "event_id": "ref_5983c34035db8c95240c0fcf"
+      },
+      {
+        "recording_id": "rec_5b1d8c97a6ba1005e1ac67ad",
+        "category": "dog",
+        "event_id": "ref_ef1e5d3bfa1e2403f35c0ce6"
+      },
+      {
+        "recording_id": "rec_5ef9fda07b04526aeead7da0",
+        "category": "cat",
+        "event_id": "ref_5b071ebff35e68eda0652e6c"
+      },
+      {
+        "recording_id": "rec_5ef9fda07b04526aeead7da0",
+        "category": "cat",
+        "event_id": "ref_2a94913d41bfa12b944d9c84"
+      },
+      {
+        "recording_id": "rec_5ef9fda07b04526aeead7da0",
+        "category": "cat",
+        "event_id": "ref_edf4edb4ea8b92277665169a"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_d21ce5c86b94af7b56349a03"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_0232f8067b3b08349cf7df55"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_fa5fe296ec132190e284ce34"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_32887cbe010126c687fa6278"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_44705b3cc5259173bfcef009"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_47bf8dd0c68611a621eb48da"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "ref_46121bab93c204cd345316a8"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "ref_727d0c6f15098511bf2317c6"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "ref_5896270e4dcef038418bb1b1"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "ref_c51fa4b58b663803f468f929"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "ref_63613ef6dd09f6b6f51b5f0e"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "ref_60af27d01409eb357037d30e"
+      },
+      {
+        "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+        "category": "dog",
+        "event_id": "ref_af5269f44070834f32ba60fa"
+      },
+      {
+        "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+        "category": "dog",
+        "event_id": "ref_7604cc058148ac45f6dab93f"
+      },
+      {
+        "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+        "category": "dog",
+        "event_id": "ref_6966a54697036c8fd2f84e66"
+      },
+      {
+        "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+        "category": "dog",
+        "event_id": "ref_e8cb3b1f92b8ed55af330609"
+      },
+      {
+        "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+        "category": "dog",
+        "event_id": "ref_a37eb085df289f2d27bc4214"
+      },
+      {
+        "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+        "category": "dog",
+        "event_id": "ref_045d5e25442c620b942b9f9c"
+      },
+      {
+        "recording_id": "rec_b01dab9139adc5b631cbd083",
+        "category": "dog",
+        "event_id": "ref_f4ec117bf1260e7cc0be9e50"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "ref_474757bf1059b406f4682335"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "ref_0a394d556980af6366161b27"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "ref_1ad75b4142e5037b78308294"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "ref_1397b6336fddcc501259ebe5"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "ref_a8a29676a5894a0a22a39ce2"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "ref_f4973b43cd7131f178fe5416"
+      },
+      {
+        "recording_id": "rec_ca1ab05d0d9a59a2700793c5",
+        "category": "dog",
+        "event_id": "ref_c03d89a0d40d48bc471e92de"
+      },
+      {
+        "recording_id": "rec_ca1ab05d0d9a59a2700793c5",
+        "category": "dog",
+        "event_id": "ref_50058331f87734820a10cfbc"
+      },
+      {
+        "recording_id": "rec_ca1ab05d0d9a59a2700793c5",
+        "category": "dog",
+        "event_id": "ref_5df0d6eaab8d1056ef89e3c1"
+      },
+      {
+        "recording_id": "rec_ca1ab05d0d9a59a2700793c5",
+        "category": "dog",
+        "event_id": "ref_486b02cecb681c4df72090b4"
+      },
+      {
+        "recording_id": "rec_d13aed1b414f49dc367434cc",
+        "category": "cat",
+        "event_id": "ref_5363f1e295ea46cc2b64bc0a"
+      },
+      {
+        "recording_id": "rec_d13aed1b414f49dc367434cc",
+        "category": "cat",
+        "event_id": "ref_23ad30f3573027a751022c94"
+      },
+      {
+        "recording_id": "rec_d13aed1b414f49dc367434cc",
+        "category": "cat",
+        "event_id": "ref_3c402b75270fb54020df76d1"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "ref_7112d5812d6ccdb86b19ab0d"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "ref_ac538aa1985872d0e1ee763b"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "ref_0f06e08facaf563137b29283"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "ref_5f817c117ab3009b61f83d71"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "ref_5354176f0f297466d676aaa2"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "ref_4dc61921834675c6674207dc"
+      },
+      {
+        "recording_id": "rec_f6c4018e71c05c6c473777c8",
+        "category": "cat",
+        "event_id": "ref_102e1489356fec2c6b434123"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "ref_1839480aeb8e310c65c37870"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "ref_31dff08ad3d44e38a334aed0"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "ref_e97aee80218adb55a74b8fab"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "ref_4509aff0479479fc74b9ed2c"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "ref_ebb6dd2259a6af9479c17cfd"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "ref_d20b795b7215cd93005cf8b4"
+      }
+    ],
+    "false_alarms": [
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "evt_280bc915137582d69f6a4045"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "evt_7897778de5ba81e4b4ee8a15"
+      },
+      {
+        "recording_id": "rec_140d7274025d85c5572f9819",
+        "category": "dog",
+        "event_id": "evt_a2e3b36605a82f8b943019ce"
+      },
+      {
+        "recording_id": "rec_17f8632d9bfa86809d58d55d",
+        "category": "dog",
+        "event_id": "evt_06b5438ea9301f166f595d9c"
+      },
+      {
+        "recording_id": "rec_188c9f189ccaca6fc2644f9c",
+        "category": "dog",
+        "event_id": "evt_417d19aa017adea2365fb974"
+      },
+      {
+        "recording_id": "rec_2375f38129b978e072209924",
+        "category": "cat",
+        "event_id": "evt_e09c3bac57ba5cba6b7d202d"
+      },
+      {
+        "recording_id": "rec_3ddafffc34c3d414e68556d2",
+        "category": "cat",
+        "event_id": "evt_3c4b46cb456cb7ae118a5188"
+      },
+      {
+        "recording_id": "rec_4ecbf2d9c0e8e9cb248e1ba4",
+        "category": "dog",
+        "event_id": "evt_44c717874fad1d761cd81508"
+      },
+      {
+        "recording_id": "rec_4ecbf2d9c0e8e9cb248e1ba4",
+        "category": "dog",
+        "event_id": "evt_b6eb0e2022d0b255b43a7782"
+      },
+      {
+        "recording_id": "rec_5b1d8c97a6ba1005e1ac67ad",
+        "category": "dog",
+        "event_id": "evt_581590ac6206ff01a1b16f14"
+      },
+      {
+        "recording_id": "rec_5b1d8c97a6ba1005e1ac67ad",
+        "category": "dog",
+        "event_id": "evt_ee25dc3955a1707e1eaaea3c"
+      },
+      {
+        "recording_id": "rec_5ef9fda07b04526aeead7da0",
+        "category": "cat",
+        "event_id": "evt_6a042fdf43c7e1d79d83dcbc"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "evt_4cadaef3b949b94c689fe15c"
+      },
+      {
+        "recording_id": "rec_792ae84cd224bfe928c21c40",
+        "category": "dog",
+        "event_id": "evt_795c14d3bbb95dfb2a23d043"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "evt_d455eaabd0eba881f9dd64a4"
+      },
+      {
+        "recording_id": "rec_98723070935d2397e8ce6b08",
+        "category": "dog",
+        "event_id": "evt_014473dd32e2b9743197836d"
+      },
+      {
+        "recording_id": "rec_b01dab9139adc5b631cbd083",
+        "category": "dog",
+        "event_id": "evt_507854007e0645a08eff94f5"
+      },
+      {
+        "recording_id": "rec_b2e5930cf929382840be1330",
+        "category": "cat",
+        "event_id": "evt_4fb689c848a36c3241e024bf"
+      },
+      {
+        "recording_id": "rec_ca1ab05d0d9a59a2700793c5",
+        "category": "dog",
+        "event_id": "evt_5ee25f8ce6e1bbdb88e2426a"
+      },
+      {
+        "recording_id": "rec_d13aed1b414f49dc367434cc",
+        "category": "cat",
+        "event_id": "evt_8bf9495de3029848231212cf"
+      },
+      {
+        "recording_id": "rec_d13aed1b414f49dc367434cc",
+        "category": "cat",
+        "event_id": "evt_d0bfbd913269cd100d90c4e5"
+      },
+      {
+        "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+        "category": "cat",
+        "event_id": "evt_fb6ea8044869994e99011a37"
+      },
+      {
+        "recording_id": "rec_f6c4018e71c05c6c473777c8",
+        "category": "cat",
+        "event_id": "evt_502e55cccac1e61c85c434ef"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "evt_3039d43b467535646e6aa569"
+      },
+      {
+        "recording_id": "rec_f8f45fb1f809c86180072d36",
+        "category": "dog",
+        "event_id": "evt_af18e7b7e170b9f3a64d5d10"
+      }
+    ],
+    "limitations": [
+      "Strong interval labels do not identify individual animals.",
+      "Matched-event boundary errors exclude missed events.",
+      "No minimum-error tie-breaking or calibrated probability is claimed."
+    ]
+  },
+  "candidates": [
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 34,
+        "false_negative": 83,
+        "precision": 0.02857142857142857,
+        "recall": 0.011904761904761904,
+        "f1": 0.01680672268907563
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 35,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 35,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 35,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 34,
+        "false_negative": 83,
+        "precision": 0.02857142857142857,
+        "recall": 0.011904761904761904,
+        "f1": 0.01680672268907563
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 2,
+        "false_positive": 33,
+        "false_negative": 82,
+        "precision": 0.05714285714285714,
+        "recall": 0.023809523809523808,
+        "f1": 0.03361344537815126
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 7,
+        "false_positive": 25,
+        "false_negative": 77,
+        "precision": 0.21875,
+        "recall": 0.08333333333333333,
+        "f1": 0.1206896551724138
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 7,
+        "false_positive": 28,
+        "false_negative": 77,
+        "precision": 0.2,
+        "recall": 0.08333333333333333,
+        "f1": 0.11764705882352941
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.1",
+          "cat": "0.1"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 3,
+        "false_positive": 32,
+        "false_negative": 81,
+        "precision": 0.08571428571428572,
+        "recall": 0.03571428571428571,
+        "f1": 0.05042016806722689
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 35,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 1
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 35,
+        "false_negative": 83,
+        "precision": 0.027777777777777776,
+        "recall": 0.011904761904761904,
+        "f1": 0.016666666666666666
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 2,
+        "false_positive": 34,
+        "false_negative": 82,
+        "precision": 0.05555555555555555,
+        "recall": 0.023809523809523808,
+        "f1": 0.03333333333333333
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 33,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 35,
+        "false_negative": 83,
+        "precision": 0.027777777777777776,
+        "recall": 0.011904761904761904,
+        "f1": 0.016666666666666666
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 35,
+        "false_negative": 83,
+        "precision": 0.027777777777777776,
+        "recall": 0.011904761904761904,
+        "f1": 0.016666666666666666
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 6,
+        "false_positive": 27,
+        "false_negative": 78,
+        "precision": 0.18181818181818182,
+        "recall": 0.07142857142857142,
+        "f1": 0.10256410256410256
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 8,
+        "false_positive": 25,
+        "false_negative": 76,
+        "precision": 0.24242424242424243,
+        "recall": 0.09523809523809523,
+        "f1": 0.13675213675213677
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.2",
+          "cat": "0.2"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 3,
+        "false_positive": 33,
+        "false_negative": 81,
+        "precision": 0.08333333333333333,
+        "recall": 0.03571428571428571,
+        "f1": 0.05
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 37,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 37,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 36,
+        "false_negative": 83,
+        "precision": 0.02702702702702703,
+        "recall": 0.011904761904761904,
+        "f1": 0.01652892561983471
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 36,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 1
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 2,
+        "false_positive": 35,
+        "false_negative": 82,
+        "precision": 0.05405405405405406,
+        "recall": 0.023809523809523808,
+        "f1": 0.03305785123966942
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 36,
+        "false_negative": 83,
+        "precision": 0.02702702702702703,
+        "recall": 0.011904761904761904,
+        "f1": 0.01652892561983471
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 8,
+        "false_positive": 26,
+        "false_negative": 76,
+        "precision": 0.23529411764705882,
+        "recall": 0.09523809523809523,
+        "f1": 0.13559322033898305
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 8,
+        "false_positive": 28,
+        "false_negative": 76,
+        "precision": 0.2222222222222222,
+        "recall": 0.09523809523809523,
+        "f1": 0.13333333333333333
+      },
+      "discarded_invalid_after_correction": 1
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.3",
+          "cat": "0.3"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 4,
+        "false_positive": 33,
+        "false_negative": 80,
+        "precision": 0.10810810810810811,
+        "recall": 0.047619047619047616,
+        "f1": 0.06611570247933884
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 35,
+        "false_negative": 83,
+        "precision": 0.027777777777777776,
+        "recall": 0.011904761904761904,
+        "f1": 0.016666666666666666
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 36,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 36,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 33,
+        "false_negative": 83,
+        "precision": 0.029411764705882353,
+        "recall": 0.011904761904761904,
+        "f1": 0.01694915254237288
+      },
+      "discarded_invalid_after_correction": 2
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 1,
+        "false_positive": 35,
+        "false_negative": 83,
+        "precision": 0.027777777777777776,
+        "recall": 0.011904761904761904,
+        "f1": 0.016666666666666666
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 36,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 7,
+        "false_positive": 25,
+        "false_negative": 77,
+        "precision": 0.21875,
+        "recall": 0.08333333333333333,
+        "f1": 0.1206896551724138
+      },
+      "discarded_invalid_after_correction": 4
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 7,
+        "false_positive": 27,
+        "false_negative": 77,
+        "precision": 0.20588235294117646,
+        "recall": 0.08333333333333333,
+        "f1": 0.11864406779661017
+      },
+      "discarded_invalid_after_correction": 2
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.5",
+          "cat": "0.5"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 4,
+        "false_positive": 32,
+        "false_negative": 80,
+        "precision": 0.1111111111111111,
+        "recall": 0.047619047619047616,
+        "f1": 0.06666666666666667
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 4,
+        "false_positive": 19,
+        "false_negative": 80,
+        "precision": 0.17391304347826086,
+        "recall": 0.047619047619047616,
+        "f1": 0.07476635514018691
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 23,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "-0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 23,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 20,
+        "false_negative": 84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 3,
+        "false_positive": 20,
+        "false_negative": 81,
+        "precision": 0.13043478260869565,
+        "recall": 0.03571428571428571,
+        "f1": 0.056074766355140186
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "0",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 3,
+        "false_positive": 20,
+        "false_negative": 81,
+        "precision": 0.13043478260869565,
+        "recall": 0.03571428571428571,
+        "f1": 0.056074766355140186
+      },
+      "discarded_invalid_after_correction": 0
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "-0.32"
+      },
+      "micro": {
+        "true_positive": 4,
+        "false_positive": 9,
+        "false_negative": 80,
+        "precision": 0.3076923076923077,
+        "recall": 0.047619047619047616,
+        "f1": 0.08247422680412371
+      },
+      "discarded_invalid_after_correction": 10
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0"
+      },
+      "micro": {
+        "true_positive": 5,
+        "false_positive": 15,
+        "false_negative": 79,
+        "precision": 0.25,
+        "recall": 0.05952380952380952,
+        "f1": 0.09615384615384616
+      },
+      "discarded_invalid_after_correction": 3
+    },
+    {
+      "selected": {
+        "thresholds": {
+          "dog": "0.7",
+          "cat": "0.7"
+        },
+        "onset_correction_seconds": "0.32",
+        "offset_correction_seconds": "0.32"
+      },
+      "micro": {
+        "true_positive": 2,
+        "false_positive": 21,
+        "false_negative": 82,
+        "precision": 0.08695652173913043,
+        "recall": 0.023809523809523808,
+        "f1": 0.037383177570093455
+      },
+      "discarded_invalid_after_correction": 0
+    }
+  ],
+  "boundary_precision_status": "native_grid_only_not_sample_accurate",
+  "calibration_status": "uncalibrated",
+  "limitations": [
+    "Validation optimization is not independent held-out performance.",
+    "Global corrections cannot recover events absent from the model.",
+    "320 ms grid spacing does not imply 10 ms or sample-accurate onset evidence."
+  ],
+  "reference_file_sha256": "3a28cd808cc87d8fe91018b88606912bcac501602fbaf5fb1cf14a002b897016",
+  "model_config_file_sha256": "06e07162899a024ea3e8e56e5d90aa4c1065aff44e2091f852669f48992adf02",
+  "class_map_file_sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429",
+  "precomputed_inputs": [
+    {
+      "recording_id": "rec_f8f45fb1f809c86180072d36",
+      "recording_metadata_sha256": "22132d21394b2ce4f8f93cb061dd362779b770e718cdc5f0c205cf29fc3a3513",
+      "model_windows_sha256": "e47bfa654a3ed830443fe533e2185a015b7f0c298d9a55b5ecfaf887fc3b96a5"
+    },
+    {
+      "recording_id": "rec_140d7274025d85c5572f9819",
+      "recording_metadata_sha256": "514a446487e1e28b03d79d1000590fee0eb1042165f6809665e2b4627ac8f4a8",
+      "model_windows_sha256": "e5a04ba127c8edba06c2b68aa19cb4d53ff2659babd7ddb3b6b462f9e5aa2434"
+    },
+    {
+      "recording_id": "rec_5b1d8c97a6ba1005e1ac67ad",
+      "recording_metadata_sha256": "b50d015f51210ea316ab92fb6ad683743ff0948af55581d91f374d1a531a4de0",
+      "model_windows_sha256": "1bc3bf4fdede3c5167fab36765f61b541de58fad31a86e9cb4be8245a43aec74"
+    },
+    {
+      "recording_id": "rec_17f8632d9bfa86809d58d55d",
+      "recording_metadata_sha256": "c038b0ebe9a4244a90c37f574a955d430d7cd96f5922560431d0e2be2f095235",
+      "model_windows_sha256": "1537433aa11024b12f65198fb8ba7f6c7c91e468a512600987212b62f6b16fe6"
+    },
+    {
+      "recording_id": "rec_9c9ae8dab6a8c52547502ea6",
+      "recording_metadata_sha256": "31aa3afaefc3a0c06d05cd3ff0240279940b3e0e543eae6c91a5b6b71a234a90",
+      "model_windows_sha256": "d1d37888760cd9753dde3f232d5ebb5793806946230ea8ae8eb1e739ee13d41d"
+    },
+    {
+      "recording_id": "rec_98723070935d2397e8ce6b08",
+      "recording_metadata_sha256": "d7f2a718d36f5d5b70d7e1fec319c96e88bcd2853106a9292b8de0ec7f2a5e26",
+      "model_windows_sha256": "c7dbfde30d3ff8597168acd73c01cca4e01ffab3053e242a858307391af37c2a"
+    },
+    {
+      "recording_id": "rec_792ae84cd224bfe928c21c40",
+      "recording_metadata_sha256": "49e443c479390c37006b9ac8a7319c29d40668f8bf6620af0e65b46c1027149b",
+      "model_windows_sha256": "cc052d48789ac42d6bcc52e4400c181382022d2cf5c2025c2d08ef5f0bb4992d"
+    },
+    {
+      "recording_id": "rec_188c9f189ccaca6fc2644f9c",
+      "recording_metadata_sha256": "23d3e27faa0d124b249d1e2de4226f28631831830fb858fe4d1c4fc41b571488",
+      "model_windows_sha256": "ccee541a2b341f769da2ae9841251b75ea89250b94c4c3df4972c4cfc36189a3"
+    },
+    {
+      "recording_id": "rec_b01dab9139adc5b631cbd083",
+      "recording_metadata_sha256": "bce46356b089725a03522df9cf19645e2d289cd021008d541aaeb9241e7fd57f",
+      "model_windows_sha256": "13d09e33efdb3e8f7f44b99baec087ff98dc876e8f2332ee1ddd530c9d7d0156"
+    },
+    {
+      "recording_id": "rec_429421d13c8ca231866b7cf2",
+      "recording_metadata_sha256": "4b15f8e607df14e35159ffca8c6c89bc0e12191407c7724ac6240474e9b88a4e",
+      "model_windows_sha256": "0fbb4538295ac6f466cfee4da1aab38de3efe1d7f6f5cf841fed70e77ff1960d"
+    },
+    {
+      "recording_id": "rec_4ecbf2d9c0e8e9cb248e1ba4",
+      "recording_metadata_sha256": "d1c3ae2678686632478d975de8c411b6b15a0019fcbdad13e2b05b9c5e46b3be",
+      "model_windows_sha256": "e7dbf6857baa2b69cb1d3fa38abc3111c3258b15a47dea41ad8d2e845e963a90"
+    },
+    {
+      "recording_id": "rec_ca1ab05d0d9a59a2700793c5",
+      "recording_metadata_sha256": "911f4a50baba3b1c2c4e16aa173cbef511921ac770a2192e681f8d110b95caed",
+      "model_windows_sha256": "f7ee0f3415889519f4cefe8ceb38a5b8976d7d6a918cb6653ad410fa8db60290"
+    },
+    {
+      "recording_id": "rec_b2e5930cf929382840be1330",
+      "recording_metadata_sha256": "51338f61aea14311fbc8eba09e2787a6a2bdd2bf94d2a8e65f0a0bbce088f680",
+      "model_windows_sha256": "39ae0d453d649cf9031ea0c3807c692ea19b4947ac0e1ffdb23b7e5075fd966b"
+    },
+    {
+      "recording_id": "rec_d1bf88bd4ef2b5f678cefec9",
+      "recording_metadata_sha256": "1455819578c5b7243d8efc26aec674f750d1380a4f15e1de4b687dc7c055e53f",
+      "model_windows_sha256": "729ca78313385baf814b5c3d133d30ad8719244a07f2827fc965acd599c582a2"
+    },
+    {
+      "recording_id": "rec_3ddafffc34c3d414e68556d2",
+      "recording_metadata_sha256": "4e80c623f0ef041526b8cf0d4db8b04cc797cadfac223257f09e2452cdb55e8a",
+      "model_windows_sha256": "0a9ef39dd5914fd35756feecfa3de381beb69f31b0fe6980ffbf7bbeb1d638de"
+    },
+    {
+      "recording_id": "rec_5ef9fda07b04526aeead7da0",
+      "recording_metadata_sha256": "2669e98130dba17940ee834982945958d85d7e232da4344f6ba5adf6508529dd",
+      "model_windows_sha256": "6dcaefa1dbed08cf4f78ed2081e295e16813e8389db5e06680f6408034fffa06"
+    },
+    {
+      "recording_id": "rec_d13aed1b414f49dc367434cc",
+      "recording_metadata_sha256": "1e049c806f885ae1f941ac30884e3c348fff1535a60dfe36f60fd0c18e63f304",
+      "model_windows_sha256": "b17968bca2bc5c8c961719d45616e07c3a600e68294aa409a5075e2b5ee3d2e4"
+    },
+    {
+      "recording_id": "rec_6aceab4d084a1c4ca3898150",
+      "recording_metadata_sha256": "6e49b9d992c6cabfb987c1ed7507a357d6a81bafb6b7ff9505e766d3b5342592",
+      "model_windows_sha256": "d2b5635b87e549e07965e0c5a3d7033d91de41981b72e5131f5269f5a039f6e7"
+    },
+    {
+      "recording_id": "rec_f6c4018e71c05c6c473777c8",
+      "recording_metadata_sha256": "c950f108e7ed983b84b09633fa4e5f0b14a340dacbaca066d0aff80080ff2048",
+      "model_windows_sha256": "ac1dad1cbb3866de62f6891ad30605d80072ca470f64bf54a3850374947b754e"
+    },
+    {
+      "recording_id": "rec_2375f38129b978e072209924",
+      "recording_metadata_sha256": "6c5f37a9fbc0fdbda91c0e7aa6ecd2a44f0725bc19931089f34aca49b37da95d",
+      "model_windows_sha256": "5a280745d223c8e797a0e9173e84917dcca20157d470bb6f5370fd43ef68cfb9"
+    },
+    {
+      "recording_id": "rec_980f0138a0f0b78fa6f408d6",
+      "recording_metadata_sha256": "cca0f0f25a175a4b4af3d8d2cf8517337cf9a76628b76da2a0d2b2fc56e70ed3",
+      "model_windows_sha256": "dafc463c62903dcd31810f65960dec4d53d83f0741e5c532fab90c2b28888fbb"
+    },
+    {
+      "recording_id": "rec_f22fb8a9ffdce3b0adbed8b3",
+      "recording_metadata_sha256": "5e2ce2f5b5bb7679fb583a0fa894808d12a31a08535d395abd179f8cf1d83a1f",
+      "model_windows_sha256": "514af7dacd67d73adbdd3bcdfef397b4d3731d75c75fd009c8cb37917e413a52"
+    },
+    {
+      "recording_id": "rec_ac8854827685d357b7d9428c",
+      "recording_metadata_sha256": "01bb195378ca6e7b89a29b6265d465f0847293ddf920093cdd78eecbc8674225",
+      "model_windows_sha256": "185780b22ff1256c9d315b52c60b87910971e69cb118b2ba581fd574e49e8987"
+    },
+    {
+      "recording_id": "rec_55db9df8533fc6caf2e12f79",
+      "recording_metadata_sha256": "f33762c58f08a48478e6f5e128749e79fbea70b3dd4d634d7c66bd46885af472",
+      "model_windows_sha256": "7fa8b71eb112e386528299f6af7888f3560105f25635ad855c4eb3d5844e059e"
+    },
+    {
+      "recording_id": "rec_4d62394dd3ae21688dfa3951",
+      "recording_metadata_sha256": "256ea1c4bb0d806eb60f118443900666698d049e02a1330988d20e175f03ede1",
+      "model_windows_sha256": "0bb5ea42c9ae273d8a2a9b7393d6716f506ffc12f3ff0c9dfba9d37132abc857"
+    },
+    {
+      "recording_id": "rec_caecb6337e597dfa13187425",
+      "recording_metadata_sha256": "4a11492500a5889d41f25dc75e6d42892ccb0a37f7518bf7c8d4b6965c495c82",
+      "model_windows_sha256": "00855c12126399f2e5263e2aa33353f3296dc9cd60bbb57d240482eac29d461a"
+    },
+    {
+      "recording_id": "rec_3f8f3691c6ae38544104788f",
+      "recording_metadata_sha256": "0c721ed6bffeac3f350a90047e5584120ebd2bba202a47eaa13d61bc4d8feac9",
+      "model_windows_sha256": "377656134bb11dc51c32817c0ce0d12287107e4b860acb3b884557d21cef2565"
+    },
+    {
+      "recording_id": "rec_5d255df0e4eaf1a1010fde53",
+      "recording_metadata_sha256": "f47f342f604a65a555d6c23ab0247207561be679a1c488145d22ded2198492af",
+      "model_windows_sha256": "7703d53c3eee9b07fcc82c2a1b447f14311e079b23a60cb5fc1b673b6d43aed9"
+    },
+    {
+      "recording_id": "rec_d1aa97388ae41b9680975e05",
+      "recording_metadata_sha256": "6ebecf84346b2f66e21530ea0f76f373b8e6edef2453765fa7adde29d154e69b",
+      "model_windows_sha256": "7c57bbf5e608e4048c7190bb168b21707aed201cf16cf7d7104dfb2d33620ff7"
+    },
+    {
+      "recording_id": "rec_a2e9e5cbf7ca4281f35a04e3",
+      "recording_metadata_sha256": "fed6232b6f225dfa195fe7d2ec18bb03ff516ae61695278100f1fb4d9c4fee29",
+      "model_windows_sha256": "1f169f43ea3326d71724783bf0bfba203d9f4279017c88e61024d37ef92bfee5"
+    }
+  ],
+  "wall_seconds": 0.8004939580005157,
+  "dry_run": false
+}

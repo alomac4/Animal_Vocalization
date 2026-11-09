@@ -1,0 +1,71 @@
+{
+  "purpose": "exploratory same-window camera visibility control; not held-out model selection",
+  "parent_original_frame_interval": [
+    1500,
+    1800
+  ],
+  "parent_audio_stream_index": 1,
+  "parent_excerpt_seconds": [
+    50,
+    60
+  ],
+  "same_selected_window": true,
+  "identical_decoded_audio": true,
+  "views": {
+    "top": {
+      "derived_source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+      "derived_video_interval_seconds": [
+        "124/15",
+        "148/15"
+      ],
+      "first_derived_frame_index": 248,
+      "end_derived_frame_index_exclusive": 296,
+      "frame_count": 48,
+      "raw_detection_boxes": 21,
+      "frames_with_raw_detection": 18,
+      "raw_detection_frame_fraction": 0.375,
+      "tracked_boxes": 7,
+      "frames_with_tracked_boxes": 7,
+      "tracked_frame_fraction": 0.14583333333333334,
+      "sparse_model_crops": 2,
+      "available_motion_pairs": 3,
+      "roi_reason_counts": {
+        "missing_dog_or_previous_region": 41,
+        "predicted_requires_review": 2,
+        "proposed_regions_require_review": 5
+      },
+      "audio_original_pcm_sha256": "e31f9e2409e77f976e85a14ebff1e504e624cfaed676c67df60d9960bbc747ca",
+      "audio_model_pcm_sha256": "4f91c499e07b02e6b9972be88dee103c24e8b2f1e0e425fd58c24a58a0857ecd",
+      "whole_pipeline_wall_seconds": 9.156561681011226,
+      "assigned_source_tracklet_id": null
+    },
+    "bottom": {
+      "derived_source_sha256": "9d82cae2ae0651a9e623e1b9620239a8796f00900aafe77f06a379054ef314e8",
+      "derived_video_interval_seconds": [
+        "124/15",
+        "148/15"
+      ],
+      "first_derived_frame_index": 248,
+      "end_derived_frame_index_exclusive": 296,
+      "frame_count": 48,
+      "raw_detection_boxes": 6,
+      "frames_with_raw_detection": 5,
+      "raw_detection_frame_fraction": 0.10416666666666667,
+      "tracked_boxes": 0,
+      "frames_with_tracked_boxes": 0,
+      "tracked_frame_fraction": 0.0,
+      "sparse_model_crops": 0,
+      "available_motion_pairs": 0,
+      "roi_reason_counts": {},
+      "audio_original_pcm_sha256": "e31f9e2409e77f976e85a14ebff1e504e624cfaed676c67df60d9960bbc747ca",
+      "audio_model_pcm_sha256": "4f91c499e07b02e6b9972be88dee103c24e8b2f1e0e425fd58c24a58a0857ecd",
+      "whole_pipeline_wall_seconds": 6.291945639997721,
+      "assigned_source_tracklet_id": null
+    }
+  },
+  "limitations": [
+    "Detector-box coverage is not source visibility ground truth.",
+    "Neither view supplies enough motion evidence for validated attribution.",
+    "No source assignment or physical-camera synchronization claim."
+  ]
+}

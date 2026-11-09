@@ -1,0 +1,11 @@
+{
+  "epochs": 100,
+  "checkpoint_selection": "validation_macro_f1",
+  "best_epoch": 93,
+  "test_confusion_total": 9014,
+  "test_accuracy_matches_confusion": true,
+  "unique_decoded_hashes": 76942,
+  "frozen_dog_splits_match_pilot": true,
+  "training_exit_code": 0,
+  "artifact_bytes": 19284676526
+}

@@ -1,0 +1,57 @@
+{
+  "test": {
+    "accuracy": 0.4645222327341533,
+    "macro_f1": 0.45860821546851155,
+    "balanced_accuracy": 0.463667689272397,
+    "confusion": [
+      [
+        62,
+        6,
+        5,
+        22,
+        51
+      ],
+      [
+        32,
+        95,
+        31,
+        30,
+        28
+      ],
+      [
+        17,
+        19,
+        99,
+        87,
+        15
+      ],
+      [
+        16,
+        22,
+        5,
+        89,
+        34
+      ],
+      [
+        44,
+        21,
+        37,
+        44,
+        146
+      ]
+    ]
+  },
+  "best_epoch": 96,
+  "best_validation_macro_f1": 0.4290453492581139,
+  "training_seconds": 30.36175054794876,
+  "majority_accuracy": {
+    "train": 0.26538461446762085,
+    "validation": 0.2226601094007492,
+    "test": 0.2762535512447357
+  },
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.7.1+cu128",
+  "peak_gpu_bytes": 858708480,
+  "size_head_trained": false,
+  "protocol": "dog-disjoint pilot; source/session grouping unavailable; no calibration claim"
+}

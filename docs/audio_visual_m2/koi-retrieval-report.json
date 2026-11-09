@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0",
+  "dataset": "Animal Re-Identification from Video: Koi supplementary retrieval probe",
+  "manifest_sha256": "4d87b402cfb4bc43116714562f661652f4f943ac876c705673d885ca0c22a45a",
+  "source_scope": "One koi video; not a dog, multi-session, tracking or open-set benchmark.",
+  "selection": "Two fixed first-half gallery and two fixed second-half query views per shared identity; no tuning or training.",
+  "encoder_version": "mobilenet-v3-small-pool576:torchvision0.22.1:047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f:resize256-centercrop224-imagenet-rgb-v1",
+  "legacy_hsv": {
+    "schema_version": "1.0",
+    "gallery_examples": 16,
+    "query_examples": 16,
+    "scored_known_queries": 16,
+    "excluded_unknown_query_ids": [],
+    "rank_1": 0.3125,
+    "mean_average_precision": 0.418030753968254,
+    "queries": [
+      {
+        "query_id": "Catherine_frame_00299.jpg",
+        "reference_identity_id": "1",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00043.jpg",
+        "top_similarity": 0.6489745077175706,
+        "rank_1_correct": false,
+        "average_precision": 0.14583333333333331
+      },
+      {
+        "query_id": "Catherine_frame_00320.jpg",
+        "reference_identity_id": "1",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00170.jpg",
+        "top_similarity": 0.6617803618634378,
+        "rank_1_correct": false,
+        "average_precision": 0.17142857142857143
+      },
+      {
+        "query_id": "Dwayne_frame_00458.jpg",
+        "reference_identity_id": "2",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.6632138290785183,
+        "rank_1_correct": false,
+        "average_precision": 0.41666666666666663
+      },
+      {
+        "query_id": "Dwayne_frame_00533.jpg",
+        "reference_identity_id": "2",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00019.jpg",
+        "top_similarity": 0.7023227481714456,
+        "rank_1_correct": false,
+        "average_precision": 0.325
+      },
+      {
+        "query_id": "Florence_frame_00491.jpg",
+        "reference_identity_id": "3",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00043.jpg",
+        "top_similarity": 0.7200453974761268,
+        "rank_1_correct": false,
+        "average_precision": 0.25
+      },
+      {
+        "query_id": "Florence_frame_00536.jpg",
+        "reference_identity_id": "3",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.6867026427661038,
+        "rank_1_correct": false,
+        "average_precision": 0.29166666666666663
+      },
+      {
+        "query_id": "Humphrey_frame_00415.jpg",
+        "reference_identity_id": "4",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00043.jpg",
+        "top_similarity": 0.6656829191815213,
+        "rank_1_correct": true,
+        "average_precision": 0.6666666666666666
+      },
+      {
+        "query_id": "Humphrey_frame_00468.jpg",
+        "reference_identity_id": "4",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00170.jpg",
+        "top_similarity": 0.7136095732761938,
+        "rank_1_correct": false,
+        "average_precision": 0.325
+      },
+      {
+        "query_id": "JP_frame_00477.jpg",
+        "reference_identity_id": "5",
+        "top_identity_id": "7",
+        "top_item_id": "Ruby_frame_00132.jpg",
+        "top_similarity": 0.7431214074443295,
+        "rank_1_correct": false,
+        "average_precision": 0.22619047619047616
+      },
+      {
+        "query_id": "JP_frame_00496.jpg",
+        "reference_identity_id": "5",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.714818038003868,
+        "rank_1_correct": false,
+        "average_precision": 0.19642857142857142
+      },
+      {
+        "query_id": "Jack_frame_00397.jpg",
+        "reference_identity_id": "6",
+        "top_identity_id": "6",
+        "top_item_id": "Jack_frame_00149.jpg",
+        "top_similarity": 0.7384195223137704,
+        "rank_1_correct": true,
+        "average_precision": 0.75
+      },
+      {
+        "query_id": "Jack_frame_00406.jpg",
+        "reference_identity_id": "6",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00043.jpg",
+        "top_similarity": 0.7273878022774225,
+        "rank_1_correct": false,
+        "average_precision": 0.1736111111111111
+      },
+      {
+        "query_id": "Ruby_frame_00468.jpg",
+        "reference_identity_id": "7",
+        "top_identity_id": "7",
+        "top_item_id": "Ruby_frame_00132.jpg",
+        "top_similarity": 0.7466320502630575,
+        "rank_1_correct": true,
+        "average_precision": 0.8333333333333333
+      },
+      {
+        "query_id": "Ruby_frame_00536.jpg",
+        "reference_identity_id": "7",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.7156584320814386,
+        "rank_1_correct": false,
+        "average_precision": 0.41666666666666663
+      },
+      {
+        "query_id": "Siobhan_frame_00349.jpg",
+        "reference_identity_id": "9",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.7735876934972015,
+        "rank_1_correct": true,
+        "average_precision": 0.8333333333333333
+      },
+      {
+        "query_id": "Siobhan_frame_00429.jpg",
+        "reference_identity_id": "9",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.6763324543295135,
+        "rank_1_correct": true,
+        "average_precision": 0.6666666666666666
+      }
+    ],
+    "scope": "closed_set_crop_retrieval_not_tracking_or_open_set_identity",
+    "score_semantics": "similarity_not_identity_probability"
+  },
+  "generic_encoder": {
+    "schema_version": "1.0",
+    "gallery_examples": 16,
+    "query_examples": 16,
+    "scored_known_queries": 16,
+    "excluded_unknown_query_ids": [],
+    "rank_1": 0.25,
+    "mean_average_precision": 0.3579946962759462,
+    "queries": [
+      {
+        "query_id": "Catherine_frame_00299.jpg",
+        "reference_identity_id": "1",
+        "top_identity_id": "5",
+        "top_item_id": "JP_frame_00001.jpg",
+        "top_similarity": 0.7168210809044628,
+        "rank_1_correct": false,
+        "average_precision": 0.3214285714285714
+      },
+      {
+        "query_id": "Catherine_frame_00320.jpg",
+        "reference_identity_id": "1",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00019.jpg",
+        "top_similarity": 0.6335727160133521,
+        "rank_1_correct": false,
+        "average_precision": 0.2
+      },
+      {
+        "query_id": "Dwayne_frame_00458.jpg",
+        "reference_identity_id": "2",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.8351998039476507,
+        "rank_1_correct": false,
+        "average_precision": 0.225
+      },
+      {
+        "query_id": "Dwayne_frame_00533.jpg",
+        "reference_identity_id": "2",
+        "top_identity_id": "2",
+        "top_item_id": "Dwayne_frame_00226.jpg",
+        "top_similarity": 0.75306998056998,
+        "rank_1_correct": true,
+        "average_precision": 0.6
+      },
+      {
+        "query_id": "Florence_frame_00491.jpg",
+        "reference_identity_id": "3",
+        "top_identity_id": "3",
+        "top_item_id": "Florence_frame_00001.jpg",
+        "top_similarity": 0.7417349283863267,
+        "rank_1_correct": true,
+        "average_precision": 0.8333333333333333
+      },
+      {
+        "query_id": "Florence_frame_00536.jpg",
+        "reference_identity_id": "3",
+        "top_identity_id": "3",
+        "top_item_id": "Florence_frame_00001.jpg",
+        "top_similarity": 0.6470078876110934,
+        "rank_1_correct": true,
+        "average_precision": 0.6111111111111112
+      },
+      {
+        "query_id": "Humphrey_frame_00415.jpg",
+        "reference_identity_id": "4",
+        "top_identity_id": "5",
+        "top_item_id": "JP_frame_00001.jpg",
+        "top_similarity": 0.7481433115742069,
+        "rank_1_correct": false,
+        "average_precision": 0.39285714285714285
+      },
+      {
+        "query_id": "Humphrey_frame_00468.jpg",
+        "reference_identity_id": "4",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.7051242996974404,
+        "rank_1_correct": false,
+        "average_precision": 0.13392857142857142
+      },
+      {
+        "query_id": "JP_frame_00477.jpg",
+        "reference_identity_id": "5",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.7258538866920758,
+        "rank_1_correct": false,
+        "average_precision": 0.41666666666666663
+      },
+      {
+        "query_id": "JP_frame_00496.jpg",
+        "reference_identity_id": "5",
+        "top_identity_id": "4",
+        "top_item_id": "Humphrey_frame_00043.jpg",
+        "top_similarity": 0.5935728478589377,
+        "rank_1_correct": false,
+        "average_precision": 0.13942307692307693
+      },
+      {
+        "query_id": "Jack_frame_00397.jpg",
+        "reference_identity_id": "6",
+        "top_identity_id": "3",
+        "top_item_id": "Florence_frame_00001.jpg",
+        "top_similarity": 0.7051864365377638,
+        "rank_1_correct": false,
+        "average_precision": 0.45
+      },
+      {
+        "query_id": "Jack_frame_00406.jpg",
+        "reference_identity_id": "6",
+        "top_identity_id": "3",
+        "top_item_id": "Florence_frame_00001.jpg",
+        "top_similarity": 0.7907064248029817,
+        "rank_1_correct": false,
+        "average_precision": 0.12222222222222222
+      },
+      {
+        "query_id": "Ruby_frame_00468.jpg",
+        "reference_identity_id": "7",
+        "top_identity_id": "3",
+        "top_item_id": "Florence_frame_00001.jpg",
+        "top_similarity": 0.8168664412973813,
+        "rank_1_correct": false,
+        "average_precision": 0.25
+      },
+      {
+        "query_id": "Ruby_frame_00536.jpg",
+        "reference_identity_id": "7",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.7906311763358697,
+        "rank_1_correct": false,
+        "average_precision": 0.2777777777777778
+      },
+      {
+        "query_id": "Siobhan_frame_00349.jpg",
+        "reference_identity_id": "9",
+        "top_identity_id": "3",
+        "top_item_id": "Florence_frame_00001.jpg",
+        "top_similarity": 0.8358723581323557,
+        "rank_1_correct": false,
+        "average_precision": 0.19166666666666665
+      },
+      {
+        "query_id": "Siobhan_frame_00429.jpg",
+        "reference_identity_id": "9",
+        "top_identity_id": "9",
+        "top_item_id": "Siobhan_frame_00219.jpg",
+        "top_similarity": 0.7391036280603651,
+        "rank_1_correct": true,
+        "average_precision": 0.5625
+      }
+    ],
+    "scope": "closed_set_crop_retrieval_not_tracking_or_open_set_identity",
+    "score_semantics": "similarity_not_identity_probability"
+  },
+  "wall_seconds": 2.238940236995404,
+  "automatic_enrollment_enabled": false,
+  "limitations": [
+    "Same-video halves are not independent recording sessions.",
+    "Generic visual embedding is not trained animal ReID.",
+    "This crop-only comparison does not measure detector/tracker IDF1 or HOTA.",
+    "No result is permission to enroll persistent household profiles."
+  ]
+}

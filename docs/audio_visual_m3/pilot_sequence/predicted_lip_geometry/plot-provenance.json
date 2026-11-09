@@ -1,0 +1,18 @@
+{
+  "preparation_sha256": "03853bbf1e6a4220db0704536872a6a641443e44057af37485d1ae6746bc5100",
+  "geometry_sha256": "1546c86bd052f773af837539c17615ae0e93995b1a8a6d5cc8187f1fc1894241",
+  "source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+  "acoustic_context_sha256": "7c33dc3a84ef5320125ed56cd9dffa5b974c30d7d379acb8ac24a230b068d0eb",
+  "view_mapping_sha256": "5728ff2a155214faac6dfb34ed115fb74e86d686a2c5fb1f1f2826b875c4e174",
+  "plot_sha256": "6fed1260ad7cf62b49238e37bea90faf3ca8c0b6f2707d9ea06d5fa2c6b30e3f",
+  "script_sha256": "92d66669a3628f5c03f2ff33a6ef8506c5444ebd6ac9fc6ac91ca6b687633f38",
+  "mouth_open_status": "not_inferred",
+  "assigned_source_tracklet_id": null,
+  "physical_av_alignment_verified": false,
+  "limitations": [
+    "Numerical prediction availability is not lip visibility or anatomical accuracy.",
+    "Mapped acoustic annotations describe soundtrack content, not visible source truth.",
+    "Lines connect adjacent available display samples only; missing frame slots are NaN gaps.",
+    "This plot does not measure model runtime or train a model."
+  ]
+}

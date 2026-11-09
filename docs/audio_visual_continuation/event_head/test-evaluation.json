@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "split": "test",
+  "recordings": 20,
+  "evaluated_recording_category_pairs": 40,
+  "known_negative_recording_category_pairs": 28,
+  "reference_events": 49,
+  "evaluated_predictions": 29,
+  "ignored_unlabeled_predictions": [],
+  "criteria": {
+    "onset_tolerance_seconds": "1/5",
+    "offset_tolerance_seconds": "1/5",
+    "minimum_iou": null,
+    "matching": "deterministic_maximum_cardinality",
+    "boundary_error_population": "collar_matched_events_only"
+  },
+  "micro": {
+    "true_positive": 2,
+    "false_positive": 27,
+    "false_negative": 47,
+    "precision": 0.06896551724137931,
+    "recall": 0.04081632653061224,
+    "f1": 0.05128205128205128
+  },
+  "by_category": {
+    "cat": {
+      "true_positive": 0,
+      "false_positive": 10,
+      "false_negative": 17,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "dog": {
+      "true_positive": 2,
+      "false_positive": 17,
+      "false_negative": 30,
+      "precision": 0.10526315789473684,
+      "recall": 0.0625,
+      "f1": 0.0784313725490196
+    }
+  },
+  "onset_error": {
+    "count": 2,
+    "mean_absolute_seconds": 0.10400226757369614,
+    "mean_signed_seconds": 0.05901360544217687,
+    "max_absolute_seconds": 0.163015873015873
+  },
+  "offset_error": {
+    "count": 2,
+    "mean_absolute_seconds": 0.0,
+    "mean_signed_seconds": 0.0,
+    "max_absolute_seconds": 0.0
+  },
+  "matches": [
+    {
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "category": "dog",
+      "prediction_event_id": "evt_327aa44e0621ec1e5bd2cff5",
+      "reference_event_id": "ref_a730478b8b51736835f726e2",
+      "onset_error_seconds": 0.163015873015873,
+      "offset_error_seconds": 0.0
+    },
+    {
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "category": "dog",
+      "prediction_event_id": "evt_6d550611881ebc9953498f8c",
+      "reference_event_id": "ref_ad07a8b24dfa24b41e9833c0",
+      "onset_error_seconds": -0.04498866213151927,
+      "offset_error_seconds": 0.0
+    }
+  ],
+  "misses": [
+    {
+      "recording_id": "rec_15c08d4e89a7b9b987b0fd99",
+      "category": "cat",
+      "event_id": "ref_1558d3bca1530ce8b63cd4a0"
+    },
+    {
+      "recording_id": "rec_15c08d4e89a7b9b987b0fd99",
+      "category": "cat",
+      "event_id": "ref_6ba8f05237f5d5d3fcb75fa3"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_03ce44dab1eb748028109a07"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_f182f07e17a50294cb6bb125"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_084303e9d469af6bb691db86"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_416dbd4f1d260dd33ef55f6f"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_2bf483c3459110401245b428"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_506661976f316ae3c6ac1d53"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_f94e5e7e347b98904756832a"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "ref_4587f434faf24e42edf4319e"
+    },
+    {
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "category": "cat",
+      "event_id": "ref_1959f17dd011312d2ca87ce0"
+    },
+    {
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "category": "cat",
+      "event_id": "ref_597c139abd9c9ea45aa9269d"
+    },
+    {
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "category": "cat",
+      "event_id": "ref_5f6a66fa47d7ee11162de3d8"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "dog",
+      "event_id": "ref_a42661c11ced2f60bf5ffbb3"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "dog",
+      "event_id": "ref_f55c0104a8d2ab68f2736b88"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "dog",
+      "event_id": "ref_03f7c8ffe0b07a8f80a33d07"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "dog",
+      "event_id": "ref_d337261498a816ecb441a3ee"
+    },
+    {
+      "recording_id": "rec_8c2a67d90e20b45c5bffdf4f",
+      "category": "dog",
+      "event_id": "ref_ede2e236cee7b83ee85335e1"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "ref_b2495d0caa6b7fc815903049"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "ref_b1ca154deef2d870a0c12424"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "ref_a996e255de40142e1999421d"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "ref_1ab986c1113bb7a944d99d20"
+    },
+    {
+      "recording_id": "rec_a7b1bee2a465413e02f24d93",
+      "category": "dog",
+      "event_id": "ref_dfab2787b6dbfa0310f42e8b"
+    },
+    {
+      "recording_id": "rec_a7b1bee2a465413e02f24d93",
+      "category": "dog",
+      "event_id": "ref_876b56417056a0289604782c"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_98ad88f7ea7c7b4d27944971"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_9da61c5fe6cbd43fc1113d84"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_ac9ff1e100fe0f59eaa14895"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_be2e6343a1b4a6f2fdd0afbe"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_780269bd8e3c0e9a790fd3b2"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_aefd16058d6ca8974879811c"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_7951b0498587988cfda05454"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "ref_bc29dff8c912a048a4693b82"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_4f98c5c5481a556a3826f7fa"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_859f192a5270025b01f559fc"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_71f2ed03c0a156d8652de826"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_b1cfae330357a96ec321db1b"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_86c2cc89873af06ca1914048"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_316b1bc5b1413ec1af4d522c"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "ref_ab9ccf4c1ee443a6943cf793"
+    },
+    {
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "category": "dog",
+      "event_id": "ref_39007610ca699923bee5aabf"
+    },
+    {
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "category": "dog",
+      "event_id": "ref_b906db111dae236ce03c9456"
+    },
+    {
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "category": "dog",
+      "event_id": "ref_4205a7f6eca1f07c5e3397f2"
+    },
+    {
+      "recording_id": "rec_bad4ddaa97e5dc99463b97c1",
+      "category": "dog",
+      "event_id": "ref_f67dc4c51459d376d5b6be58"
+    },
+    {
+      "recording_id": "rec_bad4ddaa97e5dc99463b97c1",
+      "category": "dog",
+      "event_id": "ref_5151a066c9c1a68a84d42931"
+    },
+    {
+      "recording_id": "rec_bad4ddaa97e5dc99463b97c1",
+      "category": "dog",
+      "event_id": "ref_3307f9caae73e66b5b45e96b"
+    },
+    {
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "category": "dog",
+      "event_id": "ref_27e89bd345120920fe56adaa"
+    },
+    {
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "category": "dog",
+      "event_id": "ref_ee0c326e138bdf47298570aa"
+    }
+  ],
+  "false_alarms": [
+    {
+      "recording_id": "rec_15c08d4e89a7b9b987b0fd99",
+      "category": "cat",
+      "event_id": "evt_c913cc73af487d7509836ff3"
+    },
+    {
+      "recording_id": "rec_3661c8880380f939a311acd6",
+      "category": "dog",
+      "event_id": "evt_2ab24b8da74cb5130ffc52f1"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "evt_7ca7de48c81cfb0997e0dd56"
+    },
+    {
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "category": "cat",
+      "event_id": "evt_60b5a58001ff0159883c2909"
+    },
+    {
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "category": "cat",
+      "event_id": "evt_162743feddaa5a986b74e746"
+    },
+    {
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "category": "cat",
+      "event_id": "evt_1b7b4464d74cf928e02be376"
+    },
+    {
+      "recording_id": "rec_65a49fa36f9d6a47a7a62ca4",
+      "category": "dog",
+      "event_id": "evt_4d273b0bc3d0c89d3c568adf"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "cat",
+      "event_id": "evt_b7f4a108588d0bc90bfb9195"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "dog",
+      "event_id": "evt_3e3fac64ec031208e3b08d8b"
+    },
+    {
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "category": "dog",
+      "event_id": "evt_14571656a1a642311367d212"
+    },
+    {
+      "recording_id": "rec_8c2a67d90e20b45c5bffdf4f",
+      "category": "dog",
+      "event_id": "evt_a9de0d60d82291bd538b4613"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "evt_efe7e778d2703e4339347c16"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "evt_a886ebb876a20dc225a8c988"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "evt_ff4be402a5544e0e4e7dafef"
+    },
+    {
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "category": "cat",
+      "event_id": "evt_48cf3c2a85e160bad6947eab"
+    },
+    {
+      "recording_id": "rec_a7b1bee2a465413e02f24d93",
+      "category": "dog",
+      "event_id": "evt_59d350e543d10674cdd6945c"
+    },
+    {
+      "recording_id": "rec_a7b1bee2a465413e02f24d93",
+      "category": "dog",
+      "event_id": "evt_654c56b3b11d2e0b86dc6739"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "evt_1a4671e98b5d207736f8acdc"
+    },
+    {
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "category": "dog",
+      "event_id": "evt_59ec6a8b4fecc5781c9c06d9"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "evt_201d7527bfa60c531a54b530"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "evt_ff01380fe68dc04499915901"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "evt_c49ed0fadc2c108e86bdeaee"
+    },
+    {
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "category": "dog",
+      "event_id": "evt_66b6c5a3e1a5280b575e5bb6"
+    },
+    {
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "category": "dog",
+      "event_id": "evt_84ad1051b8a976f54b7c1829"
+    },
+    {
+      "recording_id": "rec_bad4ddaa97e5dc99463b97c1",
+      "category": "dog",
+      "event_id": "evt_f95b11cd2152acd5909bb6a1"
+    },
+    {
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "category": "dog",
+      "event_id": "evt_12ccfd2e1d27657246291c33"
+    },
+    {
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "category": "dog",
+      "event_id": "evt_6be63d4c411a0917862e0ad8"
+    }
+  ],
+  "limitations": [
+    "Strong interval labels do not identify individual animals.",
+    "Matched-event boundary errors exclude missed events.",
+    "No minimum-error tie-breaking or calibrated probability is claimed."
+  ],
+  "protocol": "First and only frozen-head test evaluation; no subsequent test-driven tuning",
+  "head_source": "/workspace/av_m1_artifacts/event-head-v1/head.json"
+}

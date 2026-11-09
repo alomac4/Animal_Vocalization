@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "source_sha256": "fb47e7093d231bc29226baf23994c7d0bb38e2f7fbf22d11f29ca82bcdcabea5",
+  "source_snapshot_verified_unchanged": true,
+  "stages": [
+    {
+      "stage": "prepare",
+      "wall_seconds_including_cli_startup": 8.984606672995142,
+      "exit_code": 0
+    },
+    {
+      "stage": "sparse_selection",
+      "wall_seconds_including_cli_startup": 0.06403607499669306,
+      "exit_code": 0
+    },
+    {
+      "stage": "sparse_face",
+      "wall_seconds_including_cli_startup": 3.5222581140114926,
+      "exit_code": 0
+    },
+    {
+      "stage": "sparse_analysis",
+      "wall_seconds_including_cli_startup": 0.46510479200514965,
+      "exit_code": 0
+    }
+  ],
+  "whole_experiment_wall_seconds": 13.048327221011277,
+  "mode": "sparse",
+  "dense_workflow_cli_wall_seconds_including_shared_preparation": null,
+  "sparse_workflow_plus_comparator_cli_wall_seconds_including_shared_preparation": null,
+  "sparse_workflow_cli_wall_seconds": 13.036005654008477,
+  "model_crops_dense": 0,
+  "model_crops_sparse": 8,
+  "attribution_accuracy": null,
+  "assigned_source_tracklet_id": null,
+  "trusted_enrollment_enabled": false,
+  "limitations": [
+    "CLI wall includes Python imports/model startup/cache I/O; not warmed throughput.",
+    "Compare mode reads dense unverified outputs; sparse mode never reads/runs dense predictions.",
+    "Shared preparation searches longer audio than the analyzed video sequence.",
+    "No source or anatomical labels; no attribution accuracy, commercial clearance or GPU claim."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "comparison_base_commit": "55909bf4395c2732e6d7c4be106d169c1e212a3b",
+  "styles_unchanged": true,
+  "colors_unchanged": true,
+  "style_definition_sha256": "0222e8f00f7b771bfeb966a58b43ba630988abd86e4a2e23e3ea13c3e62743fc",
+  "color_definition_sha256": "cd18f0ad3c61dad52cd2f2acf83bd8f4aac69df7f39d4824e371b26f4df3ea94",
+  "mobile_app_sha256": "8adebe6a0b2ecfb1686aead983d89d7f0140c86490690be0ad02f22ea2c224cb",
+  "real_api_payload_mobile_parser": "ready;2intervals;0:03.50\u20130:05.00 and0:08.50\u20130:10.00",
+  "android_javascript_export": "passed offline Metro/Hermes;632modules; nativeAPKnotbuilt",
+  "android_bundle_directory": "/workspace/av_m3_artifacts/bark-app-demo-android-js",
+  "lint": "npm run lint unavailable: no configured lint script or ESLint; no dependencies installed",
+  "phone_tailscale_native_windows_gpu_verified": false
+}

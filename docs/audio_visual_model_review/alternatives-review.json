@@ -1,0 +1,48 @@
+[
+  {
+    "repository": "theMoro/EfficientSED",
+    "revision": "e3449bfd1f4922b81d82410ed842653f462bfca8",
+    "readme_sha256": "9462bdfb591bbcf81961ee0c2423c014e296180562e662e0bf0031da45eeae18",
+    "code_license": "MIT repository; separate checkpoint grant not verified",
+    "execution": "not downloaded or executed",
+    "selected_assets": [
+      {
+        "name": "fmn06_strong.pt",
+        "bytes": 6637146,
+        "url": "https://github.com/theMoro/EfficientSED/releases/download/v0.0.1/fmn06_strong.pt"
+      },
+      {
+        "name": "fmn10+tf-256_advanced-kd-weak-strong.pt",
+        "bytes": 20304913,
+        "url": "https://github.com/theMoro/EfficientSED/releases/download/v0.0.1/fmn10%2Btf-256_advanced-kd-weak-strong.pt"
+      },
+      {
+        "name": "fmn10_strong.pt",
+        "bytes": 15538778,
+        "url": "https://github.com/theMoro/EfficientSED/releases/download/v0.0.1/fmn10_strong.pt"
+      }
+    ]
+  },
+  {
+    "repository": "Audio-WestlakeU/ATST-SED",
+    "revision": "3cc3ccfd57b5808d34ad9ef2e89d562f9c220ff9",
+    "readme_sha256": "886925936ced870e857d44a26b6187b5e47da133731d8061f64249e209c95f6b",
+    "code_license": "MIT repository; separate checkpoint grant not verified",
+    "execution": "not downloaded or executed"
+  },
+  {
+    "repository": "DCASE-REPO/DESED_task",
+    "checkpoint_record": "https://zenodo.org/records/11280943",
+    "title": "DESED_task 2024 baseline pre-trained model",
+    "checkpoint_license": "cc-by-4.0",
+    "files": [
+      {
+        "name": "baseline_pretrained_2024.zip",
+        "bytes": 133305506,
+        "checksum": "md5:61a0ff3debeed845327ba5d5ee220578"
+      }
+    ],
+    "execution": "metadata only; no checkpoint download",
+    "compatibility_blocker": "Baseline additionally requires an embedding model and frontend/CRNN integration; checkpoint alone is not a self-contained detector. Code license separately needs review."
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-07",
+  "repository": "https://huggingface.co/datasets/ArlingtonCL2/Barkopedia_Individual_Dog_Recognition_Dataset",
+  "revision": "b6682b12d582c3741907368a5c3ec46c1dee37d6",
+  "declared_license": "MIT dataset card",
+  "task": "Closed-set individual-dog bark-audio classification; not source attribution among visible dogs",
+  "metadata_review": [
+    {
+      "file": "train_labels.csv",
+      "bytes": 97766,
+      "sha256": "191ae53d166bc4fc39725f6d42ef21940c222e48b20e56157d9718e22aa5e358",
+      "columns": [
+        "audio_id",
+        "pred_dog_id"
+      ],
+      "rows": 7137,
+      "unique_dog_ids": 60,
+      "dog_id_min": 1,
+      "dog_id_max": 60
+    },
+    {
+      "file": "validation_labels.csv",
+      "bytes": 32528,
+      "sha256": "95f1cec73ed694337974271eecad518b8bf3f9f6c16e19c3fc99d82c38cc41ce",
+      "columns": [
+        "audio_id",
+        "pred_dog_id"
+      ],
+      "rows": 709,
+      "unique_dog_ids": 60,
+      "dog_id_min": 1,
+      "dog_id_max": 60
+    }
+  ],
+  "overlapping_audio_id_strings_between_csvs": 0,
+  "audio_or_video_downloaded": false,
+  "video_or_source_frame_annotations_found": false,
+  "limits": [
+    "Filename disjointness does not establish disjoint source recordings, sessions or acoustic content.",
+    "README describes7137train/1787test with709public and1078private; validation_labels.csv actually exposes709rows.",
+    "pred_dog_id is the dataset label-column name; card describes labels as manually verified, not model pseudo labels.",
+    "No audio-content duplicates, pretrained overlap or cross-device generalization audited."
+  ]
+}

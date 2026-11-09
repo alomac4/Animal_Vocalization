@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "seed": 0,
+  "model": "panns_sed",
+  "model_rate": 32000,
+  "checkpoint": "/workspace/av_m1_artifacts/panns/Cnn14_DecisionLevelMax.pth",
+  "checkpoint_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142",
+  "window_seconds": 0.32,
+  "hop_seconds": 0.32,
+  "top_k": 5,
+  "category_mids": {
+    "dog": [
+      "/m/0bt9lr",
+      "/m/05tny_",
+      "/m/07qf0zm",
+      "/m/07rc7d9",
+      "/m/0ghcn6",
+      "/t/dd00136"
+    ],
+    "cat": [
+      "/m/01yrx",
+      "/m/02yds9",
+      "/m/07qrkrw"
+    ],
+    "bird": [
+      "/m/015p6",
+      "/m/020bb7",
+      "/m/07pggtn",
+      "/m/09b5t",
+      "/m/07qn5dc"
+    ]
+  },
+  "proposal_thresholds": {
+    "dog": 0.3,
+    "cat": 0.3,
+    "bird": 0.3
+  },
+  "audio_to_video_offset_seconds": null,
+  "max_input_seconds": 30
+}

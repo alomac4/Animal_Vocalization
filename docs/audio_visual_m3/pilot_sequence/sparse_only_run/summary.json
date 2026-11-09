@@ -1,0 +1,398 @@
+{
+  "schema_version": "1.0",
+  "source_sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+  "preparation_sha256": "0f26e4ac6da255da3aa931863dcf6db00cf68583167052270ce0d02a39a717cd",
+  "dense_analysis_sha256": null,
+  "sparse_predictions_sha256": "9fe733f4a3ad173b674c6038a2fd841999bb18de9c019327b5aaff2924fa68e5",
+  "policy": "every6originalframes_plus_first_track_observation; atmost5flowsteps; no correlation-selected parameters",
+  "dense_localization_executed": false,
+  "dense_model_crops": 0,
+  "observed_dog_crops": 202,
+  "sparse_model_crops": 36,
+  "localization_sampling_fraction": 0.1782178217821782,
+  "localization_call_reduction_fraction": null,
+  "dense_localization_wall_seconds": null,
+  "sparse_localization_and_flow_wall_seconds": 7.058262138001737,
+  "localization_stage_speedup_in_this_run": null,
+  "sparse_stage_wall_seconds": {
+    "pretrained_batch": 6.928758023001137,
+    "roi_propagation": 0.1295041150006,
+    "motion": 0.14495215700299013,
+    "synchrony_controls": 0.17135518799477722
+  },
+  "dense_available_motion_pairs": null,
+  "sparse_available_motion_pairs": 122,
+  "sparse_roi_reason_counts": {
+    "predicted_requires_review": 36,
+    "proposed_regions_require_review": 123,
+    "head_motion_inconsistent": 12,
+    "missing_dog_or_previous_region": 117
+  },
+  "dense_prediction_comparison": {
+    "executed": false,
+    "not_ground_truth": true,
+    "paired_regions": 0,
+    "mean_mouth_roi_iou": null
+  },
+  "recording_id": "rec_ef4d869f0bf8c86493f28f07",
+  "analyzed_audio_stream_index": 1,
+  "source_video_interval_seconds": [
+    "79079/15000",
+    "103103/15000"
+  ],
+  "whole_dog_control_included": false,
+  "attribution_status": "abstained",
+  "assigned_source_tracklet_id": null,
+  "mouth_open_status": "not_inferred",
+  "trusted_enrollment_enabled": false,
+  "limitations": [
+    "Dense landmarks are an unverified comparator, not anatomical or vocalizer truth.",
+    "Lower cost does not establish equal/better attribution accuracy; occlusion can still fool flow.",
+    "One short CPU sequence with different batch startup counts; not sustained GPU/FPS measurement.",
+    "Both methods use the same unverified landmark envelope and no human source labels."
+  ],
+  "signal_summary": [
+    {
+      "tracklet_id": "ocsort_1",
+      "measured_pairs": 47,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.26443581330651056,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.4698800153011538,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.17855925550543064,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.09833044433277392,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.46619512373559374,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.02393772998235601,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_2",
+      "measured_pairs": 38,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.4227946941801679,
+              "paired_points": 59,
+              "coverage_fraction": 0.7283950617283951,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.13760741099628215,
+              "paired_points": 59,
+              "coverage_fraction": 0.7283950617283951,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.3976977872477216,
+              "paired_points": 59,
+              "coverage_fraction": 0.7283950617283951,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.3057066815479081,
+              "paired_points": 59,
+              "coverage_fraction": 0.7283950617283951,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.15694969003244272,
+              "paired_points": 59,
+              "coverage_fraction": 0.7283950617283951,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.2710142353828677,
+              "paired_points": 59,
+              "coverage_fraction": 0.7283950617283951,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_3",
+      "measured_pairs": 11,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.6145404160021889,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.585497034410496,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.611812450616693,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.2781523859905736,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.4380187391298627,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.17807377445077033,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_4",
+      "measured_pairs": 12,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.4589249403167544,
+              "paired_points": 19,
+              "coverage_fraction": 0.2345679012345679,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.2998303294016027,
+              "paired_points": 19,
+              "coverage_fraction": 0.2345679012345679,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.11706728388190135,
+              "paired_points": 19,
+              "coverage_fraction": 0.2345679012345679,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.5643771446519587,
+              "paired_points": 19,
+              "coverage_fraction": 0.2345679012345679,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.3084312571371845,
+              "paired_points": 19,
+              "coverage_fraction": 0.2345679012345679,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.048197478803472936,
+              "paired_points": 19,
+              "coverage_fraction": 0.2345679012345679,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_5",
+      "measured_pairs": 13,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.37785076997025435,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.6066609907273527,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.60366426406371,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.33448070217421255,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.5929760048182908,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.5698717904164201,
+              "paired_points": 14,
+              "coverage_fraction": 0.1728395061728395,
+              "status": "available"
+            }
+          },
+          "physical_alignment_verified": false
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_7",
+      "measured_pairs": 1,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "physical_alignment_verified": false
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "physical_alignment_verified": false
+        }
+      ]
+    }
+  ]
+}

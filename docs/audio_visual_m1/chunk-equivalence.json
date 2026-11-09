@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic forward equivalence only; no animal labels or accuracy claim",
+  "seed": 0,
+  "model_samples": 640017,
+  "native_bins": 62,
+  "chunk_seconds": 0.5803163780001341,
+  "whole_seconds": 0.4257445179973729,
+  "max_absolute_score_difference": 0.0,
+  "peak_rss_kib": 1067264,
+  "short_recording_native_bins": 1,
+  "short_right_padding_model_samples": 7040
+}

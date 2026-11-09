@@ -1,0 +1,14 @@
+{
+  "source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+  "wall_seconds": 16.300834732013755,
+  "real_visual_gpu_worker": true,
+  "real_audio_and_face_models": true,
+  "audio_runtime": "isolated CPU audio and nested TF children",
+  "bark_intervals": 2,
+  "suggestions": 0,
+  "final_visual_dogs": 1,
+  "authentication_and_exports_passed": true,
+  "retention_cleanup_passed": true,
+  "attribution_accuracy": null,
+  "native_phone_or_windows_validation": false
+}

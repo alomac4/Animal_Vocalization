@@ -1,0 +1,700 @@
+{
+  "schema_version": "dog_predicted_lip_geometry_v1",
+  "source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+  "preparation_sha256": "03853bbf1e6a4220db0704536872a6a641443e44057af37485d1ae6746bc5100",
+  "dense_face_report_sha256": [
+    "9733d20641cd74c1fe60418f31645c7ce86046e6ef900628aeb68fb096a8c50d"
+  ],
+  "landmark_model_sha256": "4036cd3d332f75be99e267b414ab74e08d4c3a2d4e123d5df7db543b995dcaca",
+  "source_video_interval_seconds": [
+    "124/15",
+    "148/15"
+  ],
+  "available_frame_predictions": 38,
+  "available_adjacent_changes": 35,
+  "absolute_adjacent_change_audio_controls": [
+    {
+      "tracklet_id": "ocsort_2",
+      "primary_unverified_alignment": {
+        "schema_version": "1.0",
+        "recording_id": "rec_ef357f2ce8ead5f02cd24722",
+        "feature_kind": "experimental_envelope_motion_correlation",
+        "interpretation": "Correlation and camera compensation do not establish source ownership, species, intent or identity.",
+        "sample_count_interpretation": "Paired points are resampled feature-grid values, not independent original measurements.",
+        "alignment_status": "unverified",
+        "overlap_status": "unknown",
+        "primary": {
+          "lag_seconds": "0",
+          "local": {
+            "correlation": null,
+            "paired_points": 0,
+            "coverage_fraction": 0.0,
+            "status": "insufficient_paired_evidence"
+          },
+          "global": {
+            "correlation": null,
+            "paired_points": 0,
+            "coverage_fraction": 0.0,
+            "status": "insufficient_paired_evidence"
+          },
+          "compensated": {
+            "correlation": null,
+            "paired_points": 0,
+            "coverage_fraction": 0.0,
+            "status": "insufficient_paired_evidence"
+          }
+        },
+        "missing": {
+          "local": true,
+          "global": true,
+          "compensated": true
+        },
+        "signal_quality": {
+          "original_motion_frames": 47,
+          "occluded_frames": 0,
+          "tiny_frames": 0,
+          "unobserved_original_frame_count": 0,
+          "intervals_exceeding_visual_gap": 0,
+          "cadence_supported_frames": 47,
+          "insufficient_visual_cadence": false,
+          "occlusion_mask_supplied": false,
+          "tiny_crop_mask_supplied": false,
+          "global_motion_supplied": false,
+          "quality_note": "Missing or invalid visual evidence is unavailable, never evidence of silence.",
+          "audio_feature_frames": 500,
+          "available_audio_grid_points": 80,
+          "local_observed_usable_frames": 35,
+          "global_observed_usable_frames": 0
+        },
+        "timing": {
+          "analysis_start_seconds": "124/15",
+          "analysis_end_seconds": "148/15",
+          "grid_step_seconds": "1/50",
+          "grid_points": 80,
+          "audio_original_sample_rate": 48000,
+          "audio_original_sample_frames": 480000,
+          "audio_stream_start_seconds": "0",
+          "audio_offset_seconds": null,
+          "audio_feature_time_convention": "original_sample_support_midpoint",
+          "motion_time_convention": "original_frame_presentation_start",
+          "motion_time_base": "1/15360",
+          "original_frame_indices": [
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295
+          ],
+          "lag_sign_convention": "audio(t) compared with motion(t+lag)",
+          "interpolation": "linear between adjacent valid measurements; no extrapolation or missing-frame bridging"
+        },
+        "policy": {
+          "fixed_lag_seconds": "0",
+          "lag_selection": "fixed_configuration_no_event_shift_optimization",
+          "max_abs_lag_seconds": "1",
+          "max_visual_gap_seconds": "1/10",
+          "max_audio_gap_seconds": "1/20",
+          "minimum_paired_points": 8,
+          "audio_envelope_kind": "20ms_original_rate_multichannel_RMS",
+          "motion_units": "adjacent_frame_change_in_predicted_2d_lip_distance_over_landmarks_0_34_RMS_radius",
+          "region_kind": "predicted_normalized_2d_lip_separation_change_visibility_unverified",
+          "compensation": "signed_local_minus_caller_supplied_global_in_same_units"
+        },
+        "diagnostic_lags": [
+          {
+            "lag_seconds": "-1",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "-1/2",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "-1/4",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "1/4",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "1/2",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "1",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        ],
+        "ablations": {
+          "shuffle_seed": 0,
+          "shuffle_method": "deterministic permutation of available feature-grid envelope values",
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "local_shuffle_correlation_delta": null,
+          "attribution_ablation_status": "not_evaluated_no_attribution_model"
+        },
+        "limitations": [
+          "timing_feature_only_not_vocalizer_probability",
+          "moving_silent_animal_and_global_pan_can_correlate",
+          "speech_playback_or_music_may_drive_the_envelope",
+          "multiple_source_envelopes_are_not_individual_sources",
+          "no_mouth_anatomy_or_acoustic_enrollment_inferred"
+        ]
+      },
+      "container_zero_correction_diagnostic_only": {
+        "schema_version": "1.0",
+        "recording_id": "rec_ef357f2ce8ead5f02cd24722",
+        "feature_kind": "experimental_envelope_motion_correlation",
+        "interpretation": "Correlation and camera compensation do not establish source ownership, species, intent or identity.",
+        "sample_count_interpretation": "Paired points are resampled feature-grid values, not independent original measurements.",
+        "alignment_status": "supplied_offset",
+        "overlap_status": "unknown",
+        "primary": {
+          "lag_seconds": "0",
+          "local": {
+            "correlation": -0.007692279494652632,
+            "paired_points": 54,
+            "coverage_fraction": 0.675,
+            "status": "available"
+          },
+          "global": {
+            "correlation": null,
+            "paired_points": 0,
+            "coverage_fraction": 0.0,
+            "status": "insufficient_paired_evidence"
+          },
+          "compensated": {
+            "correlation": null,
+            "paired_points": 0,
+            "coverage_fraction": 0.0,
+            "status": "insufficient_paired_evidence"
+          }
+        },
+        "missing": {
+          "local": false,
+          "global": true,
+          "compensated": true
+        },
+        "signal_quality": {
+          "original_motion_frames": 47,
+          "occluded_frames": 0,
+          "tiny_frames": 0,
+          "unobserved_original_frame_count": 0,
+          "intervals_exceeding_visual_gap": 0,
+          "cadence_supported_frames": 47,
+          "insufficient_visual_cadence": false,
+          "occlusion_mask_supplied": false,
+          "tiny_crop_mask_supplied": false,
+          "global_motion_supplied": false,
+          "quality_note": "Missing or invalid visual evidence is unavailable, never evidence of silence.",
+          "audio_feature_frames": 500,
+          "available_audio_grid_points": 80,
+          "local_observed_usable_frames": 35,
+          "global_observed_usable_frames": 0
+        },
+        "timing": {
+          "analysis_start_seconds": "124/15",
+          "analysis_end_seconds": "148/15",
+          "grid_step_seconds": "1/50",
+          "grid_points": 80,
+          "audio_original_sample_rate": 48000,
+          "audio_original_sample_frames": 480000,
+          "audio_stream_start_seconds": "0",
+          "audio_offset_seconds": "0",
+          "audio_feature_time_convention": "original_sample_support_midpoint",
+          "motion_time_convention": "original_frame_presentation_start",
+          "motion_time_base": "1/15360",
+          "original_frame_indices": [
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295
+          ],
+          "lag_sign_convention": "audio(t) compared with motion(t+lag)",
+          "interpolation": "linear between adjacent valid measurements; no extrapolation or missing-frame bridging"
+        },
+        "policy": {
+          "fixed_lag_seconds": "0",
+          "lag_selection": "fixed_configuration_no_event_shift_optimization",
+          "max_abs_lag_seconds": "1",
+          "max_visual_gap_seconds": "1/10",
+          "max_audio_gap_seconds": "1/20",
+          "minimum_paired_points": 8,
+          "audio_envelope_kind": "20ms_original_rate_multichannel_RMS",
+          "motion_units": "adjacent_frame_change_in_predicted_2d_lip_distance_over_landmarks_0_34_RMS_radius",
+          "region_kind": "predicted_normalized_2d_lip_separation_change_visibility_unverified",
+          "compensation": "signed_local_minus_caller_supplied_global_in_same_units"
+        },
+        "diagnostic_lags": [
+          {
+            "lag_seconds": "-1",
+            "local": {
+              "correlation": 0.48333024750932235,
+              "paired_points": 20,
+              "coverage_fraction": 0.25,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "-1/2",
+            "local": {
+              "correlation": -0.32998308988935,
+              "paired_points": 30,
+              "coverage_fraction": 0.375,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "-1/4",
+            "local": {
+              "correlation": -0.15651301363186956,
+              "paired_points": 42,
+              "coverage_fraction": 0.525,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.007692279494652632,
+              "paired_points": 54,
+              "coverage_fraction": 0.675,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "1/4",
+            "local": {
+              "correlation": -0.28684449790698496,
+              "paired_points": 51,
+              "coverage_fraction": 0.6375,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "1/2",
+            "local": {
+              "correlation": -0.2526997555530373,
+              "paired_points": 39,
+              "coverage_fraction": 0.4875,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          {
+            "lag_seconds": "1",
+            "local": {
+              "correlation": 0.3705348096239537,
+              "paired_points": 27,
+              "coverage_fraction": 0.3375,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        ],
+        "ablations": {
+          "shuffle_seed": 0,
+          "shuffle_method": "deterministic permutation of available feature-grid envelope values",
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.050444561619274846,
+              "paired_points": 54,
+              "coverage_fraction": 0.675,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 54,
+              "coverage_fraction": 0.675,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "local_shuffle_correlation_delta": 0.04275228212462221,
+          "attribution_ablation_status": "not_evaluated_no_attribution_model"
+        },
+        "limitations": [
+          "timing_feature_only_not_vocalizer_probability",
+          "moving_silent_animal_and_global_pan_can_correlate",
+          "speech_playback_or_music_may_drive_the_envelope",
+          "multiple_source_envelopes_are_not_individual_sources",
+          "no_mouth_anatomy_or_acoustic_enrollment_inferred"
+        ]
+      }
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/analyze_dog_lip_geometry.py": "c51a9d5e22aef67ac2201660ea98207eeef080f45c0ce187b3aeb1b9bc2fd3a6",
+    "backend/audio_visual/lip_geometry.py": "71a8ea244025c6c296fcd4f0ee655cd412389bb64758cf239a10058c068973f8",
+    "docs/audio_visual_model_review/dogflw-anatomy-followup.md": "d8c134e70b6c110977d74eef4ae87e48a13595bba627b40db3363ab3c94d5115"
+  },
+  "wall_seconds_cached_analysis_only": 0.14806448298622854,
+  "limitations": [
+    "Model estimates hidden landmarks; per-point visibility is unavailable.",
+    "Documented anatomical schema does not verify prediction accuracy or physical aperture.",
+    "2D distance/radius normalization does not correct yaw, perspective, ears or fur motion.",
+    "Missing frames/quality remain unavailable; no sparse-keyframe interpolation.",
+    "Signed/absolute adjacent changes have different units from per-frame separation.",
+    "Fixed-lag audio correlation controls are uncalibrated diagnostics, not source or mouth-open decisions.",
+    "Analysis runtime excludes all earlier decoding/detection/dense landmark inference."
+  ],
+  "full_local_report_sha256": "1546c86bd052f773af837539c17615ae0e93995b1a8a6d5cc8187f1fc1894241"
+}

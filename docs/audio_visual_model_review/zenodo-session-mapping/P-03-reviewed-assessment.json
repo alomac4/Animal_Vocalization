@@ -1,0 +1,18 @@
+{
+  "schema_version": "reviewed_soundtrack_mapping_assessment_v1",
+  "review_date": "2026-11-07",
+  "reviewer_kind": "coding_agent_evidence_review_not_independent_human_ground_truth",
+  "diagnostic_file": "P-03-diagnostic.json",
+  "diagnostic_sha256": "114e9ed6a363522ad918ffad464c7c0599534e07c08261b5b222ea8b38962de7",
+  "video_sha256": "edc7b80cec984963cf096a6449946bf89d2145b55e3cc29842fc1f8659ed4c1b",
+  "session_audio_sha256": "ebad3e5d1e9aecc966aa3d9e8a224dfbd771714c7be553665424df53df8f0eec",
+  "physical_camera_alignment_verified": false,
+  "visible_source_ground_truth": false,
+  "trusted_enrollment_enabled": false,
+  "decision": "accept_embedded_soundtrack_clock_mapping_for_development_only",
+  "accepted_video_audio_minus_session_audio_seconds": "927/20",
+  "offset_convention": "native video embedded soundtrack time = native session annotation time +927/20seconds",
+  "resolution_seconds": "1/100",
+  "review_reason": "Allfivefixed distributed20s queries agree46.35s; correlations.850..957 clearlyabove shuffled.218..393 and distant alternatives.379..666; whole209s sessioncorr.949966 and alternative.219552. No drift observed on10msgrid at those queries; no sampleaccurateuncertainty bound claimed.",
+  "scope": "P-03-S-P_1 session audio only, whole209s soundtrack content; not P-03session2, other participants, original camera synchronization, or visible vocalizer labels."
+}

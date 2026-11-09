@@ -1,0 +1,279 @@
+{
+  "purpose": "nondeployed_active_barker_feasibility",
+  "status": "complete",
+  "epochs_completed": 100,
+  "best_validation_epoch": 36,
+  "checkpoint_sha256": "0c55a8f03472609421aa521c1538febe84b30eb3dc18130211f107aae60ee42e",
+  "manifest_sha256": "46001f3298394e8991fe8823b723436eb215b3adffa66cc212d482fa8fed209d",
+  "feature_sha256": "abd985a3de67a99430cb740339d2b50c92d769f9c903d7a456ba745f9e25aceb",
+  "source_partition": {
+    "_4rolMIFkgQ": "test",
+    "5SFxo4VFhBM": "test",
+    "KfCBT0XvTPw": "validation",
+    "GKg2m4lweM0": "validation",
+    "9UYSs3XoEvA": "train",
+    "c5nYE9kEul0": "train",
+    "AZSGKyV5424": "train",
+    "MBVmnJ7b1rE": "train",
+    "i86L3VY3NSg": "train"
+  },
+  "source_group_counts": {
+    "train": 5,
+    "validation": 2,
+    "test": 1
+  },
+  "sample_counts": {
+    "train": {
+      "1": 12,
+      "0": 8
+    },
+    "validation": {
+      "0": 14,
+      "1": 7
+    },
+    "test": {
+      "0": 2,
+      "1": 2
+    }
+  },
+  "validation": {
+    "annotated_frames": 8,
+    "qualified_frames": 5,
+    "qualified_reference_matches": 3,
+    "qualified_reference_precision": 0.6,
+    "reference_match_coverage": 0.375,
+    "frames": [
+      {
+        "clip": "GKg2m4lweM0_00017",
+        "frame_index": 68,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.8027860647762292,
+        "score_margin": 0.13568586111068726,
+        "qualified_diagnostic": true,
+        "qualified_reference_match": true,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "GKg2m4lweM0_00017",
+        "frame_index": 109,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.9073163437321924,
+        "score_margin": 0.08476251363754272,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "GKg2m4lweM0_00017",
+        "frame_index": 172,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.976363243631783,
+        "score_margin": 0.10127925872802734,
+        "qualified_diagnostic": true,
+        "qualified_reference_match": true,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "GKg2m4lweM0_00017",
+        "frame_index": 216,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.0,
+        "score_margin": 0.09402132034301758,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "GKg2m4lweM0_00017",
+        "frame_index": 287,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.43541747245256535,
+        "score_margin": 0.6854720041155815,
+        "qualified_diagnostic": true,
+        "qualified_reference_match": false,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "KfCBT0XvTPw_00008",
+        "frame_index": 88,
+        "candidate_count": 4,
+        "usable_candidates": 4,
+        "top_candidate_reference_iou": 0.9406610993327428,
+        "score_margin": 0.0991525650024414,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "KfCBT0XvTPw_00008",
+        "frame_index": 124,
+        "candidate_count": 4,
+        "usable_candidates": 4,
+        "top_candidate_reference_iou": 0.9319639779254414,
+        "score_margin": 0.3995707035064697,
+        "qualified_diagnostic": true,
+        "qualified_reference_match": true,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "KfCBT0XvTPw_00008",
+        "frame_index": 160,
+        "candidate_count": 4,
+        "usable_candidates": 4,
+        "top_candidate_reference_iou": 0.0,
+        "score_margin": 0.21678560972213745,
+        "qualified_diagnostic": true,
+        "qualified_reference_match": false,
+        "assigned_dog_id": null
+      }
+    ]
+  },
+  "test": {
+    "annotated_frames": 6,
+    "qualified_frames": 1,
+    "qualified_reference_matches": 1,
+    "qualified_reference_precision": 1.0,
+    "reference_match_coverage": 0.16666666666666666,
+    "frames": [
+      {
+        "clip": "5SFxo4VFhBM_00015",
+        "frame_index": 112,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.8910012086865137,
+        "score_margin": 0.0967145562171936,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "5SFxo4VFhBM_00015",
+        "frame_index": 160,
+        "candidate_count": 2,
+        "usable_candidates": 2,
+        "top_candidate_reference_iou": 0.9136911290405693,
+        "score_margin": 0.1458386778831482,
+        "qualified_diagnostic": true,
+        "qualified_reference_match": true,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "_4rolMIFkgQ_00028",
+        "frame_index": 36,
+        "candidate_count": 2,
+        "usable_candidates": 0,
+        "top_candidate_reference_iou": null,
+        "score_margin": null,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "_4rolMIFkgQ_00028",
+        "frame_index": 136,
+        "candidate_count": 1,
+        "usable_candidates": 1,
+        "top_candidate_reference_iou": 0.24345198694103135,
+        "score_margin": null,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "_4rolMIFkgQ_00028",
+        "frame_index": 179,
+        "candidate_count": 2,
+        "usable_candidates": 0,
+        "top_candidate_reference_iou": null,
+        "score_margin": null,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      },
+      {
+        "clip": "_4rolMIFkgQ_00028",
+        "frame_index": 243,
+        "candidate_count": 1,
+        "usable_candidates": 1,
+        "top_candidate_reference_iou": 0.39331776799032087,
+        "score_margin": null,
+        "qualified_diagnostic": false,
+        "qualified_reference_match": null,
+        "assigned_dog_id": null
+      }
+    ]
+  },
+  "policy": "two or more fully observed candidates; raw sigmoid >=0.5 and margin >=0.1; no threshold fitting",
+  "all_sample_scores": [
+    0.6822819113731384,
+    0.778996467590332,
+    0.7009610533714294,
+    0.8467997312545776,
+    0.9824122786521912,
+    0.7736966609954834,
+    0.9715890884399414,
+    0.4275009334087372,
+    0.9766749143600464,
+    0.9692200422286987,
+    0.7197614312171936,
+    0.9828782081604004,
+    0.6193181276321411,
+    0.20071861147880554,
+    0.9790497422218323,
+    0.5878746509552002,
+    0.7235605120658875,
+    0.7881037592887878,
+    0.7033412456512451,
+    0.7901977300643921,
+    0.6889184713363647,
+    0.7723134756088257,
+    0.6782921552658081,
+    0.07503814250230789,
+    0.7605101466178894,
+    0.6599352359771729,
+    0.2809322774410248,
+    0.5607826709747314,
+    0.04996006190776825,
+    0.8339057564735413,
+    0.43433505296707153,
+    0.07465249300003052,
+    0.3279021382331848,
+    0.45310723781585693,
+    0.7627140283584595,
+    0.04286221042275429,
+    0.545928418636322,
+    0.9783552885055542,
+    0.9703858494758606,
+    0.004837201442569494,
+    0.36718058586120605,
+    0.6494935750961304,
+    0.0019629800226539373,
+    0.9789628982543945,
+    0.0038452406879514456,
+    0.971950352191925,
+    0.003283068770542741,
+    0.9685710668563843,
+    0.00354365655221045,
+    0.9751524925231934,
+    0.005900061223655939,
+    0.002930416027083993,
+    0.012112812139093876
+  ],
+  "training_wall_seconds": 0.04606783701456152,
+  "source_assignments_enabled": false,
+  "release_source_minimum_met": false,
+  "calibration_status": "uncalibrated",
+  "script_sha256": "32286f65430228c7be56380bb10a6c481007e242e664878b56bab719358b14ce",
+  "limitations": [
+    "Nine source groups do not meet the prior12-group qualification requirement.",
+    "Test sources with no usable detections remain in the frame denominator.",
+    "Reference-nonsource labels do not independently establish silent-dog truth.",
+    "Sparse frames are correlated within sources; no dense interval or persistent identity evaluation.",
+    "No app assignment or source-confidence probability is enabled."
+  ]
+}

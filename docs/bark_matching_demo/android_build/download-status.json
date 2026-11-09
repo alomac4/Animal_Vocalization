@@ -1,0 +1,21 @@
+{
+  "owner_download_and_sdk_terms_authorized": true,
+  "installed": {
+    "jdk": "jdk-21.0.13+9",
+    "gradle": "9.3.1"
+  },
+  "verified_archive_bytes": 344896237,
+  "sha256_verified": true,
+  "android_sdk_installed": false,
+  "sdk_license_command_executed": false,
+  "native_apk_built": false,
+  "build": {
+    "exit_code": 1,
+    "seconds": 11.391400071966927,
+    "timed_out": false
+  },
+  "blocker": "Network proxy denies Android SDK, Google Maven, Maven Central and Gradle plugin hosts with CONNECT 403 Forbidden",
+  "missing_plugin": "org.gradle.toolchains.foojay-resolver-convention:1.0.0",
+  "host_server_changed": false,
+  "cloud_build_used": false
+}

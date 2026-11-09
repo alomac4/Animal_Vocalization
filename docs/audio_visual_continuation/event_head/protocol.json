@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "original_head_sha256": "9021ea26029c67bdc7f181c919cc17ab96c592c86530dbee0fdc2457b0329406",
+  "weights_sha256": "b1e440770dab4655a93717448d679231115b99bc6a36c5c660d28474b0bb3e9f",
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.001
+  },
+  "padding": "Conv1d zero padding; padded temporal bins masked from BCE",
+  "partition_counts": {
+    "train": 20,
+    "validation": 10
+  },
+  "stratum_counts": {
+    "train": {
+      "dog_positive": 8,
+      "cat_only": 5,
+      "negative": 7
+    },
+    "validation": {
+      "dog_positive": 4,
+      "cat_only": 3,
+      "negative": 3
+    }
+  },
+  "cpu_threads": 2,
+  "seed": 0,
+  "epochs_completed": 200,
+  "best_epoch": 80,
+  "selected_threshold": 0.7,
+  "current_source_git_revision": "007a21ca7d6fc64f92e03424bd74338b5d3e6143",
+  "current_source_sha256": {
+    "backend/audio_visual/event_head.py": "45dc7aba289087dec34a66f7c5dc3903b4af09f1cbf36f231c5197e55ecc2a5c",
+    "scripts/train_audio_event_head.py": "8332ac0e8618bce34c02a4c62622c6e1cff79ef1f10a0dfb4aa73ad0b2070dcb",
+    "scripts/apply_audio_event_head.py": "97f772e4ee875074027d88bb589b3f193b1e2ea85cc880751199a6da0cc2650a"
+  },
+  "source_snapshot_limit": "Current source hashes recorded after training: safety loaders and a mathematically identical masked-BCE helper were added after fitting; exact source-file hashes at the original process start were not captured. Weights, epoch and threshold have not changed.",
+  "no_test_retuning": true
+}

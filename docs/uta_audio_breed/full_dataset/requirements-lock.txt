@@ -1,0 +1,29 @@
+cffi==2.1.1
+filelock==4.2.9
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.6.1
+numpy==1.26.4
+nvidia-cublas-cu12==12.8.3.14
+nvidia-cuda-cupti-cu12==12.8.57
+nvidia-cuda-nvrtc-cu12==12.8.61
+nvidia-cuda-runtime-cu12==12.8.57
+nvidia-cudnn-cu12 @ file:///workspace/uta_breed_artifacts/nvidia_cudnn_cu12-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl#sha256=6d011159a158f3cfc47bf851aea79e31bcff60d530b70ef70474c84cac484d07
+nvidia-cufft-cu12==11.3.3.41
+nvidia-cufile-cu12==1.13.0.11
+nvidia-curand-cu12==10.3.9.55
+nvidia-cusolver-cu12==11.7.2.55
+nvidia-cusparse-cu12==12.5.7.53
+nvidia-cusparselt-cu12==0.6.3
+nvidia-nccl-cu12==2.26.2
+nvidia-nvjitlink-cu12==12.8.61
+nvidia-nvtx-cu12==12.8.55
+pycparser==3.12
+scipy==1.16.3
+soundfile==0.14.0
+sympy==1.14.0
+torch==2.7.1+cu128
+triton @ file:///workspace/uta_breed_artifacts/triton-3.3.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=b31e3aa26f8cb3cc5bf4e187bf737cbacf17311e1112b781d4a059353dfd731b
+typing_extensions==4.16.0

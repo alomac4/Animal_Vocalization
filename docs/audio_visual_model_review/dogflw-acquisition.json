@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-07",
+  "repository": "https://huggingface.co/hugocornellier/dog-face-landmarks",
+  "revision": "ffe69649279e0c226e7061f917550ca8608abbfe",
+  "license": "CC-BY-NC-4.0",
+  "purpose": "Noncommercial local research compatibility smoke only; no serving/mobile distribution or commercial clearance",
+  "attribution": "hugocornellier (model publisher); released dog-face-landmarks weights derived from DogFLW, Martvel et al., Tech4Animals Lab, University of Haifa; see pinned model card for complete citation",
+  "files": [
+    {
+      "name": "dog_face_localizer.tflite",
+      "bytes": 17268364,
+      "sha256": "bf13f179335cec6046f5f158e218d4f5ef577f04af2896dbe8afbddc1e814b9d"
+    },
+    {
+      "name": "dog_face_landmarks_full.tflite",
+      "bytes": 11549008,
+      "sha256": "4036cd3d332f75be99e267b414ab74e08d4c3a2d4e123d5df7db543b995dcaca"
+    },
+    {
+      "name": "README.md",
+      "bytes": 8120,
+      "sha256": "8e75a6c78245ed12cb7b6c3a7fd87286444bb1667cd8e7a39c638af33f667e31"
+    },
+    {
+      "name": "LICENSE",
+      "bytes": 1486,
+      "sha256": "eb9f653eb79fbf6842f97abda60b7cabdc5443532ead52f031833177677a12d8"
+    }
+  ],
+  "new_dependencies": false,
+  "remote_code_executed": false
+}

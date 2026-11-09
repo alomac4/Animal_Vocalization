@@ -1,0 +1,792 @@
+{
+  "version": "experimental-family-prior-v1",
+  "provenance": "Owner-requested noncommercial demo prior. Family groupings and 0.65 weights are unvalidated design choices, not measured acoustic similarity, genetic distance, size labels, calibrated probabilities or source confirmation.",
+  "evidence_kind": "curated_prior",
+  "labels": [
+    "husky",
+    "siberian husky",
+    "alaskan malamute",
+    "shiba inu",
+    "akita",
+    "samoyed",
+    "german shepherd",
+    "german shepherd dog",
+    "belgian shepherd",
+    "belgian malinois",
+    "belgian tervuren",
+    "chihuahua",
+    "long coat chihuahua",
+    "smooth coat chihuahua",
+    "pitbull",
+    "american pit bull terrier",
+    "american staffordshire terrier",
+    "staffordshire bull terrier"
+  ],
+  "similarities": [
+    {
+      "left": "husky",
+      "right": "siberian husky",
+      "similarity": 0.65
+    },
+    {
+      "left": "husky",
+      "right": "alaskan malamute",
+      "similarity": 0.65
+    },
+    {
+      "left": "husky",
+      "right": "shiba inu",
+      "similarity": 0.65
+    },
+    {
+      "left": "husky",
+      "right": "akita",
+      "similarity": 0.65
+    },
+    {
+      "left": "husky",
+      "right": "samoyed",
+      "similarity": 0.65
+    },
+    {
+      "left": "husky",
+      "right": "german shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "german shepherd dog",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "belgian shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "belgian malinois",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "belgian tervuren",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "husky",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "alaskan malamute",
+      "similarity": 0.65
+    },
+    {
+      "left": "siberian husky",
+      "right": "shiba inu",
+      "similarity": 0.65
+    },
+    {
+      "left": "siberian husky",
+      "right": "akita",
+      "similarity": 0.65
+    },
+    {
+      "left": "siberian husky",
+      "right": "samoyed",
+      "similarity": 0.65
+    },
+    {
+      "left": "siberian husky",
+      "right": "german shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "german shepherd dog",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "belgian shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "belgian malinois",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "belgian tervuren",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "siberian husky",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "shiba inu",
+      "similarity": 0.65
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "akita",
+      "similarity": 0.65
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "samoyed",
+      "similarity": 0.65
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "german shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "german shepherd dog",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "belgian shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "belgian malinois",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "belgian tervuren",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "alaskan malamute",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "akita",
+      "similarity": 0.65
+    },
+    {
+      "left": "shiba inu",
+      "right": "samoyed",
+      "similarity": 0.65
+    },
+    {
+      "left": "shiba inu",
+      "right": "german shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "german shepherd dog",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "belgian shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "belgian malinois",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "belgian tervuren",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "shiba inu",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "samoyed",
+      "similarity": 0.65
+    },
+    {
+      "left": "akita",
+      "right": "german shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "german shepherd dog",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "belgian shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "belgian malinois",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "belgian tervuren",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "akita",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "german shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "german shepherd dog",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "belgian shepherd",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "belgian malinois",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "belgian tervuren",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "samoyed",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "german shepherd dog",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd",
+      "right": "belgian shepherd",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd",
+      "right": "belgian malinois",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd",
+      "right": "belgian tervuren",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "belgian shepherd",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "belgian malinois",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "belgian tervuren",
+      "similarity": 0.65
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "german shepherd dog",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "belgian malinois",
+      "similarity": 0.65
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "belgian tervuren",
+      "similarity": 0.65
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian shepherd",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "belgian tervuren",
+      "similarity": 0.65
+    },
+    {
+      "left": "belgian malinois",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian malinois",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "long coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "belgian tervuren",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "chihuahua",
+      "right": "long coat chihuahua",
+      "similarity": 0.65
+    },
+    {
+      "left": "chihuahua",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.65
+    },
+    {
+      "left": "chihuahua",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "chihuahua",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "chihuahua",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "chihuahua",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "long coat chihuahua",
+      "right": "smooth coat chihuahua",
+      "similarity": 0.65
+    },
+    {
+      "left": "long coat chihuahua",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "long coat chihuahua",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "long coat chihuahua",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "long coat chihuahua",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "smooth coat chihuahua",
+      "right": "pitbull",
+      "similarity": 0.0
+    },
+    {
+      "left": "smooth coat chihuahua",
+      "right": "american pit bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "smooth coat chihuahua",
+      "right": "american staffordshire terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "smooth coat chihuahua",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.0
+    },
+    {
+      "left": "pitbull",
+      "right": "american pit bull terrier",
+      "similarity": 0.65
+    },
+    {
+      "left": "pitbull",
+      "right": "american staffordshire terrier",
+      "similarity": 0.65
+    },
+    {
+      "left": "pitbull",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.65
+    },
+    {
+      "left": "american pit bull terrier",
+      "right": "american staffordshire terrier",
+      "similarity": 0.65
+    },
+    {
+      "left": "american pit bull terrier",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.65
+    },
+    {
+      "left": "american staffordshire terrier",
+      "right": "staffordshire bull terrier",
+      "similarity": 0.65
+    }
+  ]
+}

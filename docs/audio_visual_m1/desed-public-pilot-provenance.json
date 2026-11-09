@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.0",
+  "dataset": "DESED_public_eval",
+  "doi": "10.5281/zenodo.4560759",
+  "upstream_record_url": "https://zenodo.org/records/4560759",
+  "upstream_metadata_url": "https://zenodo.org/api/records/4560759",
+  "upstream_record_license": "CC-BY-4.0",
+  "upstream_description_evidence": "Explicitly describes real 10-second clips from YouTube with Creative Commons licenses.",
+  "mirror_repo": "https://huggingface.co/datasets/ltuncay/chime-desed",
+  "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+  "primary_annotation_repo_revision": "0686178dd218b431ef1606e5a2139df7c543b07b",
+  "primary_annotation_url": "https://raw.githubusercontent.com/turpaultn/DESED/0686178dd218b431ef1606e5a2139df7c543b07b/data/real/metadata/eval/public.tsv",
+  "primary_annotation_sha256": "da3f978674311b6a7a86224a58ebab9e45d66c1d0b32ad3bd6c126cb4af76f5d",
+  "per_clip_license_tsv_mirror_url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/provenance/source/unpacked/DESED_public_eval.tar.gz.contents/license_public_eval.tsv",
+  "per_clip_license_tsv_sha256": "e66443fa46386f4b561fcbd7724b6fa361d386c962c87640fcc10335c21608a1",
+  "audio_bytes_acquired": 33869680,
+  "acquisition_method": "Exact HTTP206 TAR-member byte ranges; every payload matches pinned mirror native-WAV SHA256.",
+  "validation": "All selected nativeWAV SHA/rate/count verified by real ffprobe; all official original annotation rows matched mirror targets exactly.",
+  "limitation": "The native WAV payload hashes match mirror declarations but were not independently compared against the889MB primary Zenodo archive. Model-pretraining overlap unknown.",
+  "selection": "First8 dog, first4 cat without dog, first8 neither dog nor cat in pinned mirror manifest order, each with a distinct YouTube group and verified CC attribution. Test only; no threshold fitting.",
+  "records": [
+    {
+      "filename": "HTVUJA1_yss_31_41.wav",
+      "recording_id": "rec_b92d47e80e5368a97157de6d",
+      "source_sha256": "b92d47e80e5368a97157de6d4ac6f41ac1e8e9a8d63f475fd484005e56df6bdf",
+      "source_group_ids": [
+        "youtube:HTVUJA1_yss"
+      ],
+      "original_recording_attribution": {
+        "filename": "HTVUJA1_yss_31_41.wav",
+        "uploader": "Weldon Sams",
+        "uploader_id": "UC7LEsfqsunwJ3VAog0JrgNA",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 22445568,
+        "range_bytes": 882044,
+        "source_sha256": "b92d47e80e5368a97157de6d4ac6f41ac1e8e9a8d63f475fd484005e56df6bdf",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/HTVUJA1_yss_31_41.wav"
+      }
+    },
+    {
+      "filename": "6nh51gqR47k_1970_1980.wav",
+      "recording_id": "rec_8c2a67d90e20b45c5bffdf4f",
+      "source_sha256": "8c2a67d90e20b45c5bffdf4fefd9fd35b988713cb9b99b26c85fbe324c677bb6",
+      "source_group_ids": [
+        "youtube:6nh51gqR47k"
+      ],
+      "original_recording_attribution": {
+        "filename": "6nh51gqR47k_1970_1980.wav",
+        "uploader": "MIKE & NAMI plus",
+        "uploader_id": "namiiness",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 64876032,
+        "range_bytes": 1764044,
+        "source_sha256": "8c2a67d90e20b45c5bffdf4fefd9fd35b988713cb9b99b26c85fbe324c677bb6",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/6nh51gqR47k_1970_1980.wav"
+      }
+    },
+    {
+      "filename": "-EIf0pkjwm8_22_32.wav",
+      "recording_id": "rec_a7b1bee2a465413e02f24d93",
+      "source_sha256": "a7b1bee2a465413e02f24d93c292a46a1fb6b9499227323998a3a70c77f301e4",
+      "source_group_ids": [
+        "youtube:-EIf0pkjwm8"
+      ],
+      "original_recording_attribution": {
+        "filename": "-EIf0pkjwm8_22_32.wav",
+        "uploader": "Michael Nichols",
+        "uploader_id": "MichaelandIggy",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 71946752,
+        "range_bytes": 1764044,
+        "source_sha256": "a7b1bee2a465413e02f24d93c292a46a1fb6b9499227323998a3a70c77f301e4",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/-EIf0pkjwm8_22_32.wav"
+      }
+    },
+    {
+      "filename": "QsnRCPlG2WI_7_17.wav",
+      "recording_id": "rec_b07fbedf791363ce5fea1752",
+      "source_sha256": "b07fbedf791363ce5fea1752d762ecfb222f3be3fb41ef3a972139786c1c8209",
+      "source_group_ids": [
+        "youtube:QsnRCPlG2WI"
+      ],
+      "original_recording_attribution": {
+        "filename": "QsnRCPlG2WI_7_17.wav",
+        "uploader": "Jhon Diez",
+        "uploader_id": "jhonalexanderdiez",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 102349312,
+        "range_bytes": 1764044,
+        "source_sha256": "b07fbedf791363ce5fea1752d762ecfb222f3be3fb41ef3a972139786c1c8209",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/QsnRCPlG2WI_7_17.wav"
+      }
+    },
+    {
+      "filename": "ly1dAtX0_uU_50_60.wav",
+      "recording_id": "rec_d72dcc5920a165334b71b4e5",
+      "source_sha256": "d72dcc5920a165334b71b4e53b4d1016343741f4acb97a5f0d019275ff5e6be2",
+      "source_group_ids": [
+        "youtube:ly1dAtX0_uU"
+      ],
+      "original_recording_attribution": {
+        "filename": "ly1dAtX0_uU_50_60.wav",
+        "uploader": "Media Indonesia",
+        "uploader_id": "UC5WGakcN_jPV8YbRbkN21Xw",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 115608064,
+        "range_bytes": 1764044,
+        "source_sha256": "d72dcc5920a165334b71b4e53b4d1016343741f4acb97a5f0d019275ff5e6be2",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/ly1dAtX0_uU_50_60.wav"
+      }
+    },
+    {
+      "filename": "_Nn6I3eEt9g_17_27.wav",
+      "recording_id": "rec_bad4ddaa97e5dc99463b97c1",
+      "source_sha256": "bad4ddaa97e5dc99463b97c1795e2f47028c3d774ad035685b6f36eb2559dd77",
+      "source_group_ids": [
+        "youtube:_Nn6I3eEt9g"
+      ],
+      "original_recording_attribution": {
+        "filename": "_Nn6I3eEt9g_17_27.wav",
+        "uploader": "\u2593\u2592UTOOBASAURUS\u2592\u2593",
+        "uploader_id": "utoobasaurus",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 156434432,
+        "range_bytes": 1764044,
+        "source_sha256": "bad4ddaa97e5dc99463b97c1795e2f47028c3d774ad035685b6f36eb2559dd77",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/_Nn6I3eEt9g_17_27.wav"
+      }
+    },
+    {
+      "filename": "HJJO1JL6kxA_0_10.wav",
+      "recording_id": "rec_787e5f1d04aec2e4f7c486d1",
+      "source_sha256": "787e5f1d04aec2e4f7c486d1b335b945aa90cba9fbf53742c7ca8af3ddd3edce",
+      "source_group_ids": [
+        "youtube:HJJO1JL6kxA"
+      ],
+      "original_recording_attribution": {
+        "filename": "HJJO1JL6kxA_0_10.wav",
+        "uploader": "sixthenergy",
+        "uploader_id": "sixthenergy",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 168804864,
+        "range_bytes": 1764044,
+        "source_sha256": "787e5f1d04aec2e4f7c486d1b335b945aa90cba9fbf53742c7ca8af3ddd3edce",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/HJJO1JL6kxA_0_10.wav"
+      }
+    },
+    {
+      "filename": "LKABaHrgJbs_0_10.wav",
+      "recording_id": "rec_b5dd2ed9529acefbc884094f",
+      "source_sha256": "b5dd2ed9529acefbc884094f0d70d8eceadfd5ad319efbf023807fee259e997a",
+      "source_group_ids": [
+        "youtube:LKABaHrgJbs"
+      ],
+      "original_recording_attribution": {
+        "filename": "LKABaHrgJbs_0_10.wav",
+        "uploader": "Nick Judy",
+        "uploader_id": "UC1G-yh8Xvv1cMxzR_PUQlpw",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 174991360,
+        "range_bytes": 1764044,
+        "source_sha256": "b5dd2ed9529acefbc884094f0d70d8eceadfd5ad319efbf023807fee259e997a",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/LKABaHrgJbs_0_10.wav"
+      }
+    },
+    {
+      "filename": "koJve7Bst98_0_10.wav",
+      "recording_id": "rec_15c08d4e89a7b9b987b0fd99",
+      "source_sha256": "15c08d4e89a7b9b987b0fd99998b775829a5b868bdb9ddd441e18ec2c1a6736a",
+      "source_group_ids": [
+        "youtube:koJve7Bst98"
+      ],
+      "original_recording_attribution": {
+        "filename": "koJve7Bst98_0_10.wav",
+        "uploader": "Kant 1",
+        "uploader_id": "UCsQSSqs6sQ84FD7DlzK7UUQ",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 8836608,
+        "range_bytes": 1764044,
+        "source_sha256": "15c08d4e89a7b9b987b0fd99998b775829a5b868bdb9ddd441e18ec2c1a6736a",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/koJve7Bst98_0_10.wav"
+      }
+    },
+    {
+      "filename": "vtfwmLelXDM_26_36.wav",
+      "recording_id": "rec_9bbd0a6361da5ebc0fde7238",
+      "source_sha256": "9bbd0a6361da5ebc0fde72382c4c22e67c6afd4ec1dba568a20e93cc2564426f",
+      "source_group_ids": [
+        "youtube:vtfwmLelXDM"
+      ],
+      "original_recording_attribution": {
+        "filename": "vtfwmLelXDM_26_36.wav",
+        "uploader": "Animal chanel",
+        "uploader_id": "UCPmEu_4izcxYs-kdm3-rz9w",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 14137344,
+        "range_bytes": 1764044,
+        "source_sha256": "9bbd0a6361da5ebc0fde72382c4c22e67c6afd4ec1dba568a20e93cc2564426f",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/vtfwmLelXDM_26_36.wav"
+      }
+    },
+    {
+      "filename": "i014L3ZZdsE_50_60.wav",
+      "recording_id": "rec_4143570c52fd5813ffd30865",
+      "source_sha256": "4143570c52fd5813ffd308654af3accdbef8e8c966eb32ba139158094efbc0c5",
+      "source_group_ids": [
+        "youtube:i014L3ZZdsE"
+      ],
+      "original_recording_attribution": {
+        "filename": "i014L3ZZdsE_50_60.wav",
+        "uploader": "Tiffany Spies",
+        "uploader_id": "chrisbabygurl07",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 29517824,
+        "range_bytes": 1764044,
+        "source_sha256": "4143570c52fd5813ffd308654af3accdbef8e8c966eb32ba139158094efbc0c5",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/i014L3ZZdsE_50_60.wav"
+      }
+    },
+    {
+      "filename": "TB3ON-iSiT4_0_10.wav",
+      "recording_id": "rec_575bef89cf63d4d9b42fc8fc",
+      "source_sha256": "575bef89cf63d4d9b42fc8fcad65993a90db4377bda0f5a9d379eb3d52497c0b",
+      "source_group_ids": [
+        "youtube:TB3ON-iSiT4"
+      ],
+      "original_recording_attribution": {
+        "filename": "TB3ON-iSiT4_0_10.wav",
+        "uploader": "Ann",
+        "uploader_id": "UCE5NXAokdSxatd8URCNn6UQ",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 31286272,
+        "range_bytes": 1764044,
+        "source_sha256": "575bef89cf63d4d9b42fc8fcad65993a90db4377bda0f5a9d379eb3d52497c0b",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/TB3ON-iSiT4_0_10.wav"
+      }
+    },
+    {
+      "filename": "K1Ryqf0RWpc_0_10.wav",
+      "recording_id": "rec_ecf24cc48e28be423dcba6ab",
+      "source_sha256": "ecf24cc48e28be423dcba6ab3ecc6d1405171ea2079068839cc778c22436a417",
+      "source_group_ids": [
+        "youtube:K1Ryqf0RWpc"
+      ],
+      "original_recording_attribution": {
+        "filename": "K1Ryqf0RWpc_0_10.wav",
+        "uploader": "Sounds of Changes",
+        "uploader_id": "UCjB-IQrc61I77sMDL_5g4Xw",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 3535360,
+        "range_bytes": 1764044,
+        "source_sha256": "ecf24cc48e28be423dcba6ab3ecc6d1405171ea2079068839cc778c22436a417",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/K1Ryqf0RWpc_0_10.wav"
+      }
+    },
+    {
+      "filename": "lR9fFjPFZ4g_0_10.wav",
+      "recording_id": "rec_3661c8880380f939a311acd6",
+      "source_sha256": "3661c8880380f939a311acd648fbbb73e520866546cdf480d53051753c21b7d9",
+      "source_group_ids": [
+        "youtube:lR9fFjPFZ4g"
+      ],
+      "original_recording_attribution": {
+        "filename": "lR9fFjPFZ4g_0_10.wav",
+        "uploader": "Some Sounds",
+        "uploader_id": "ALLAN2K5",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 5302272,
+        "range_bytes": 1764044,
+        "source_sha256": "3661c8880380f939a311acd648fbbb73e520866546cdf480d53051753c21b7d9",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/lR9fFjPFZ4g_0_10.wav"
+      }
+    },
+    {
+      "filename": "qqM6LUEDx3w_89_99.wav",
+      "recording_id": "rec_97731306ab20fc6e75022e39",
+      "source_sha256": "97731306ab20fc6e75022e39a06cf2c4e18fb88a25ec0f9b5241c6f8111f52cb",
+      "source_group_ids": [
+        "youtube:qqM6LUEDx3w"
+      ],
+      "original_recording_attribution": {
+        "filename": "qqM6LUEDx3w_89_99.wav",
+        "uploader": "Javier Mota",
+        "uploader_id": "autosjaviermota",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 7069696,
+        "range_bytes": 1764044,
+        "source_sha256": "97731306ab20fc6e75022e39a06cf2c4e18fb88a25ec0f9b5241c6f8111f52cb",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/qqM6LUEDx3w_89_99.wav"
+      }
+    },
+    {
+      "filename": "KYslcyTKq4Q_33_43.wav",
+      "recording_id": "rec_5e4efdec1e63cf6c10adff2c",
+      "source_sha256": "5e4efdec1e63cf6c10adff2c6bd94cc8e5284e686b42a247afd9b7c6eecf6817",
+      "source_group_ids": [
+        "youtube:KYslcyTKq4Q"
+      ],
+      "original_recording_attribution": {
+        "filename": "KYslcyTKq4Q_33_43.wav",
+        "uploader": "imanity",
+        "uploader_id": "1ma2ty",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 12370432,
+        "range_bytes": 1764044,
+        "source_sha256": "5e4efdec1e63cf6c10adff2c6bd94cc8e5284e686b42a247afd9b7c6eecf6817",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/KYslcyTKq4Q_33_43.wav"
+      }
+    },
+    {
+      "filename": "qoctnXzSYnk_0_7.wav",
+      "recording_id": "rec_65a49fa36f9d6a47a7a62ca4",
+      "source_sha256": "65a49fa36f9d6a47a7a62ca458c4803c0e1ed7867ad05127f7643d652e1808ef",
+      "source_group_ids": [
+        "youtube:qoctnXzSYnk"
+      ],
+      "original_recording_attribution": {
+        "filename": "qoctnXzSYnk_0_7.wav",
+        "uploader": "Free Sounds Library",
+        "uploader_id": "UCiIJK9wQDAvc2MByAltv2jA",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 15905280,
+        "range_bytes": 1234844,
+        "source_sha256": "65a49fa36f9d6a47a7a62ca458c4803c0e1ed7867ad05127f7643d652e1808ef",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/qoctnXzSYnk_0_7.wav"
+      }
+    },
+    {
+      "filename": "K19FcMyXHqY_300_310.wav",
+      "recording_id": "rec_39ed1a0333406db49d028059",
+      "source_sha256": "39ed1a0333406db49d0280592fc1a95b28311624fb2d3649b544fc0ce0319b1c",
+      "source_group_ids": [
+        "youtube:K19FcMyXHqY"
+      ],
+      "original_recording_attribution": {
+        "filename": "K19FcMyXHqY_300_310.wav",
+        "uploader": "1SEXYTINA1",
+        "uploader_id": "1SEXYTINA1",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 17142784,
+        "range_bytes": 1764044,
+        "source_sha256": "39ed1a0333406db49d0280592fc1a95b28311624fb2d3649b544fc0ce0319b1c",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/K19FcMyXHqY_300_310.wav"
+      }
+    },
+    {
+      "filename": "zFB78vEUjBE_0_10.wav",
+      "recording_id": "rec_ef9d9c2b282858d19201e1b6",
+      "source_sha256": "ef9d9c2b282858d19201e1b6773ea9b35f04abc1bcc493e5a21c47daa0f773e7",
+      "source_group_ids": [
+        "youtube:zFB78vEUjBE"
+      ],
+      "original_recording_attribution": {
+        "filename": "zFB78vEUjBE_0_10.wav",
+        "uploader": "Montana Riches",
+        "uploader_id": "montanariches",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 18910720,
+        "range_bytes": 1764044,
+        "source_sha256": "ef9d9c2b282858d19201e1b6773ea9b35f04abc1bcc493e5a21c47daa0f773e7",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/zFB78vEUjBE_0_10.wav"
+      }
+    },
+    {
+      "filename": "3awAJGoAyeI_456_466.wav",
+      "recording_id": "rec_0ee9e5a4370206c79b92b92a",
+      "source_sha256": "0ee9e5a4370206c79b92b92afe69cd64fdbeb1ba9103399baeb84c8ae6b8cb6b",
+      "source_group_ids": [
+        "youtube:3awAJGoAyeI"
+      ],
+      "original_recording_attribution": {
+        "filename": "3awAJGoAyeI_456_466.wav",
+        "uploader": "ListReview Didin",
+        "uploader_id": "Naitsil",
+        "license": "Creative Commons Attribution license (reuse allowed)"
+      },
+      "acquisition": {
+        "url": "https://huggingface.co/datasets/ltuncay/chime-desed/resolve/966b9ed1ca02e512047f08b1355aeddb497b8e4b/data/test/shard-000000.tar",
+        "range_start": 20677632,
+        "range_bytes": 1764044,
+        "source_sha256": "0ee9e5a4370206c79b92b92afe69cd64fdbeb1ba9103399baeb84c8ae6b8cb6b",
+        "mirror_revision": "966b9ed1ca02e512047f08b1355aeddb497b8e4b",
+        "local_source": "/workspace/av_m1_artifacts/desed-public-pilot/3awAJGoAyeI_456_466.wav"
+      }
+    }
+  ]
+}

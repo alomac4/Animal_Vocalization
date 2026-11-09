@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-07",
+  "repository": "https://huggingface.co/datasets/ArlingtonCL2/Barkopedia_Dog_Act_Env",
+  "revision": "60a721a7f9477634971f6b3df29dc2a5e56994d8",
+  "declared_license": "MIT dataset card; not transferable to other Barkopedia tasks",
+  "task": "Dog bark activity/environment clip classification, not visible-vocalizer attribution",
+  "reviewed_metadata": [
+    {
+      "file": "README.md",
+      "bytes": 1917,
+      "sha256": "f01c39dbebba3fbdd3264f73340cda9ff11b47af3c1a1c9c45ea46ef9dfba27b"
+    },
+    {
+      "file": "train/train_label.csv",
+      "bytes": 578334,
+      "sha256": "e1a517e0c9f08d0d8c716c9bf662a907bdeb6a5df316551bdb33256a1184aa5c",
+      "columns": [
+        "audio_id",
+        "environement",
+        "activity"
+      ],
+      "rows": 12480,
+      "categories": {
+        "environement": [
+          "Bathroom",
+          "Indoor",
+          "Indoor (General)",
+          "Indoor (general)",
+          "Mid-Union Sled Ha",
+          "Near door",
+          "Near other animals",
+          "On Grass",
+          "On grass",
+          "Outdoor",
+          "Outdoor garden",
+          "Vehicle Interior",
+          "bathroom",
+          "beach",
+          "garage",
+          "indoor",
+          "indoor (general)",
+          "near door",
+          "near other animals",
+          "near tree",
+          "near window",
+          "on grass",
+          "outdoor",
+          "outdoors",
+          "playground",
+          "vehicle interior"
+        ],
+        "activity": [
+          "Alerting to Sounds",
+          "Alerting to sounds",
+          "Begging for food",
+          "Playing with Human",
+          "Playing with Toy",
+          "Playing with human",
+          "Playing with other animals",
+          "Playing with toy",
+          "Rest",
+          "Seeking Attention",
+          "Seeking attention",
+          "Taking Shower",
+          "Taking shower",
+          "alerting to sounds",
+          "begging for food",
+          "playing with human",
+          "playing with other animals",
+          "playing with toy",
+          "rest",
+          "seeking attention",
+          "taking shower"
+        ]
+      }
+    },
+    {
+      "file": "validation/valid_labels.csv",
+      "bytes": 23133,
+      "sha256": "9813d1c1d997fc891c18938ab7baffd4d140d6b3cf196f2aa027a173f7e61245",
+      "columns": [
+        "audio_id",
+        "environement",
+        "activity"
+      ],
+      "rows": 500,
+      "categories": {
+        "environement": [
+          "Bathroom",
+          "Indoor (General)",
+          "On grass",
+          "bathroom",
+          "indoor (general)",
+          "near door",
+          "near other animals",
+          "near window",
+          "on grass",
+          "outdoor",
+          "vehicle interior"
+        ],
+        "activity": [
+          "Playing with Human",
+          "Playing with human",
+          "Playing with other animals",
+          "Rest",
+          "alerting to sounds",
+          "begging for food",
+          "playing with human",
+          "playing with other animals",
+          "playing with toy",
+          "rest",
+          "seeking attention",
+          "taking shower"
+        ]
+      }
+    }
+  ],
+  "audio_or_video_downloaded": false,
+  "source_attribution_annotations_found": false,
+  "bark_onset_offset_columns_found": false,
+  "matching_video_files_found": false,
+  "file_list": [
+    "train/split1.zip",
+    "train/split2.zip",
+    "train/train_label.csv",
+    "validation/valid_audios.zip",
+    "validation/valid_labels.csv",
+    "test/test.zip"
+  ],
+  "limitations": [
+    "Metadata reviewed only; no audio contents/hash-level duplicate audit or model training.",
+    "Train and validation audio IDs reuse names; scope by split, never join solely on basename.",
+    "Dataset card says VLM-initialized labels were manually verified; this does not independently establish vocalizer truth.",
+    "No clip-to-original-video/frame/time mapping found in reviewed CSVs."
+  ]
+}

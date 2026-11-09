@@ -1,0 +1,320 @@
+{
+  "record_id": 23806945,
+  "model_config": {
+    "schema_version": "1.0",
+    "seed": 0,
+    "model": "panns",
+    "model_rate": 32000,
+    "checkpoint": "/workspace/av_m1_artifacts/panns/Cnn6.pth",
+    "checkpoint_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275",
+    "window_seconds": 1.0,
+    "hop_seconds": 0.5,
+    "top_k": 5,
+    "category_mids": {
+      "dog": [
+        "/m/0bt9lr",
+        "/m/05tny_",
+        "/m/07qf0zm",
+        "/m/07rc7d9",
+        "/m/0ghcn6",
+        "/t/dd00136"
+      ],
+      "cat": [
+        "/m/01yrx",
+        "/m/02yds9",
+        "/m/07qrkrw"
+      ],
+      "bird": [
+        "/m/015p6",
+        "/m/020bb7",
+        "/m/07pggtn",
+        "/m/09b5t",
+        "/m/07qn5dc"
+      ]
+    },
+    "proposal_thresholds": {
+      "dog": 0.3,
+      "cat": 0.3,
+      "bird": 0.3
+    },
+    "audio_to_video_offset_seconds": null
+  },
+  "policy": "fixed existing hierarchy route0.2 bark0.3, no tuning",
+  "metric": "event overlap diagnostic only; not collar-based eventF1; merged Bark/yelp not bark-only",
+  "participant_split_frozen_before_scores": {
+    "P-03-S-P_1": "development",
+    "P-13-S-P_1": "diagnostic_heldout",
+    "P-11-S-P_1": "diagnostic_heldout",
+    "P-04-S-P_1": "development_control",
+    "P-15-S-P_1": "diagnostic_heldout_control",
+    "P-08-S-P_1": "mapping_control"
+  },
+  "training_started": false,
+  "source_attribution_evaluated": false,
+  "initial_partial_archive_network_bytes": 44065011,
+  "sessions": [
+    {
+      "session": "P-03-S-P_1",
+      "participant": "03",
+      "split": "development",
+      "member": "03 Play session recordings/P-03/P-03-S-P_1.wav",
+      "sha256": "ebad3e5d1e9aecc966aa3d9e8a224dfbd771714c7be553665424df53df8f0eec",
+      "duration_seconds": 209.0,
+      "summary": {
+        "bark_yelp_events": 21,
+        "bark_yelp_events_overlapped_by_candidate": 21,
+        "pant_events": 54,
+        "pant_events_overlapped_by_candidate": 22,
+        "candidate_windows": 50,
+        "candidate_windows_without_bark_yelp_overlap": 0,
+        "all_windows": 417,
+        "support_diagnostic": {
+          "candidate_support_seconds": 35.0,
+          "reference_bark_yelp_support_seconds": 14.213280999999977,
+          "intersect_support_seconds": 13.883341999999974,
+          "candidate_support_outside_reference_seconds": 21.116658000000026,
+          "reference_support_without_candidate_seconds": 0.3299390000000031,
+          "candidate_intervals": [
+            [
+              7.0,
+              8.5
+            ],
+            [
+              12.0,
+              15.0
+            ],
+            [
+              16.0,
+              20.5
+            ],
+            [
+              23.5,
+              27.0
+            ],
+            [
+              40.5,
+              43.5
+            ],
+            [
+              50.0,
+              51.5
+            ],
+            [
+              53.0,
+              57.0
+            ],
+            [
+              74.5,
+              75.5
+            ],
+            [
+              82.0,
+              84.0
+            ],
+            [
+              88.0,
+              89.5
+            ],
+            [
+              91.0,
+              92.5
+            ],
+            [
+              117.0,
+              118.5
+            ],
+            [
+              125.0,
+              126.5
+            ],
+            [
+              128.0,
+              129.5
+            ],
+            [
+              131.0,
+              133.0
+            ],
+            [
+              133.5,
+              135.0
+            ]
+          ],
+          "convention": "union of coarse one-second window supports; no calibrated boundary claim"
+        }
+      },
+      "wall_seconds": 4.625340778002283
+    },
+    {
+      "session": "P-13-S-P_1",
+      "participant": "13",
+      "split": "diagnostic_heldout",
+      "member": "03 Play session recordings/P-13/P-13-S-P_1.wav",
+      "sha256": "a5663d20ff88217df15fbc98dc768af69539a607ee693180d2fd95d276d70763",
+      "duration_seconds": 116.0,
+      "summary": {
+        "bark_yelp_events": 7,
+        "bark_yelp_events_overlapped_by_candidate": 7,
+        "pant_events": 24,
+        "pant_events_overlapped_by_candidate": 3,
+        "candidate_windows": 10,
+        "candidate_windows_without_bark_yelp_overlap": 0,
+        "all_windows": 231,
+        "support_diagnostic": {
+          "candidate_support_seconds": 8.5,
+          "reference_bark_yelp_support_seconds": 2.549549000000013,
+          "intersect_support_seconds": 2.549549000000013,
+          "candidate_support_outside_reference_seconds": 5.950450999999987,
+          "reference_support_without_candidate_seconds": 0.0,
+          "candidate_intervals": [
+            [
+              34.0,
+              35.0
+            ],
+            [
+              42.0,
+              43.0
+            ],
+            [
+              53.0,
+              54.5
+            ],
+            [
+              58.0,
+              59.0
+            ],
+            [
+              92.5,
+              93.5
+            ],
+            [
+              94.0,
+              95.5
+            ],
+            [
+              107.0,
+              108.5
+            ]
+          ],
+          "convention": "union of coarse one-second window supports; no calibrated boundary claim"
+        }
+      },
+      "wall_seconds": 2.7080604899965692
+    },
+    {
+      "session": "P-11-S-P_1",
+      "participant": "11",
+      "split": "diagnostic_heldout",
+      "member": "03 Play session recordings/P-11/P-11-S-P_1.wav",
+      "sha256": "991448718b470174615e3d15e164e48351fcfb5371e8cfe713b3d112d94fe858",
+      "duration_seconds": 251.0,
+      "summary": {
+        "bark_yelp_events": 1,
+        "bark_yelp_events_overlapped_by_candidate": 1,
+        "pant_events": 57,
+        "pant_events_overlapped_by_candidate": 1,
+        "candidate_windows": 1,
+        "candidate_windows_without_bark_yelp_overlap": 0,
+        "all_windows": 501,
+        "support_diagnostic": {
+          "candidate_support_seconds": 1.0,
+          "reference_bark_yelp_support_seconds": 0.4955799999999897,
+          "intersect_support_seconds": 0.4955799999999897,
+          "candidate_support_outside_reference_seconds": 0.5044200000000103,
+          "reference_support_without_candidate_seconds": 0.0,
+          "candidate_intervals": [
+            [
+              108.5,
+              109.5
+            ]
+          ],
+          "convention": "union of coarse one-second window supports; no calibrated boundary claim"
+        }
+      },
+      "wall_seconds": 5.790837872977136
+    },
+    {
+      "session": "P-04-S-P_1",
+      "participant": "04",
+      "split": "development_control",
+      "member": "03 Play session recordings/P-04/P-04-S-P_1.wav",
+      "sha256": "4ad79dcd399311c38ca080e211a922c5d1d619d55a3ae3f21e4d75f11bf7272f",
+      "duration_seconds": 110.0,
+      "summary": {
+        "bark_yelp_events": 0,
+        "bark_yelp_events_overlapped_by_candidate": 0,
+        "pant_events": 16,
+        "pant_events_overlapped_by_candidate": 0,
+        "candidate_windows": 0,
+        "candidate_windows_without_bark_yelp_overlap": 0,
+        "all_windows": 219,
+        "support_diagnostic": {
+          "candidate_support_seconds": 0,
+          "reference_bark_yelp_support_seconds": 0,
+          "intersect_support_seconds": 0,
+          "candidate_support_outside_reference_seconds": 0,
+          "reference_support_without_candidate_seconds": 0,
+          "candidate_intervals": [],
+          "convention": "union of coarse one-second window supports; no calibrated boundary claim"
+        }
+      },
+      "wall_seconds": 2.429253878974123
+    },
+    {
+      "session": "P-15-S-P_1",
+      "participant": "15",
+      "split": "diagnostic_heldout_control",
+      "member": "03 Play session recordings/P-15/P-15-S-P_1.wav",
+      "sha256": "febf65992493ade17a061b576223128a2a8668a6088ec37ca491bfa9cd004f24",
+      "duration_seconds": 34.0,
+      "summary": {
+        "bark_yelp_events": 0,
+        "bark_yelp_events_overlapped_by_candidate": 0,
+        "pant_events": 5,
+        "pant_events_overlapped_by_candidate": 0,
+        "candidate_windows": 0,
+        "candidate_windows_without_bark_yelp_overlap": 0,
+        "all_windows": 67,
+        "support_diagnostic": {
+          "candidate_support_seconds": 0,
+          "reference_bark_yelp_support_seconds": 0,
+          "intersect_support_seconds": 0,
+          "candidate_support_outside_reference_seconds": 0,
+          "reference_support_without_candidate_seconds": 0,
+          "candidate_intervals": [],
+          "convention": "union of coarse one-second window supports; no calibrated boundary claim"
+        }
+      },
+      "wall_seconds": 0.7676223710004706
+    },
+    {
+      "session": "P-08-S-P_1",
+      "participant": "08",
+      "split": "mapping_control",
+      "member": "03 Play session recordings/P-08/P-08-S-P_1.wav",
+      "sha256": "b92eefd8b34e823e6b6e9659bc668a1c8d665a69e0498c74e3a2b87be5d28137",
+      "duration_seconds": 408.0,
+      "summary": {
+        "bark_yelp_events": 0,
+        "bark_yelp_events_overlapped_by_candidate": 0,
+        "pant_events": 56,
+        "pant_events_overlapped_by_candidate": 0,
+        "candidate_windows": 0,
+        "candidate_windows_without_bark_yelp_overlap": 0,
+        "all_windows": 815,
+        "support_diagnostic": {
+          "candidate_support_seconds": 0,
+          "reference_bark_yelp_support_seconds": 0,
+          "intersect_support_seconds": 0,
+          "candidate_support_outside_reference_seconds": 0,
+          "reference_support_without_candidate_seconds": 0,
+          "candidate_intervals": [],
+          "convention": "union of coarse one-second window supports; no calibrated boundary claim"
+        }
+      },
+      "wall_seconds": 9.05916194600286
+    }
+  ],
+  "selection_limitation": "Participants selected by annotation presence; diagnostic exploratory holdout, not final test or random representative sample",
+  "test_results": "12 focused unit tests;99 root tests pass"
+}

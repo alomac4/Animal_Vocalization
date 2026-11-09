@@ -1,0 +1,9 @@
+{
+  "token": "REPLACE_WITH_FRESH_SANDBOX_ONLY_TOKEN",
+  "weights": "/workspace/Animal_Vocalization/backend/assets/dog-openimages-aug-best.pt",
+  "breed_weights": "/workspace/Animal_Vocalization/backend/assets/breed-full-best.pt",
+  "inference_python": "/opt/venv/bin/python",
+  "device": "cuda:0",
+  "distance_enabled": false,
+  "tracker_backend": "ocsort"
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "model": "panns",
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 33,
+        "false_negative": 49,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "onset_error": {
+        "count": 0,
+        "mean_absolute_seconds": null,
+        "mean_signed_seconds": null,
+        "max_absolute_seconds": null
+      },
+      "offset_error": {
+        "count": 0,
+        "mean_absolute_seconds": null,
+        "mean_signed_seconds": null,
+        "max_absolute_seconds": null
+      },
+      "inference_wall_seconds": 15.70109299700016,
+      "peak_rss_kib": 489924,
+      "error_count": 0
+    },
+    {
+      "model": "yamnet",
+      "micro": {
+        "true_positive": 3,
+        "false_positive": 28,
+        "false_negative": 46,
+        "precision": 0.0967741935483871,
+        "recall": 0.061224489795918366,
+        "f1": 0.075
+      },
+      "onset_error": {
+        "count": 3,
+        "mean_absolute_seconds": 0.06765684051398337,
+        "mean_signed_seconds": -0.06765684051398337,
+        "max_absolute_seconds": 0.17598639455782314
+      },
+      "offset_error": {
+        "count": 3,
+        "mean_absolute_seconds": 0.07866969009826152,
+        "mean_signed_seconds": -0.010657596371882086,
+        "max_absolute_seconds": 0.13399092970521542
+      },
+      "inference_wall_seconds": 13.305455085000176,
+      "peak_rss_kib": 504812,
+      "error_count": 0
+    },
+    {
+      "model": "sed",
+      "micro": {
+        "true_positive": 0,
+        "false_positive": 25,
+        "false_negative": 49,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "onset_error": {
+        "count": 0,
+        "mean_absolute_seconds": null,
+        "mean_signed_seconds": null,
+        "max_absolute_seconds": null
+      },
+      "offset_error": {
+        "count": 0,
+        "mean_absolute_seconds": null,
+        "mean_signed_seconds": null,
+        "max_absolute_seconds": null
+      },
+      "inference_wall_seconds": 18.147349998999744,
+      "peak_rss_kib": 1056548,
+      "error_count": 0
+    },
+    {
+      "model": "sed_validation_tuned",
+      "micro": {
+        "true_positive": 3,
+        "false_positive": 20,
+        "false_negative": 46,
+        "precision": 0.13043478260869565,
+        "recall": 0.061224489795918366,
+        "f1": 0.08333333333333333
+      },
+      "onset_error": {
+        "count": 3,
+        "mean_absolute_seconds": 0.07200302343159486,
+        "mean_signed_seconds": -0.0326530612244898,
+        "max_absolute_seconds": 0.15698412698412698
+      },
+      "offset_error": {
+        "count": 3,
+        "mean_absolute_seconds": 0.039327286470143615,
+        "mean_signed_seconds": 0.039327286470143615,
+        "max_absolute_seconds": 0.10199546485260771
+      },
+      "inference": "same_frozen_sed_windows; no rerun or test fitting"
+    }
+  ],
+  "limitations": [
+    "20 source-disjoint test clips and 30 validation clips; unknown pretrained AudioSet overlap.",
+    "Test set was examined for the initial baseline pilot before validation postprocessing; report remains exploratory.",
+    "Only dog/cat inventory complete; bird predictions are explicitly unlabelled, not negatives.",
+    "200 ms collars; boundary errors condition on matches and omit misses.",
+    "Low recall means boundary refinement is not suitable for trusted enrollment or shipping accuracy claims."
+  ]
+}

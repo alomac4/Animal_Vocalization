@@ -1,0 +1,38 @@
+# ESC-10 pilot attributions
+
+ESC-10 subset: CC BY 3.0. No audio is bundled here.
+
+Upstream: https://github.com/karoldvl/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6
+
+- [5-181766-A.ogg]: clip derived from rain.aiff (http://www.freesound.org/people/laura222/sounds/181766/) by laura222 [CC0]
+- [5-188655-A.ogg]: clip derived from 1 Minute Rain (Medium) (http://www.freesound.org/people/yzhamua/sounds/188655/) by yzhamua [CC0]
+- [5-193339-A.ogg]: clip derived from rain.mp3 (http://www.freesound.org/people/soundman9826/sounds/193339/) by soundman9826 [CC0]
+- [5-194892-A.ogg]: clip derived from lo-fi-rain-and-thunder.wav (http://www.freesound.org/people/arseniiv/sounds/194892/) by arseniiv [CC0]
+- [5-194930-A.ogg]: clip derived from cock crows near and far .mp3 (http://www.freesound.org/people/soundmary/sounds/194930/) by soundmary [CC-BY]
+- [5-194930-B.ogg]: clip derived from cock crows near and far .mp3 (http://www.freesound.org/people/soundmary/sounds/194930/) by soundmary [CC-BY]
+- [5-195710-A.ogg]: clip derived from Ambient_Summer Rain_Storm_Urban_Dogs_People_Water Drops.wav (http://www.freesound.org/people/janstumpa/sounds/195710/) by janstumpa [CC0]
+- [5-198321-A.ogg]: clip derived from rain.wav (http://www.freesound.org/people/schafferdavid/sounds/198321/) by schafferdavid [CC0]
+- [5-200334-A.ogg]: clip derived from rooster_crows_inside.aif (http://www.freesound.org/people/jsbarrett/sounds/200334/) by jsbarrett [CC0]
+- [5-200334-B.ogg]: clip derived from rooster_crows_inside.aif (http://www.freesound.org/people/jsbarrett/sounds/200334/) by jsbarrett [CC0]
+- [5-200339-A.ogg]: clip derived from rooster_crows_outside.aif (http://www.freesound.org/people/jsbarrett/sounds/200339/) by jsbarrett [CC0]
+- [5-201194-A.ogg]: clip derived from Mechanical clock ticking (http://www.freesound.org/people/opticalnoise/sounds/201194/) by opticalnoise [CC-BY]
+- [5-202898-A.ogg]: clip derived from EXT_RainInPuddle.wav (http://www.freesound.org/people/jongrubbs/sounds/202898/) by jongrubbs [CC0]
+- [5-203128-A.ogg]: clip derived from Toupie1.mp3 (http://www.freesound.org/people/Pierre%20Grandjean/sounds/203128/) by Pierre Grandjean [CC0]
+- [5-203128-B.ogg]: clip derived from Toupie1.mp3 (http://www.freesound.org/people/Pierre%20Grandjean/sounds/203128/) by Pierre Grandjean [CC0]
+- [5-203739-A.ogg]: clip derived from rain with occasional thunder.wav (http://www.freesound.org/people/MrBoing/sounds/203739/) by MrBoing [CC0]
+- [5-208030-A.ogg]: clip derived from Chihuahua Barks (http://www.freesound.org/people/Mewsel/sounds/208030/) by Mewsel [CC0]
+- [5-208624-A.ogg]: clip derived from Old Clock Ticking (http://www.freesound.org/people/LanDub/sounds/208624/) by LanDub [CC0]
+- [5-209698-A.ogg]: clip derived from Analog Timer (http://www.freesound.org/people/EagleStealthTeam/sounds/209698/) by EagleStealthTeam [CC0]
+- [5-209833-A.ogg]: clip derived from Old Clock Tick Tock (http://www.freesound.org/people/spaceemotion/sounds/209833/) by spaceemotion [CC-BY]
+- [5-210571-A.ogg]: clip derived from wall_clock.wav (http://www.freesound.org/people/Sclolex/sounds/210571/) by Sclolex [CC0]
+- [5-212181-A.ogg]: clip derived from Loopable Ticking Clock (http://www.freesound.org/people/OwlStorm/sounds/212181/) by OwlStorm [CC-BY]
+- [5-212454-A.ogg]: clip derived from Barking (http://www.freesound.org/people/unfa/sounds/212454/) by unfa [CC-BY]
+- [5-213855-A.ogg]: clip derived from Tiny Dog Barking in Park (http://www.freesound.org/people/qubodup/sounds/213855/) by qubodup [CC-BY]
+- [5-217158-A.ogg]: clip derived from barkingdog_in_dream.mp3 (http://www.freesound.org/people/Taira%20Komori/sounds/217158/) by Taira Komori [CC-BY]
+- [5-219342-A.ogg]: clip derived from clock.wav (http://www.freesound.org/people/fatbass/sounds/219342/) by fatbass [CC0]
+- [5-231762-A.ogg]: clip derived from FX_Dog Barking.wav (http://www.freesound.org/people/davidmenke/sounds/231762/) by davidmenke [CC0]
+- [5-233160-A.ogg]: clip derived from Rooster - Crow 2 - 96kHz.wav (http://www.freesound.org/people/JarredGibb/sounds/233160/) by JarredGibb [CC0]
+- [5-234879-A.ogg]: clip derived from chickensMS.wav (http://www.freesound.org/people/leosalom/sounds/234879/) by leosalom [CC0]
+- [5-234879-B.ogg]: clip derived from chickensMS.wav (http://www.freesound.org/people/leosalom/sounds/234879/) by leosalom [CC0]
+- [5-235671-A.ogg]: clip derived from clock tick.aif (http://www.freesound.org/people/gpenn76/sounds/235671/) by gpenn76 [CC-BY]
+- [5-9032-A.ogg]:  clip derived from Dog bark2.wav (http://www.freesound.org/people/MisterTood/sounds/9032/) by MisterTood [CC0]

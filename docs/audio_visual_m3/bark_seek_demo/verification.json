@@ -1,0 +1,17 @@
+{
+  "mobile_tests": 34,
+  "typecheck": "passed",
+  "android_js_export": "passed;634modules;notnativeAPK",
+  "backend_tests_total": 478,
+  "backend_optional_skips": 4,
+  "root_tests": 111,
+  "actual_api_parser_and_seek_queue": "passed;analysis_playback;seek3.5and8.5seconds",
+  "native_phone_windows_gpu_verified": false,
+  "benchmark_used_for_new_tuning": false,
+  "styles_unchanged": true,
+  "colors_unchanged": true,
+  "base_commit": "7714042300b921855261d929b54380679bb4f1e5",
+  "style_sha256": "0222e8f00f7b771bfeb966a58b43ba630988abd86e4a2e23e3ea13c3e62743fc",
+  "colors_sha256": "cd18f0ad3c61dad52cd2f2acf83bd8f4aac69df7f39d4824e371b26f4df3ea94",
+  "app_sha256": "53eb43a35d4d2aaabbc5e4dd07a64d967317d1a38a62a68b6482c0915fadba1f"
+}

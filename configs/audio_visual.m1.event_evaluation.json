@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "split": "test",
+  "onset_tolerance_seconds": "0.2",
+  "offset_tolerance_seconds": "0.2",
+  "minimum_iou": null
+}

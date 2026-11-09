@@ -1,0 +1,142 @@
+{
+  "rows": [
+    {
+      "reference_envelope_index": 55549,
+      "correlation": 0.7608213962169988,
+      "best_other_peak_excluding_seconds": 2,
+      "best_other_correlation": 0.27187049126527824,
+      "best_other_reference_envelope_index": 48587,
+      "query_fraction": "1/10",
+      "session_envelope_start_index": 3880,
+      "session_start_seconds": "194/5",
+      "relative_offset_seconds": "51669/100",
+      "shuffled_200ms_blocks_best_correlation": 0.16751479435716174,
+      "native_clock_offset_video_minus_session_seconds": "51669/100"
+    },
+    {
+      "reference_envelope_index": 44200,
+      "correlation": 0.2906290213046254,
+      "best_other_peak_excluding_seconds": 2,
+      "best_other_correlation": 0.27526163182733676,
+      "best_other_reference_envelope_index": 43976,
+      "query_fraction": "3/10",
+      "session_envelope_start_index": 11640,
+      "session_start_seconds": "582/5",
+      "relative_offset_seconds": "1628/5",
+      "shuffled_200ms_blocks_best_correlation": 0.2094797081443708,
+      "native_clock_offset_video_minus_session_seconds": "1628/5"
+    },
+    {
+      "reference_envelope_index": 45285,
+      "correlation": 0.4485356364148886,
+      "best_other_peak_excluding_seconds": 2,
+      "best_other_correlation": 0.30189110302879435,
+      "best_other_reference_envelope_index": 45057,
+      "query_fraction": "1/2",
+      "session_envelope_start_index": 19400,
+      "session_start_seconds": "194",
+      "relative_offset_seconds": "5177/20",
+      "shuffled_200ms_blocks_best_correlation": 0.18912562986900391,
+      "native_clock_offset_video_minus_session_seconds": "5177/20"
+    },
+    {
+      "reference_envelope_index": 50386,
+      "correlation": 0.3869884484226207,
+      "best_other_peak_excluding_seconds": 2,
+      "best_other_correlation": 0.3508106862737765,
+      "best_other_reference_envelope_index": 47101,
+      "query_fraction": "7/10",
+      "session_envelope_start_index": 27160,
+      "session_start_seconds": "1358/5",
+      "relative_offset_seconds": "11613/50",
+      "shuffled_200ms_blocks_best_correlation": 0.21755101478835187,
+      "native_clock_offset_video_minus_session_seconds": "11613/50"
+    },
+    {
+      "reference_envelope_index": 50570,
+      "correlation": 0.49330746170627415,
+      "best_other_peak_excluding_seconds": 2,
+      "best_other_correlation": 0.4310557205535063,
+      "best_other_reference_envelope_index": 50796,
+      "query_fraction": "9/10",
+      "session_envelope_start_index": 34920,
+      "session_start_seconds": "1746/5",
+      "relative_offset_seconds": "313/2",
+      "shuffled_200ms_blocks_best_correlation": 0.19639491878552712,
+      "native_clock_offset_video_minus_session_seconds": "313/2"
+    }
+  ],
+  "whole_session_match": {
+    "reference_envelope_index": 5463,
+    "correlation": 0.07837919234062658,
+    "best_other_peak_excluding_seconds": 2,
+    "best_other_correlation": 0.06766685864996258,
+    "best_other_reference_envelope_index": 5233
+  },
+  "offset_span_seconds": "36019/100",
+  "diagnostic_median_relative_offset_seconds": "5177/20",
+  "accepted_offset_seconds": null,
+  "mapping_status": "diagnostic_requires_separate_review",
+  "physical_camera_alignment_verified": false,
+  "visible_source_labels_inferred": false,
+  "schema_version": "session_audio_mapping_diagnostic_v1",
+  "video_source": {
+    "sha256": "e4fb20b36460a2c7132e39d0e2f7d22c38e287698e18508857b9b2e90f450496",
+    "size_bytes": 42149609,
+    "file_name": "P-08_synchronized_video.mp4",
+    "audio_stream_index": 1,
+    "stream_start_seconds": "0",
+    "stream_origin_provenance": "stream_metadata",
+    "stream_time_base": "1/48000",
+    "declared_duration_seconds": "577.451000",
+    "decoded_sample_frames_8khz": 4619606,
+    "mono_pcm_sha256": "8c7789bc3a8a1f991b66a77736b714976f06429203eef28c1cfc8063936ab27c"
+  },
+  "session_source": {
+    "sha256": "b92eefd8b34e823e6b6e9659bc668a1c8d665a69e0498c74e3a2b87be5d28137",
+    "size_bytes": 39168192,
+    "file_name": "P-08-S-P_1.wav",
+    "audio_stream_index": 0,
+    "stream_start_seconds": "0",
+    "stream_origin_provenance": "caller_supplied_missing_stream_origin",
+    "stream_time_base": "1/48000",
+    "declared_duration_seconds": "408.000000",
+    "decoded_sample_frames_8khz": 3264000,
+    "mono_pcm_sha256": "24d2ef99b516f11f18ed396692f6c193d863710282ad029ee0fde37bf0684a9e"
+  },
+  "policy": {
+    "query_fractions": [
+      "1/10",
+      "3/10",
+      "1/2",
+      "7/10",
+      "9/10"
+    ],
+    "query_duration_seconds": 20,
+    "query_start_rule": "floor((session_envelope_count-query_count)*fraction)",
+    "query_selection": "fixed fractions before scoring",
+    "mono_pcm_rate": 8000,
+    "envelope_rate": 100,
+    "envelope": "fourthorder150..3000HzButterworthZeroPhase;10msRMS;naturalLogFloor1e-8",
+    "match": "mean-centered normalized cross-correlation;full reference search",
+    "alternative_exclusion_seconds": 2,
+    "shuffle_block_seconds": "1/5",
+    "shuffle_seed": 23806945,
+    "max_source_bytes_each": 536870912,
+    "max_source_duration_seconds_each": 900
+  },
+  "runtime": {
+    "python": "3.11.2",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3"
+  },
+  "script_sha256": "ea2fe04be1082090e6626d56310b7e2f787ab254b7d7c9022fcb2216848b8859",
+  "source_snapshots_verified_unchanged": true,
+  "wall_seconds": 1.4917746899882331,
+  "limitations": [
+    "No threshold or best offset is automatically accepted.",
+    "Envelope offsets have10ms grid resolution; not sample-accurate physical AV alignment.",
+    "Soundtrack matching does not identify visible vocalizers or validate camera synchronization.",
+    "Different/partial recordings may yield inconsistent or ambiguous matches."
+  ]
+}

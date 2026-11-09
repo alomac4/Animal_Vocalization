@@ -1,0 +1,58 @@
+{
+  "id": "c2d72092a59b41dca6358727e9f0d044",
+  "status": "ready",
+  "progress": 1.0,
+  "error": null,
+  "detection_count": 0,
+  "breed_crop_count": 0,
+  "breed_labeled_count": 0,
+  "tracked_dog_count": 0,
+  "breed_labeled_track_count": 0,
+  "consensus_labeled_count": 0,
+  "rendered_frames": 0,
+  "frames": 0,
+  "expires_at": 1794073542.6318054,
+  "performance": null,
+  "dog_statistics": [],
+  "distance_estimation": null,
+  "video_path": "/jobs/c2d72092a59b41dca6358727e9f0d044/video",
+  "audio_visual": {
+    "status": "ready",
+    "experimental": true,
+    "calibration_status": "uncalibrated",
+    "identity_status": "not_run",
+    "event_count": 2,
+    "exports": {
+      "jsonl": "/jobs/c2d72092a59b41dca6358727e9f0d044/audio-visual/jsonl",
+      "csv": "/jobs/c2d72092a59b41dca6358727e9f0d044/audio-visual/csv"
+    },
+    "error": null,
+    "bark_analysis": {
+      "status": "ready",
+      "audio_status": "present",
+      "bark_count": 2,
+      "events": [
+        {
+          "start_seconds": 3.5,
+          "end_seconds": 5.0,
+          "source_status": "unknown"
+        },
+        {
+          "start_seconds": 8.5,
+          "end_seconds": 10.0,
+          "source_status": "unknown"
+        }
+      ],
+      "events_truncated": false,
+      "analyzed_duration_seconds": 10.005333333333333,
+      "timeline_duration_seconds": 10.0,
+      "audio_stream_index": 1,
+      "source_status": "unknown",
+      "calibration_status": "uncalibrated",
+      "boundary_status": "coarse_model_window",
+      "timestamp_reference": "original_video_start",
+      "timing_status": "container_clock_only",
+      "physical_alignment_verified": false
+    }
+  }
+}

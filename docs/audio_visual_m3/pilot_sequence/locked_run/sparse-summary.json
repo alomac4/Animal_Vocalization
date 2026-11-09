@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "source_sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+  "preparation_sha256": "0a75494c4daaa3c641bc2e16147b478ac917b2275b50678aba1a2d5499589977",
+  "dense_analysis_sha256": "04ca5283f54da7e508a192481f9f893f198f3318226be80feae5711e22e9876e",
+  "sparse_predictions_sha256": "abda1f00f35caa2c2f76e9909d02981c207b47ce0042e658131141f7561f4a20",
+  "policy": "every6originalframes_plus_first_track_observation; atmost5flowsteps; no correlation-selected parameters",
+  "dense_model_crops": 202,
+  "sparse_model_crops": 36,
+  "localization_call_reduction_fraction": 0.8217821782178218,
+  "dense_localization_wall_seconds": 23.78167913100333,
+  "sparse_localization_and_flow_wall_seconds": 5.109193355980096,
+  "localization_stage_speedup_in_this_run": 4.654683718941244,
+  "sparse_stage_wall_seconds": {
+    "pretrained_batch": 5.023054159988533,
+    "roi_propagation": 0.08613919599156361,
+    "motion": 0.11422893400595058
+  },
+  "dense_available_motion_pairs": 119,
+  "sparse_available_motion_pairs": 122,
+  "sparse_roi_reason_counts": {
+    "predicted_requires_review": 36,
+    "proposed_regions_require_review": 123,
+    "head_motion_inconsistent": 12,
+    "missing_dog_or_previous_region": 117
+  },
+  "dense_prediction_comparison": {
+    "not_ground_truth": true,
+    "paired_regions": 159,
+    "mean_mouth_roi_iou": 0.7709599873960685
+  },
+  "attribution_status": "abstained",
+  "assigned_source_tracklet_id": null,
+  "mouth_open_status": "not_inferred",
+  "trusted_enrollment_enabled": false,
+  "limitations": [
+    "Dense landmarks are an unverified comparator, not anatomical or vocalizer truth.",
+    "Lower cost does not establish equal/better attribution accuracy; occlusion can still fool flow.",
+    "One short CPU sequence with different batch startup counts; not sustained GPU/FPS measurement.",
+    "Both methods use the same unverified landmark envelope and no human source labels."
+  ]
+}

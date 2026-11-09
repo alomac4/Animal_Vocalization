@@ -1,0 +1,7 @@
+# Optional isolated CPU audio environment only. Never install into training/server envs.
+# Tested with Python3.11 in the Docker research environment; native Windows unverified.
+torch==2.7.1
+numpy==1.26.4
+torchlibrosa==0.1.0
+librosa==0.11.0
+scipy==1.16.3

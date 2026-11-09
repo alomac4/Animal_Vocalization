@@ -1,0 +1,58 @@
+{
+  "schema_version": "dog_predicted_lip_geometry_v1",
+  "source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+  "source_binding_policy": "preparation_to_manifest_to_prediction_hashes_and_exact_original_RGB_crop_pixels",
+  "preparation_sha256": "03853bbf1e6a4220db0704536872a6a641443e44057af37485d1ae6746bc5100",
+  "dense_face_report_sha256": [
+    "9733d20641cd74c1fe60418f31645c7ce86046e6ef900628aeb68fb096a8c50d"
+  ],
+  "landmark_model_sha256": "4036cd3d332f75be99e267b414ab74e08d4c3a2d4e123d5df7db543b995dcaca",
+  "anatomical_schema_review": "docs/audio_visual_model_review/dogflw-anatomy-followup.md",
+  "source_video_interval_seconds": [
+    "124/15",
+    "148/15"
+  ],
+  "original_frame_count": 48,
+  "available_frame_predictions": 38,
+  "frame_reason_counts": {
+    "landmark_quality_unavailable": 10,
+    "predicted_2d_separation_visibility_unverified": 38
+  },
+  "available_adjacent_changes": 35,
+  "change_reason_counts": {
+    "missing_or_unavailable_predicted_geometry": 12,
+    "adjacent_predicted_2d_geometry_change_visibility_unverified": 35
+  },
+  "wall_seconds_cached_analysis_only": 0.06928477698238567,
+  "mouth_open_status": "not_inferred",
+  "assigned_source_tracklet_id": null,
+  "trusted_enrollment_enabled": false,
+  "per_point_visibility": null,
+  "limitations": [
+    "Model estimates hidden landmarks; per-point visibility is unavailable.",
+    "Documented anatomical schema does not verify prediction accuracy or physical aperture.",
+    "2D distance/radius normalization does not correct yaw, perspective, ears or fur motion.",
+    "Missing frames/quality remain unavailable; no sparse-keyframe interpolation.",
+    "Signed/absolute adjacent changes have different units from per-frame separation.",
+    "No bark correlation, source attribution, mouth-open decision or training is inferred.",
+    "Analysis runtime excludes all earlier decoding/detection/dense landmark inference."
+  ],
+  "measurement_sha256": "ae0c4294f5f2a74dfc1a38e93805b37ae6e0e946882027b2923224e34afdf58c",
+  "measurement_local_path": "/workspace/av_m3_artifacts/zenodo-23806945/p03-topview-dense-imgsz960/predicted-lip-geometry-final.json",
+  "unavailable_original_source_frame_indices": [
+    248,
+    249,
+    250,
+    251,
+    252,
+    271,
+    272,
+    275,
+    276,
+    277
+  ],
+  "module_source_sha256": {
+    "backend/audio_visual/lip_geometry.py": "71a8ea244025c6c296fcd4f0ee655cd412389bb64758cf239a10058c068973f8",
+    "scripts/analyze_dog_lip_geometry.py": "437003afe790da235d83ac83284f28f073630a6e46a8605d4adeda14b22cff43"
+  }
+}

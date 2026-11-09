@@ -1,0 +1,186 @@
+{
+  "experiment": {
+    "schema_version": "1.0",
+    "source_sha256": "a603e1275f10f28c998e277c6d5660d8b9866d7a1472a524ba4d3d8010d12084",
+    "source_snapshot_verified_unchanged": true,
+    "stages": [
+      {
+        "stage": "prepare",
+        "wall_seconds_including_cli_startup": 7.332033696002327,
+        "exit_code": 0
+      },
+      {
+        "stage": "sparse_selection",
+        "wall_seconds_including_cli_startup": 0.06391142500797287,
+        "exit_code": 0
+      },
+      {
+        "stage": "sparse_face",
+        "wall_seconds_including_cli_startup": 2.9209515049878974,
+        "exit_code": 0
+      },
+      {
+        "stage": "sparse_analysis",
+        "wall_seconds_including_cli_startup": 0.5652450240158942,
+        "exit_code": 0
+      }
+    ],
+    "whole_experiment_wall_seconds": 10.892836882994743,
+    "mode": "sparse",
+    "dense_workflow_cli_wall_seconds_including_shared_preparation": null,
+    "sparse_workflow_plus_comparator_cli_wall_seconds_including_shared_preparation": null,
+    "sparse_workflow_cli_wall_seconds": 10.882141650014091,
+    "model_crops_dense": 0,
+    "model_crops_sparse": 13,
+    "attribution_accuracy": null,
+    "assigned_source_tracklet_id": null,
+    "trusted_enrollment_enabled": false,
+    "limitations": [
+      "CLI wall includes Python imports/model startup/cache I/O; not warmed throughput.",
+      "Compare mode reads dense unverified outputs; sparse mode never reads/runs dense predictions.",
+      "Shared preparation searches longer audio than the analyzed video sequence.",
+      "No source or anatomical labels; no attribution accuracy, commercial clearance or GPU claim."
+    ]
+  },
+  "sample_audio_mapping": {
+    "rows": [
+      {
+        "reference_envelope_index": 4877,
+        "correlation": 0.9633763916349242,
+        "best_other_peak_excluding_seconds": 2,
+        "best_other_correlation": 0.7898785018328365,
+        "best_other_reference_envelope_index": 4231,
+        "query_fraction": "1/10",
+        "session_envelope_start_index": 80,
+        "session_start_seconds": "4/5",
+        "relative_offset_seconds": "4797/100",
+        "shuffled_200ms_blocks_best_correlation": 0.6936592062839345
+      },
+      {
+        "reference_envelope_index": 5037,
+        "correlation": 0.9779503941620383,
+        "best_other_peak_excluding_seconds": 2,
+        "best_other_correlation": 0.7693578770037016,
+        "best_other_reference_envelope_index": 4700,
+        "query_fraction": "3/10",
+        "session_envelope_start_index": 240,
+        "session_start_seconds": "12/5",
+        "relative_offset_seconds": "4797/100",
+        "shuffled_200ms_blocks_best_correlation": 0.6038113989865979
+      },
+      {
+        "reference_envelope_index": 5197,
+        "correlation": 0.9950807037637269,
+        "best_other_peak_excluding_seconds": 2,
+        "best_other_correlation": 0.9150301253933988,
+        "best_other_reference_envelope_index": 9122,
+        "query_fraction": "1/2",
+        "session_envelope_start_index": 400,
+        "session_start_seconds": "4",
+        "relative_offset_seconds": "4797/100",
+        "shuffled_200ms_blocks_best_correlation": 0.7091630238515895
+      },
+      {
+        "reference_envelope_index": 5357,
+        "correlation": 0.9910164533307747,
+        "best_other_peak_excluding_seconds": 2,
+        "best_other_correlation": 0.8854975760731144,
+        "best_other_reference_envelope_index": 3433,
+        "query_fraction": "7/10",
+        "session_envelope_start_index": 560,
+        "session_start_seconds": "28/5",
+        "relative_offset_seconds": "4797/100",
+        "shuffled_200ms_blocks_best_correlation": 0.7611882727109662
+      },
+      {
+        "reference_envelope_index": 5517,
+        "correlation": 0.9599437001626256,
+        "best_other_peak_excluding_seconds": 2,
+        "best_other_correlation": 0.7019749669700494,
+        "best_other_reference_envelope_index": 4239,
+        "query_fraction": "9/10",
+        "session_envelope_start_index": 720,
+        "session_start_seconds": "36/5",
+        "relative_offset_seconds": "4797/100",
+        "shuffled_200ms_blocks_best_correlation": 0.5890508672813835
+      }
+    ],
+    "whole_session_match": {
+      "reference_envelope_index": 4797,
+      "correlation": 0.9858916561124894,
+      "best_other_peak_excluding_seconds": 2,
+      "best_other_correlation": 0.5520881496576728,
+      "best_other_reference_envelope_index": 10205
+    },
+    "offset_span_seconds": "0",
+    "diagnostic_median_relative_offset_seconds": "4797/100",
+    "accepted_offset_seconds": null,
+    "mapping_status": "diagnostic_requires_separate_review",
+    "physical_camera_alignment_verified": false,
+    "visible_source_labels_inferred": false,
+    "reference_is": "full annotated P13 session WAV; clock session sample0",
+    "query_is": "sample video embedded audio; clock video audio sample0",
+    "session_metadata": {
+      "sha256": "a5663d20ff88217df15fbc98dc768af69539a607ee693180d2fd95d276d70763",
+      "size_bytes": 11136192,
+      "file_name": "P-13-S-P_1.wav",
+      "audio_stream_index": 0,
+      "stream_start_seconds": "0",
+      "stream_origin_provenance": "caller_supplied_missing_stream_origin",
+      "stream_time_base": "1/48000",
+      "declared_duration_seconds": "116.000000",
+      "decoded_sample_frames_8khz": 928000,
+      "mono_pcm_sha256": "ca77123c698fcd65e83452d845d7eb929a158a248f6aa5615da118b5e3d24e03"
+    },
+    "sample_metadata": {
+      "sha256": "a603e1275f10f28c998e277c6d5660d8b9866d7a1472a524ba4d3d8010d12084",
+      "size_bytes": 2126585,
+      "file_name": "P-13_10s-sample.mp4",
+      "audio_stream_index": 1,
+      "stream_start_seconds": "0",
+      "stream_origin_provenance": "stream_metadata",
+      "stream_time_base": "1/48000",
+      "declared_duration_seconds": "10.006000",
+      "decoded_sample_frames_8khz": 80043,
+      "mono_pcm_sha256": "dc46be73b756b7689652dba4c1b7839b7dd02936ffd39d9f812304a896d15a1c"
+    },
+    "offset_convention": "session_time = sample_audio_time + offset; these are soundtrack clocks not physical lips",
+    "query_duration_seconds": 2
+  },
+  "roi_reason_counts": {
+    "missing_dog_or_previous_region": 55,
+    "predicted_requires_review": 13,
+    "proposed_regions_require_review": 20,
+    "head_motion_inconsistent": 7,
+    "insufficient_consistent_nonmouth_flow": 1
+  },
+  "motion_pairs_total": 94,
+  "motion_pairs_available": 7,
+  "source_video_interval_seconds": [
+    "79/15",
+    "103/15"
+  ],
+  "mapping_annotation_status": "soundtrack mapping diagnostics only; physical AV/source labels unverified",
+  "session_events_overlapping_mapped_sample": [
+    {
+      "start": 53.262833,
+      "end": 53.406429,
+      "tier": "noise",
+      "label": "Human"
+    },
+    {
+      "start": 53.671893,
+      "end": 53.988197,
+      "tier": "calls",
+      "label": "Bark/yelp"
+    },
+    {
+      "start": 56.013008,
+      "end": 56.744411,
+      "tier": "noise",
+      "label": "Human"
+    }
+  ],
+  "source_unknown": true,
+  "training_started": false
+}

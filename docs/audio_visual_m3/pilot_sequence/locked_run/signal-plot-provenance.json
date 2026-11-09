@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "kind": "post_experiment_static_diagnostic_not_model_input",
+  "plot_sha256": "5445683e23788828492d53f7d0acff48e40ee418dda4b2032277e5df98ea1a14",
+  "script_sha256": "06cea17f8f6e693d06de0d077eee033aba5a409c949b8fd4c649858d4124f2ad",
+  "source_local_run": "/workspace/av_m3_artifacts/sequence-final-v2",
+  "interpretation": "Raw native-clock audio/motion visualization only, with physical alignment/ROI visibility unverified; no source selected.",
+  "missingness": "Missing values plotted as gaps, never zero or interpolated ROI observations.",
+  "media_pixels_included": false
+}

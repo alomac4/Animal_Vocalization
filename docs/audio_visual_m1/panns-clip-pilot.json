@@ -1,0 +1,528 @@
+{
+  "schema_version": "1.0",
+  "model": "panns",
+  "config": {
+    "schema_version": "1.0",
+    "seed": 0,
+    "model": "panns",
+    "model_rate": 32000,
+    "checkpoint": "/workspace/av_m1_artifacts/panns/Cnn6.pth",
+    "checkpoint_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275",
+    "window_seconds": 1.0,
+    "hop_seconds": 0.5,
+    "top_k": 5,
+    "category_mids": {
+      "dog": [
+        "/m/0bt9lr",
+        "/m/05tny_",
+        "/m/07qf0zm",
+        "/m/07rc7d9",
+        "/m/0ghcn6",
+        "/t/dd00136"
+      ],
+      "cat": [
+        "/m/01yrx",
+        "/m/02yds9",
+        "/m/07qrkrw"
+      ],
+      "bird": [
+        "/m/015p6",
+        "/m/020bb7",
+        "/m/07pggtn",
+        "/m/09b5t",
+        "/m/07qn5dc"
+      ]
+    },
+    "proposal_thresholds": {
+      "dog": 0.3,
+      "cat": 0.3,
+      "bird": 0.3
+    },
+    "audio_to_video_offset_seconds": null
+  },
+  "config_sha256": "74850269754003839518f8a4f62c912dfc9c62176a12081221378abef45aef4c",
+  "manifest_sha256": "aff0a1191598b237a7bb159d18e1e499781f641b425803c99071ee2f8fb0a22d",
+  "split_id": "esc10-official-fold5-4classes",
+  "annotation_semantics": "Single dominant clip label; not exhaustive animal-presence or event-boundary truth",
+  "scope": "clip-label smoke pilot; no threshold tuning or event-boundary evaluation",
+  "training_overlap": "unknown; not proof of independent held-out generalization",
+  "correct": 32,
+  "evaluated": 32,
+  "requested": 32,
+  "clip_label_accuracy": 1.0,
+  "confusion": {
+    "background": {
+      "background": 16,
+      "bird": 0,
+      "dog": 0
+    },
+    "bird": {
+      "background": 0,
+      "bird": 8,
+      "dog": 0
+    },
+    "dog": {
+      "background": 0,
+      "bird": 0,
+      "dog": 8
+    }
+  },
+  "predictions": [
+    {
+      "source": "esc50/audio/5-181766-A-10.wav",
+      "category": "background",
+      "source_id": "181766",
+      "filename": "5-181766-A-10.wav",
+      "source_sha256": "608fcc0bef32512e2a984c7d3d2cac8ea161f6337ec0056850a6d34f07f8db35",
+      "scores": {
+        "dog": 0.0025172349996864796,
+        "cat": 0.002455187728628516,
+        "bird": 0.006305069196969271
+      },
+      "prediction": "background",
+      "seconds": 0.3108147379998627
+    },
+    {
+      "source": "esc50/audio/5-188655-A-10.wav",
+      "category": "background",
+      "source_id": "188655",
+      "filename": "5-188655-A-10.wav",
+      "source_sha256": "9ed876436c72f36c230c275744818829912a2299bcbd8ccca6eccce9df6f8a57",
+      "scores": {
+        "dog": 0.002763851545751095,
+        "cat": 0.005021176300942898,
+        "bird": 0.015722116455435753
+      },
+      "prediction": "background",
+      "seconds": 0.3136588960001063
+    },
+    {
+      "source": "esc50/audio/5-193339-A-10.wav",
+      "category": "background",
+      "source_id": "193339",
+      "filename": "5-193339-A-10.wav",
+      "source_sha256": "aec7a17013e61faedb111983e0699a8b63c0e1af9569bb4a819ffba86a28f778",
+      "scores": {
+        "dog": 0.0018928536446765065,
+        "cat": 0.0018353279447183013,
+        "bird": 0.01555023156106472
+      },
+      "prediction": "background",
+      "seconds": 0.32211087099994984
+    },
+    {
+      "source": "esc50/audio/5-194892-A-10.wav",
+      "category": "background",
+      "source_id": "194892",
+      "filename": "5-194892-A-10.wav",
+      "source_sha256": "12df0d996db614fff7148063232490f76413448b6b193034b5f9655ec5172a37",
+      "scores": {
+        "dog": 0.001882133074104786,
+        "cat": 0.0011589587666094303,
+        "bird": 0.01501699723303318
+      },
+      "prediction": "background",
+      "seconds": 0.3106558380000024
+    },
+    {
+      "source": "esc50/audio/5-194930-A-1.wav",
+      "category": "bird",
+      "source_id": "194930",
+      "filename": "5-194930-A-1.wav",
+      "source_sha256": "785615790c00a2ac8d5f4d579873a8b1bd1f5a77fc990eafbd05725974d63659",
+      "scores": {
+        "dog": 0.2708947956562042,
+        "cat": 0.0285427775233984,
+        "bird": 0.7513485550880432
+      },
+      "prediction": "bird",
+      "seconds": 0.31888504400012607
+    },
+    {
+      "source": "esc50/audio/5-194930-B-1.wav",
+      "category": "bird",
+      "source_id": "194930",
+      "filename": "5-194930-B-1.wav",
+      "source_sha256": "b263df738b703f0001765438cd95cdd83c8926b281ce36edce49ee91df5eb82f",
+      "scores": {
+        "dog": 0.09981220215559006,
+        "cat": 0.07483740150928497,
+        "bird": 0.6281093955039978
+      },
+      "prediction": "bird",
+      "seconds": 0.3034381070001473
+    },
+    {
+      "source": "esc50/audio/5-195710-A-10.wav",
+      "category": "background",
+      "source_id": "195710",
+      "filename": "5-195710-A-10.wav",
+      "source_sha256": "939959e3cb6df01e3a67d47cf1b1d0429785a1906562dd143805e8fb8db909c0",
+      "scores": {
+        "dog": 0.0023466539569199085,
+        "cat": 0.0035694048274308443,
+        "bird": 0.008055344223976135
+      },
+      "prediction": "background",
+      "seconds": 0.28678239000009853
+    },
+    {
+      "source": "esc50/audio/5-198321-A-10.wav",
+      "category": "background",
+      "source_id": "198321",
+      "filename": "5-198321-A-10.wav",
+      "source_sha256": "a16dbc1f4320ade2754c13c9540e4cfdbdfdc44008c3ba699f00476d9a70fe63",
+      "scores": {
+        "dog": 0.0012197236064821482,
+        "cat": 0.0014141995925456285,
+        "bird": 0.0029738673474639654
+      },
+      "prediction": "background",
+      "seconds": 0.2964079660000607
+    },
+    {
+      "source": "esc50/audio/5-200334-A-1.wav",
+      "category": "bird",
+      "source_id": "200334",
+      "filename": "5-200334-A-1.wav",
+      "source_sha256": "6c5e64aad993a023cf4748b96759f97793b4c9d55db0fcf3d42754912cdabdbd",
+      "scores": {
+        "dog": 0.08412443101406097,
+        "cat": 0.11731767654418945,
+        "bird": 0.7184410095214844
+      },
+      "prediction": "bird",
+      "seconds": 0.30557249200001024
+    },
+    {
+      "source": "esc50/audio/5-200334-B-1.wav",
+      "category": "bird",
+      "source_id": "200334",
+      "filename": "5-200334-B-1.wav",
+      "source_sha256": "e98e4171fea916bcf7de6c6803ff7ee518bc0728f49e59d6c04ae0070ddfbbb4",
+      "scores": {
+        "dog": 0.04796036705374718,
+        "cat": 0.1021198108792305,
+        "bird": 0.6922130584716797
+      },
+      "prediction": "bird",
+      "seconds": 0.2632151059997341
+    },
+    {
+      "source": "esc50/audio/5-200339-A-1.wav",
+      "category": "bird",
+      "source_id": "200339",
+      "filename": "5-200339-A-1.wav",
+      "source_sha256": "a29c86e2ebae1084f18a17ff73f6de34a3470a974de6c44f714801fc3eb49fde",
+      "scores": {
+        "dog": 0.07703571021556854,
+        "cat": 0.21221642196178436,
+        "bird": 0.7767077088356018
+      },
+      "prediction": "bird",
+      "seconds": 0.28298747799999546
+    },
+    {
+      "source": "esc50/audio/5-201194-A-38.wav",
+      "category": "background",
+      "source_id": "201194",
+      "filename": "5-201194-A-38.wav",
+      "source_sha256": "61599b9d388e887b0318d4b008ca3f545b28f327ba3ecb12afdff7a128162c28",
+      "scores": {
+        "dog": 0.00543277058750391,
+        "cat": 0.0015103897312656045,
+        "bird": 0.0035246105398982763
+      },
+      "prediction": "background",
+      "seconds": 0.2748802290002459
+    },
+    {
+      "source": "esc50/audio/5-202898-A-10.wav",
+      "category": "background",
+      "source_id": "202898",
+      "filename": "5-202898-A-10.wav",
+      "source_sha256": "06ba576df5efc793523c7adebfca21094e1d3cbdd924c0655a16ac5aa5785b78",
+      "scores": {
+        "dog": 0.0011648755753412843,
+        "cat": 0.0023531669285148382,
+        "bird": 0.002778097754344344
+      },
+      "prediction": "background",
+      "seconds": 0.30927068099981625
+    },
+    {
+      "source": "esc50/audio/5-203128-A-0.wav",
+      "category": "dog",
+      "source_id": "203128",
+      "filename": "5-203128-A-0.wav",
+      "source_sha256": "435e476d5d429aa1cc51c23c9b5e5f8f472faf022846996ade18a457621d0552",
+      "scores": {
+        "dog": 0.9201340079307556,
+        "cat": 0.02384522743523121,
+        "bird": 0.008723379112780094
+      },
+      "prediction": "dog",
+      "seconds": 0.3032613950003906
+    },
+    {
+      "source": "esc50/audio/5-203128-B-0.wav",
+      "category": "dog",
+      "source_id": "203128",
+      "filename": "5-203128-B-0.wav",
+      "source_sha256": "2a253659c2c3c86a0fbaf1e928d8a30933e90c7e7d4be43a3e4b4217e5be0c26",
+      "scores": {
+        "dog": 0.8883419036865234,
+        "cat": 0.005478310398757458,
+        "bird": 0.010231739841401577
+      },
+      "prediction": "dog",
+      "seconds": 0.29536913299989465
+    },
+    {
+      "source": "esc50/audio/5-203739-A-10.wav",
+      "category": "background",
+      "source_id": "203739",
+      "filename": "5-203739-A-10.wav",
+      "source_sha256": "226ca7d5b50f0b45fed093765ac1eb3d243812c7940cec7c7d696aa65e67f447",
+      "scores": {
+        "dog": 0.0021168915554881096,
+        "cat": 0.0020594520028680563,
+        "bird": 0.0116124851629138
+      },
+      "prediction": "background",
+      "seconds": 0.29281764200004545
+    },
+    {
+      "source": "esc50/audio/5-208030-A-0.wav",
+      "category": "dog",
+      "source_id": "208030",
+      "filename": "5-208030-A-0.wav",
+      "source_sha256": "8b3f5052dad5383ea171aa8feaead47879bf7b5ae3acaf5a26c5167838a49494",
+      "scores": {
+        "dog": 0.9071985483169556,
+        "cat": 0.006024881266057491,
+        "bird": 0.008592948317527771
+      },
+      "prediction": "dog",
+      "seconds": 0.2694644570001401
+    },
+    {
+      "source": "esc50/audio/5-208624-A-38.wav",
+      "category": "background",
+      "source_id": "208624",
+      "filename": "5-208624-A-38.wav",
+      "source_sha256": "536288f95505f82775b97445bfb95839520ebd4e11fb28d4be175f99adcd5060",
+      "scores": {
+        "dog": 0.01357954926788807,
+        "cat": 0.0042480104602873325,
+        "bird": 0.012690375559031963
+      },
+      "prediction": "background",
+      "seconds": 0.276558192000266
+    },
+    {
+      "source": "esc50/audio/5-209698-A-38.wav",
+      "category": "background",
+      "source_id": "209698",
+      "filename": "5-209698-A-38.wav",
+      "source_sha256": "a1b535c73dfcdba86fdf04c44a10fde902698ca6c84d2ce0d823651c6356fb24",
+      "scores": {
+        "dog": 0.0019665078725665808,
+        "cat": 0.001399868167936802,
+        "bird": 0.002687932923436165
+      },
+      "prediction": "background",
+      "seconds": 0.295592207000027
+    },
+    {
+      "source": "esc50/audio/5-209833-A-38.wav",
+      "category": "background",
+      "source_id": "209833",
+      "filename": "5-209833-A-38.wav",
+      "source_sha256": "30ad821df0ab0cdc69a6aadd99861f02a087901dfac2727c86106d096cc994c2",
+      "scores": {
+        "dog": 0.0022741106804460287,
+        "cat": 0.002852823119610548,
+        "bird": 0.005852847825735807
+      },
+      "prediction": "background",
+      "seconds": 0.2849480390000281
+    },
+    {
+      "source": "esc50/audio/5-210571-A-38.wav",
+      "category": "background",
+      "source_id": "210571",
+      "filename": "5-210571-A-38.wav",
+      "source_sha256": "740bb48c0f990654d90ad56c54b74a9fdbf1617c0092dd9dbf72f890d7860fac",
+      "scores": {
+        "dog": 0.02228465862572193,
+        "cat": 0.031484559178352356,
+        "bird": 0.0036805595736950636
+      },
+      "prediction": "background",
+      "seconds": 0.3175646009999582
+    },
+    {
+      "source": "esc50/audio/5-212181-A-38.wav",
+      "category": "background",
+      "source_id": "212181",
+      "filename": "5-212181-A-38.wav",
+      "source_sha256": "b920b5a43853cfe138924b3e9278b09f1c45af9e7ee065598605c7d589d57ce7",
+      "scores": {
+        "dog": 0.00409987848252058,
+        "cat": 0.0030825284775346518,
+        "bird": 0.00194304168689996
+      },
+      "prediction": "background",
+      "seconds": 0.2825492270003451
+    },
+    {
+      "source": "esc50/audio/5-212454-A-0.wav",
+      "category": "dog",
+      "source_id": "212454",
+      "filename": "5-212454-A-0.wav",
+      "source_sha256": "a3f7089d31d506d7a5c80f0af79afebfdb8fd61759eab03891b01c809d210e5a",
+      "scores": {
+        "dog": 0.8343045711517334,
+        "cat": 0.017908737063407898,
+        "bird": 0.005803544074296951
+      },
+      "prediction": "dog",
+      "seconds": 0.27555010199967
+    },
+    {
+      "source": "esc50/audio/5-213855-A-0.wav",
+      "category": "dog",
+      "source_id": "213855",
+      "filename": "5-213855-A-0.wav",
+      "source_sha256": "1013f545442642bd8a7788279d75d131754127a4bdee39dc9c5299c04c4962c8",
+      "scores": {
+        "dog": 0.7283675074577332,
+        "cat": 0.008251337334513664,
+        "bird": 0.03788743168115616
+      },
+      "prediction": "dog",
+      "seconds": 0.2955952819997947
+    },
+    {
+      "source": "esc50/audio/5-217158-A-0.wav",
+      "category": "dog",
+      "source_id": "217158",
+      "filename": "5-217158-A-0.wav",
+      "source_sha256": "170df4aad8dd13df6e418c8ff4e5a8cf8bec6fece5e3d0150b94d391e91b1356",
+      "scores": {
+        "dog": 0.47402146458625793,
+        "cat": 0.0023673614487051964,
+        "bird": 0.011551793664693832
+      },
+      "prediction": "dog",
+      "seconds": 0.26975425899991023
+    },
+    {
+      "source": "esc50/audio/5-219342-A-38.wav",
+      "category": "background",
+      "source_id": "219342",
+      "filename": "5-219342-A-38.wav",
+      "source_sha256": "08c0a65319a5bf24b1fe37bb3ed9dcbf3f384f6185f292d8fc8a532c37b6336b",
+      "scores": {
+        "dog": 0.014942311681807041,
+        "cat": 0.007179562933743,
+        "bird": 0.002950042486190796
+      },
+      "prediction": "background",
+      "seconds": 0.28583757099977447
+    },
+    {
+      "source": "esc50/audio/5-231762-A-0.wav",
+      "category": "dog",
+      "source_id": "231762",
+      "filename": "5-231762-A-0.wav",
+      "source_sha256": "cb686222c5eeb07c8c8ee508adce7bedbabb3358aee5c46b051788075835bd96",
+      "scores": {
+        "dog": 0.8023656010627747,
+        "cat": 0.01024946290999651,
+        "bird": 0.006926245987415314
+      },
+      "prediction": "dog",
+      "seconds": 0.27530586500006393
+    },
+    {
+      "source": "esc50/audio/5-233160-A-1.wav",
+      "category": "bird",
+      "source_id": "233160",
+      "filename": "5-233160-A-1.wav",
+      "source_sha256": "efa062fe484e9c4ec3ac72227f630152cd9b9622631afc26129a47d62155f527",
+      "scores": {
+        "dog": 0.017024757340550423,
+        "cat": 0.12118343263864517,
+        "bird": 0.7953552007675171
+      },
+      "prediction": "bird",
+      "seconds": 0.2803782530004355
+    },
+    {
+      "source": "esc50/audio/5-234879-A-1.wav",
+      "category": "bird",
+      "source_id": "234879",
+      "filename": "5-234879-A-1.wav",
+      "source_sha256": "89cfcee14646d5f23317afd07c2ef80e590fb12471029a3cd0cfa438a473c7af",
+      "scores": {
+        "dog": 0.01882372610270977,
+        "cat": 0.1254514455795288,
+        "bird": 0.5423763394355774
+      },
+      "prediction": "bird",
+      "seconds": 0.2776709390000178
+    },
+    {
+      "source": "esc50/audio/5-234879-B-1.wav",
+      "category": "bird",
+      "source_id": "234879",
+      "filename": "5-234879-B-1.wav",
+      "source_sha256": "8f0a677caef84cd230aac3377a8db8a357971816e1943a5ca646289950b54024",
+      "scores": {
+        "dog": 0.0437077097594738,
+        "cat": 0.02431439980864525,
+        "bird": 0.704422652721405
+      },
+      "prediction": "bird",
+      "seconds": 0.2888784140000098
+    },
+    {
+      "source": "esc50/audio/5-235671-A-38.wav",
+      "category": "background",
+      "source_id": "235671",
+      "filename": "5-235671-A-38.wav",
+      "source_sha256": "28a721a5db87aed186e7cd63439c798ba9c0e44cf6654340d7b1ac2e7af02eee",
+      "scores": {
+        "dog": 0.002575921593233943,
+        "cat": 0.005797835998237133,
+        "bird": 0.003306548111140728
+      },
+      "prediction": "background",
+      "seconds": 0.28786815200010096
+    },
+    {
+      "source": "esc50/audio/5-9032-A-0.wav",
+      "category": "dog",
+      "source_id": "9032",
+      "filename": "5-9032-A-0.wav",
+      "source_sha256": "e49492e3cd7be48c3e5f82a121e71f23687ecb047609085231e06a0cccb2b12d",
+      "scores": {
+        "dog": 0.8845040202140808,
+        "cat": 0.10221812129020691,
+        "bird": 0.25669944286346436
+      },
+      "prediction": "dog",
+      "seconds": 0.2695891890002713
+    }
+  ],
+  "errors": [],
+  "load_seconds": 1.8385271239999383,
+  "wall_seconds": 11.161955469000077,
+  "peak_rss_kib": 575632,
+  "python": "3.11.2",
+  "hardware": "x86_64",
+  "class_map_sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429",
+  "source_revision": "d2f4b8c18eab44737fcc0de1248ae21eb43f6aa4"
+}

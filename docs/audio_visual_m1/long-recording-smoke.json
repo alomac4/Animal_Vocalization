@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "scope": "generated stereo timing fixture, no animal class labels or accuracy claim",
+  "source_sha256": "64f5dfadea9285ff8f0bfb19b118e08c13d02b31e89c6f93796476c079dc7da6",
+  "original_sample_rate": 48000,
+  "original_channels": 2,
+  "original_sample_frames": 2160000,
+  "model_sample_rate": 32000,
+  "model_sample_frames": 1440000,
+  "native_bins": 140,
+  "last_model_window_end_seconds": "45.0",
+  "forward_source_windows": [
+    [
+      0,
+      389120
+    ],
+    [
+      266240,
+      716800
+    ],
+    [
+      593920,
+      1044480
+    ],
+    [
+      921600,
+      1372160
+    ],
+    [
+      1249280,
+      1440000
+    ]
+  ],
+  "events": 0,
+  "wall_seconds": 5.4195377829964855,
+  "peak_rss_kib": 1080064,
+  "config": {
+    "schema_version": "1.0",
+    "seed": 0,
+    "model": "panns_sed",
+    "model_rate": 32000,
+    "checkpoint": "/workspace/av_m1_artifacts/panns/Cnn14_DecisionLevelMax.pth",
+    "checkpoint_sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142",
+    "window_seconds": 0.32,
+    "hop_seconds": 0.32,
+    "top_k": 5,
+    "category_mids": {
+      "dog": [
+        "/m/0bt9lr",
+        "/m/05tny_",
+        "/m/07qf0zm",
+        "/m/07rc7d9",
+        "/m/0ghcn6",
+        "/t/dd00136"
+      ],
+      "cat": [
+        "/m/01yrx",
+        "/m/02yds9",
+        "/m/07qrkrw"
+      ],
+      "bird": [
+        "/m/015p6",
+        "/m/020bb7",
+        "/m/07pggtn",
+        "/m/09b5t",
+        "/m/07qn5dc"
+      ]
+    },
+    "proposal_thresholds": {
+      "dog": 0.3,
+      "cat": 0.3,
+      "bird": 0.3
+    },
+    "audio_to_video_offset_seconds": null,
+    "max_input_seconds": 30,
+    "chunk_native_bins": 32,
+    "context_native_bins": 6,
+    "max_recording_seconds": 300,
+    "max_pcm_bytes": 134217728
+  }
+}

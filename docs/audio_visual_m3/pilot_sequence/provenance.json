@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "original_source_sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+  "original_source_bytes": 54517997,
+  "retention": "Raw owner frames/crops/models and full numerical reports remain local; no owner image or audio committed.",
+  "artifacts": [
+    {
+      "relative_path": "preparation.json",
+      "bytes": 159621,
+      "sha256": "668c7eda50c2c9d137294c0500e335b4cc49f628da34cca14d9f6dcd8c035f0d"
+    },
+    {
+      "relative_path": "face_predictions_00.json",
+      "bytes": 103727,
+      "sha256": "e76b4fea456b4719401141227c37e7c853dfdf409c5a0bc64418d03ffca5fb74"
+    },
+    {
+      "relative_path": "face_predictions_01.json",
+      "bytes": 60660,
+      "sha256": "e2b612f50c2a8ccd1114835f5e7c4b86627cf2ad5127339007d439111a931e8f"
+    },
+    {
+      "relative_path": "analysis.json",
+      "bytes": 451371,
+      "sha256": "b92dcb136e16ead03e96bd43602cfb019b49a5e5fac65d6d8624050a919d219f"
+    },
+    {
+      "relative_path": "face-v2/face_predictions_00.json",
+      "bytes": 731155,
+      "sha256": "902840a4de4f34a23ede540bca919fc80a50487187a68b1d35c7d006a5ad4db5"
+    },
+    {
+      "relative_path": "face-v2/face_predictions_01.json",
+      "bytes": 423314,
+      "sha256": "595765810693ea64cd8229b8517b5a2718523d3176e347e8e1226daf9d5aed58"
+    },
+    {
+      "relative_path": "analysis-v3.json",
+      "bytes": 823027,
+      "sha256": "65a9e5d7217b65773a4597f788cc12fd9b8c940a93abeda75977f8bd27d14513"
+    },
+    {
+      "relative_path": "sparse-v1/selection.json",
+      "bytes": 229,
+      "sha256": "e8cb59c6080d5f0d973c7253afaf79dfe2017bd9165933d8d8b5241dc86afc0c"
+    },
+    {
+      "relative_path": "sparse-v1/face_batch_00.json",
+      "bytes": 14033,
+      "sha256": "dc421682710d494ad47355f3045e157f65b35113dc916b3b9e5625bd2a8b4d2f"
+    },
+    {
+      "relative_path": "sparse-v1/face_predictions_00.json",
+      "bytes": 206686,
+      "sha256": "d211235ea4fb93225b46b66fe91e0252b1f41e4930c585159f344d57bea9d0d8"
+    },
+    {
+      "relative_path": "sparse-v1/comparison-v2.json",
+      "bytes": 525469,
+      "sha256": "c73fcf75c0955812910cfee41f1d618153758296a2dd9235a3983ec4f8c5c0d9"
+    }
+  ],
+  "current_implementation_snapshot_after_runs": {
+    "backend/audio_visual/dog_face.py": "54cf3220832f54f7a72a899297e9f9841218a57f3fcdf010582be3936024283c",
+    "backend/audio_visual/mouth_motion.py": "a1b673185a3e1cac2e00166c7917c125ed28cecc3fb69f3f20acbb69cb97289b",
+    "backend/audio_visual/roi_tracking.py": "9da2ada84ded1336fde1ca8c3525ee6a4a745c806bab55029e0ef1c5460aab0a",
+    "scripts/prepare_dog_vocalizer_pilot.py": "378507012f4737d8fc96ec3bfe1dda758cb59197d047435cfc52aceb26d83c19",
+    "scripts/analyze_dog_vocalizer_pilot.py": "cac44d1d8c7d04ebc2509fda8f2459900ed06837c56099d5af01bd01986334e3",
+    "scripts/compare_dog_roi_sampling.py": "aa0ce6a63bdb897dee76e05a0ead6982bf03eb653fd335f96a7ebf16800ea1c3",
+    "scripts/run_dog_face_batch.py": "359bf5781c21c0041742f2a47982335dbeba624789ef484d41f6f6e14712b15a"
+  },
+  "snapshot_limit": "Source hashes captured after prototype runs; bounded-read/source-stat/report guards and some timing bookkeeping were refined after initial execution. Original experiment outputs were preserved, not rewritten."
+}

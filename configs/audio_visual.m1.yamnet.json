@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "seed": 0,
+  "model": "yamnet",
+  "model_rate": 16000,
+  "checkpoint": "/workspace/av_m1_artifacts/yamnet/yamnet.h5",
+  "checkpoint_sha256": "13c3308955bbfaef262f175ac9c40e47b134573a93984f009220dd7cc12a1744",
+  "window_seconds": 0.975,
+  "hop_seconds": 0.48,
+  "top_k": 5,
+  "category_mids": {
+    "dog": [
+      "/m/0bt9lr",
+      "/m/05tny_",
+      "/m/07qf0zm",
+      "/m/07rc7d9",
+      "/m/0ghcn6",
+      "/t/dd00136"
+    ],
+    "cat": [
+      "/m/01yrx",
+      "/m/02yds9",
+      "/m/07qrkrw"
+    ],
+    "bird": [
+      "/m/015p6",
+      "/m/020bb7",
+      "/m/07pggtn",
+      "/m/09b5t",
+      "/m/07qn5dc"
+    ]
+  },
+  "proposal_thresholds": {
+    "dog": 0.3,
+    "cat": 0.3,
+    "bird": 0.3
+  },
+  "audio_to_video_offset_seconds": null
+}

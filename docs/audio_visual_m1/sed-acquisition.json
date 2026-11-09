@@ -1,0 +1,9 @@
+{
+  "url": "https://zenodo.org/api/records/3987831/files/Cnn14_DecisionLevelMax_mAP=0.385.pth/content",
+  "bytes": 327428481,
+  "sha256": "dd3b4043a87d4ec13df8082c0fcfee3fb5084151808e47e060987a95eabdd142",
+  "upstream_checksum": "md5:70539c43c18b6a289b3199c503a82c5a",
+  "license": {
+    "id": "cc-by-4.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source_frame": "Benchmarks/Dog_recog_model/frames_medium_backyard_pack/dog_benchmark/medium_backyard_pack/frames/f001864.jpg",
+  "source_sha256": "86073086c2a28dd7864a98032359e33e57cdc57ce303e4f83a99acba6048b432",
+  "detector_sha256": "6822500a4bf2f503f4c16eb44c7475d7795bfbceb973a7af80d8f00f51ed34c8",
+  "encoder_version": "mobilenet-v3-small-pool576:torchvision0.22.1:047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f:resize256-centercrop224-imagenet-rgb-v1",
+  "observations": [
+    {
+      "observation_id": "observation_0",
+      "box": [
+        327,
+        122,
+        594,
+        320
+      ],
+      "detector_score": 0.9113029837608337,
+      "category": "dog",
+      "width": 267,
+      "height": 198,
+      "pixel_sha256": "95c999c1f4e3b99533e810b43199d861784c7bccba90eaa94dd3ce03836b79b2",
+      "embedding_dimension": 576
+    }
+  ],
+  "cosine_matrix": [
+    [
+      1.0
+    ]
+  ],
+  "scope": "real original-crop encoder plumbing smoke; no animal identity truth or accuracy metric",
+  "identity_labels": null,
+  "wall_seconds": 0.8271721299997807
+}

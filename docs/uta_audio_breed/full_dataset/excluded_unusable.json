@@ -1,0 +1,47 @@
+[
+  {
+    "filename": "14318_husky_M_dog_8.wav",
+    "breed": "husky",
+    "sex": "male",
+    "dog_id": "dog_8",
+    "canonical_dog_id": "dog_8",
+    "split": "train",
+    "reason": "upstream_zero_byte_audio"
+  },
+  {
+    "filename": "53339_shibainu_M_dog_99.wav",
+    "breed": "shiba inu",
+    "sex": "male",
+    "dog_id": "dog_99",
+    "canonical_dog_id": "dog_99",
+    "split": "train",
+    "reason": "upstream_zero_byte_audio"
+  },
+  {
+    "filename": "53340_shibainu_M_dog_99.wav",
+    "breed": "shiba inu",
+    "sex": "male",
+    "dog_id": "dog_99",
+    "canonical_dog_id": "dog_99",
+    "split": "train",
+    "reason": "upstream_zero_byte_audio"
+  },
+  {
+    "filename": "53343_shibainu_M_dog_99.wav",
+    "breed": "shiba inu",
+    "sex": "male",
+    "dog_id": "dog_99",
+    "canonical_dog_id": "dog_99",
+    "split": "train",
+    "reason": "upstream_zero_byte_audio"
+  },
+  {
+    "filename": "53341_shibainu_M_dog_99.wav",
+    "breed": "shiba inu",
+    "sex": "male",
+    "dog_id": "dog_99",
+    "canonical_dog_id": "dog_99",
+    "split": "train",
+    "reason": "upstream_zero_byte_audio"
+  }
+]

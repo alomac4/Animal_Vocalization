@@ -1,0 +1,103 @@
+{
+  "purpose": "exploratory fixed-source detector input size comparison; prediction counts and processing cost only",
+  "checks": {
+    "same_source": true,
+    "same_selected_frame_hashes_pts_indices": true,
+    "same_audio_pcm": true,
+    "same_audio_model_pcm": true,
+    "same_audio_windows": true,
+    "same_tracker_settings_except_detector_size": true,
+    "distinct_track_scope": true
+  },
+  "derived_source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+  "frame_interval": [
+    248,
+    296
+  ],
+  "source_video_dimensions": [
+    960,
+    540
+  ],
+  "runs": {
+    "640": {
+      "run_id": "dogpilot_d71f4133bfb3106753fb7caf",
+      "detector_imgsz": 640,
+      "original_frame_count": 48,
+      "raw_detection_boxes": 21,
+      "frames_with_raw_detection": 18,
+      "raw_detection_frame_fraction": 0.375,
+      "tracked_boxes": 7,
+      "frames_with_tracked_boxes": 7,
+      "tracked_frame_fraction": 0.14583333333333334,
+      "sparse_model_crops": 2,
+      "available_motion_pairs": 3,
+      "roi_reason_counts": {
+        "missing_dog_or_previous_region": 41,
+        "predicted_requires_review": 2,
+        "proposed_regions_require_review": 5
+      },
+      "detector_inference_wall_seconds": 3.0667305240640417,
+      "preparation_wall_seconds": 4.913128401996801,
+      "whole_pipeline_wall_seconds": 9.156561681011226,
+      "assigned_source_tracklet_id": null
+    },
+    "960": {
+      "run_id": "dogpilot_4d0c8014ab5b1f00f246e8c3",
+      "detector_imgsz": 960,
+      "original_frame_count": 48,
+      "raw_detection_boxes": 52,
+      "frames_with_raw_detection": 43,
+      "raw_detection_frame_fraction": 0.8958333333333334,
+      "tracked_boxes": 38,
+      "frames_with_tracked_boxes": 38,
+      "tracked_frame_fraction": 0.7916666666666666,
+      "sparse_model_crops": 7,
+      "available_motion_pairs": 20,
+      "roi_reason_counts": {
+        "missing_dog_or_previous_region": 15,
+        "predicted_requires_review": 7,
+        "proposed_regions_require_review": 24,
+        "insufficient_nonmouth_texture": 2
+      },
+      "detector_inference_wall_seconds": 5.317091985925799,
+      "preparation_wall_seconds": 7.072309976996621,
+      "whole_pipeline_wall_seconds": 11.092569856991759,
+      "assigned_source_tracklet_id": null
+    }
+  },
+  "source_snapshots": {
+    "640": {
+      "backend/audio_visual/dog_face.py": "54cf3220832f54f7a72a899297e9f9841218a57f3fcdf010582be3936024283c",
+      "backend/audio_visual/mouth_motion.py": "a1b673185a3e1cac2e00166c7917c125ed28cecc3fb69f3f20acbb69cb97289b",
+      "backend/audio_visual/roi_tracking.py": "9da2ada84ded1336fde1ca8c3525ee6a4a745c806bab55029e0ef1c5460aab0a",
+      "backend/audio_visual/dog_bark.py": "4f48d191afe17a1bb8f0bbebf9f2d150a9efdc8605b8d2eb5755a69edb887ea5",
+      "backend/audio_visual/pilot_signals.py": "8c672d52d91a27106d466e6e327e286811bbcdce4935cfd068b8cdd98a32e4e2",
+      "scripts/prepare_dog_vocalizer_pilot.py": "27c4f9b9f48406aefb4901362871808957e99c75064759ec76930d70d19c0a9f",
+      "scripts/run_dog_face_batch.py": "359bf5781c21c0041742f2a47982335dbeba624789ef484d41f6f6e14712b15a",
+      "scripts/analyze_dog_vocalizer_pilot.py": "7f4c6d2126574180d4c0f0437962488e3b8dc9088e4a5fcb1646365ba1ce06b7",
+      "scripts/prepare_dog_roi_sampling.py": "6afcd412945aea28a3f3a37ebdbb0cca8586bfa142c4af03a73fd2420258da7a",
+      "scripts/compare_dog_roi_sampling.py": "3861806e0d6646a813d3509f1ca21e900e61ec633194bf179f45b399c5c7977b",
+      "scripts/run_dog_pilot_experiment.py": "b2fc83739a0a7a694292c2018b51b3cd6bf77963ec009d7ede1e6706381489c8"
+    },
+    "960": {
+      "backend/audio_visual/dog_face.py": "54cf3220832f54f7a72a899297e9f9841218a57f3fcdf010582be3936024283c",
+      "backend/audio_visual/mouth_motion.py": "a1b673185a3e1cac2e00166c7917c125ed28cecc3fb69f3f20acbb69cb97289b",
+      "backend/audio_visual/roi_tracking.py": "9da2ada84ded1336fde1ca8c3525ee6a4a745c806bab55029e0ef1c5460aab0a",
+      "backend/audio_visual/dog_bark.py": "4f48d191afe17a1bb8f0bbebf9f2d150a9efdc8605b8d2eb5755a69edb887ea5",
+      "backend/audio_visual/pilot_signals.py": "8c672d52d91a27106d466e6e327e286811bbcdce4935cfd068b8cdd98a32e4e2",
+      "scripts/prepare_dog_vocalizer_pilot.py": "fc47f7c3ee0ab5e67a30003d909fdb9824bc406cb9dfbd791586340ab6dff58b",
+      "scripts/run_dog_face_batch.py": "359bf5781c21c0041742f2a47982335dbeba624789ef484d41f6f6e14712b15a",
+      "scripts/analyze_dog_vocalizer_pilot.py": "7f4c6d2126574180d4c0f0437962488e3b8dc9088e4a5fcb1646365ba1ce06b7",
+      "scripts/prepare_dog_roi_sampling.py": "6afcd412945aea28a3f3a37ebdbb0cca8586bfa142c4af03a73fd2420258da7a",
+      "scripts/compare_dog_roi_sampling.py": "3861806e0d6646a813d3509f1ca21e900e61ec633194bf179f45b399c5c7977b",
+      "scripts/run_dog_pilot_experiment.py": "9c3e20339f6625efb8ebbe98c0574a2024db6ffa17c3ab08777bc3e101bc15de"
+    }
+  },
+  "limitations": [
+    "No manual boxes: these counts are not recall, precision or detector accuracy.",
+    "Same original960x540pixels in both runs; no new image detail or mouth resolution.",
+    "Single CPU measurement includes startup and is not warm throughput or GPU performance.",
+    "No source attribution accuracy or physical synchronization established.",
+    "1280 was not run; serving defaults and weights unchanged."
+  ]
+}

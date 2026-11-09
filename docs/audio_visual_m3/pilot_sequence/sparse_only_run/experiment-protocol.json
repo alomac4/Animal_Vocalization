@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "purpose": "noncommercial_research",
+  "source_snapshot_at_process_start": {
+    "backend/audio_visual/dog_face.py": "54cf3220832f54f7a72a899297e9f9841218a57f3fcdf010582be3936024283c",
+    "backend/audio_visual/mouth_motion.py": "a1b673185a3e1cac2e00166c7917c125ed28cecc3fb69f3f20acbb69cb97289b",
+    "backend/audio_visual/roi_tracking.py": "9da2ada84ded1336fde1ca8c3525ee6a4a745c806bab55029e0ef1c5460aab0a",
+    "backend/audio_visual/dog_bark.py": "4f48d191afe17a1bb8f0bbebf9f2d150a9efdc8605b8d2eb5755a69edb887ea5",
+    "backend/audio_visual/pilot_signals.py": "8c672d52d91a27106d466e6e327e286811bbcdce4935cfd068b8cdd98a32e4e2",
+    "scripts/prepare_dog_vocalizer_pilot.py": "378507012f4737d8fc96ec3bfe1dda758cb59197d047435cfc52aceb26d83c19",
+    "scripts/run_dog_face_batch.py": "359bf5781c21c0041742f2a47982335dbeba624789ef484d41f6f6e14712b15a",
+    "scripts/analyze_dog_vocalizer_pilot.py": "7f4c6d2126574180d4c0f0437962488e3b8dc9088e4a5fcb1646365ba1ce06b7",
+    "scripts/prepare_dog_roi_sampling.py": "6afcd412945aea28a3f3a37ebdbb0cca8586bfa142c4af03a73fd2420258da7a",
+    "scripts/compare_dog_roi_sampling.py": "3861806e0d6646a813d3509f1ca21e900e61ec633194bf179f45b399c5c7977b",
+    "scripts/run_dog_pilot_experiment.py": "b2fc83739a0a7a694292c2018b51b3cd6bf77963ec009d7ede1e6706381489c8"
+  },
+  "primary_python": "3.11.2",
+  "audio_stream_index": 1,
+  "audio_prefix_seconds": 10,
+  "requested_original_frames": 48,
+  "mode": "sparse",
+  "sparse_stride": 6,
+  "source_labels_used": false,
+  "policy_frozen_before_alignment": true
+}

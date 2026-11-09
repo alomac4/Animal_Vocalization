@@ -1,0 +1,550 @@
+{
+  "source_sha256": "fb47e7093d231bc29226baf23994c7d0bb38e2f7fbf22d11f29ca82bcdcabea5",
+  "preparation_sha256": "c27d033484f75a3acb309bc812f36f736f8a641146c10336118ccfe2bc79996a",
+  "analysis_sha256": "26378f9d4301642465157ec079df2d33ace7bfdb73b39e1260b89fb70be38e9a",
+  "output": "/workspace/av_m3_artifacts/zenodo-23806945/sample-p01-demo-v2/diagnostic-with-audio.mp4",
+  "output_sha256": "0da79371414a3bc4d0fdbe480cf14ef6d3ab85f65cd6187d25cb3dc8cb231423",
+  "original_interval_seconds": [
+    "83083/30000",
+    "131131/30000"
+  ],
+  "frame_duration_seconds": "1001/30000",
+  "output_frame_mapping": [
+    {
+      "output_frame_index": 0,
+      "original_frame_index": 83,
+      "pts": 83083,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "a6d52e0747224c611413a48638150dadc8702dd716c235b67f9a6359ea08d334"
+    },
+    {
+      "output_frame_index": 1,
+      "original_frame_index": 84,
+      "pts": 84084,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "42b9cdcb69e3e4b4a3d9ed1264cc26d89b230789ad540102918932be31ffcc01"
+    },
+    {
+      "output_frame_index": 2,
+      "original_frame_index": 85,
+      "pts": 85085,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "f0d307af9822c12dcfaa37ba10f901b086f486f4291f690afdabfaf4a957926b"
+    },
+    {
+      "output_frame_index": 3,
+      "original_frame_index": 86,
+      "pts": 86086,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "31fa44ead966211bcfa5142e865f02ec460883f3334f6e9742c9173b5f7d3881"
+    },
+    {
+      "output_frame_index": 4,
+      "original_frame_index": 87,
+      "pts": 87087,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "f2194cee18b035a203c31add003ea8fcc68cfe15395a8a0446afe2213ad654ca"
+    },
+    {
+      "output_frame_index": 5,
+      "original_frame_index": 88,
+      "pts": 88088,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "c028d7386b46615a418389ef06e038030f996235aa4a2b892c9c71315569edec"
+    },
+    {
+      "output_frame_index": 6,
+      "original_frame_index": 89,
+      "pts": 89089,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "8591730b77932ae05da9ee0e62091ab4ad4c6e24dcc025005b700f3e1193d04f"
+    },
+    {
+      "output_frame_index": 7,
+      "original_frame_index": 90,
+      "pts": 90090,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "173fdbe956d6516efeebde684630226403d47b1ba5a53078be46ba4f4f16f88b"
+    },
+    {
+      "output_frame_index": 8,
+      "original_frame_index": 91,
+      "pts": 91091,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "1a31363da127e2be064af98086cb1bfd0f0fadcc6fe8a452e8c69db89a8e64d1"
+    },
+    {
+      "output_frame_index": 9,
+      "original_frame_index": 92,
+      "pts": 92092,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "63fe0eb47576fdcdf09c0c4f70e9c58e929901f0be12fbf088625527730d0140"
+    },
+    {
+      "output_frame_index": 10,
+      "original_frame_index": 93,
+      "pts": 93093,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "157b267de83e27de6b6fd4039b6b3d1f1bc484dec6e2211a85576f2e8cbeba18"
+    },
+    {
+      "output_frame_index": 11,
+      "original_frame_index": 94,
+      "pts": 94094,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "77a92bd47edf2a235f5d0252a0b23004b065e1a03199285731e0c71c1a278c5f"
+    },
+    {
+      "output_frame_index": 12,
+      "original_frame_index": 95,
+      "pts": 95095,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "fda62bcdbaa8ff026829c71f6fc3aa98baf476e9988bbd2077e8e1e27337e5a1"
+    },
+    {
+      "output_frame_index": 13,
+      "original_frame_index": 96,
+      "pts": 96096,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "449bb3b4fd61f55e13fe9d2e93d0bca21bf4740e824132b6b564c04d3642586e"
+    },
+    {
+      "output_frame_index": 14,
+      "original_frame_index": 97,
+      "pts": 97097,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "332cb2681d3a6d6361743ce5bc5cf7452f9f32546f0f5607cb9dbf2397185919"
+    },
+    {
+      "output_frame_index": 15,
+      "original_frame_index": 98,
+      "pts": 98098,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "7360c99bdce91743075731759f29a6fbc36a8419512240b09995bf458f524a3f"
+    },
+    {
+      "output_frame_index": 16,
+      "original_frame_index": 99,
+      "pts": 99099,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "f5f9e05ed82d23fb057eac1534e8785a7558554e1d919219c8e8f2918d05ff5d"
+    },
+    {
+      "output_frame_index": 17,
+      "original_frame_index": 100,
+      "pts": 100100,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "9cf64f6e9b212195bdcb501f10fb9e6f80be17a30910c117fcd7866390e5105b"
+    },
+    {
+      "output_frame_index": 18,
+      "original_frame_index": 101,
+      "pts": 101101,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "40fb38338b9bb231817e5d2d43de263193531a74e5630b6e0146270252491f29"
+    },
+    {
+      "output_frame_index": 19,
+      "original_frame_index": 102,
+      "pts": 102102,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "e97e8aceeaa4d1994ef744f3dd5f14f5c102ff10dbf59c99faa1a627bb2f4521"
+    },
+    {
+      "output_frame_index": 20,
+      "original_frame_index": 103,
+      "pts": 103103,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "f0980d46268cebfe07af19d57282b0406967e94c8eaec0f87f3080c40f64db3e"
+    },
+    {
+      "output_frame_index": 21,
+      "original_frame_index": 104,
+      "pts": 104104,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "9120093d637175c24e49c731fea5d86215653c97374ba350ea3225b1c5957140"
+    },
+    {
+      "output_frame_index": 22,
+      "original_frame_index": 105,
+      "pts": 105105,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "2d09cf0aba23d0dda6bb641396f8be0fa87a9a212370fedfa19dc010eafc6b92"
+    },
+    {
+      "output_frame_index": 23,
+      "original_frame_index": 106,
+      "pts": 106106,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "7e25ee1fc1f6f9654c1acc28e9c2be401504e5c37e85bf7abab8a47f780fc92f"
+    },
+    {
+      "output_frame_index": 24,
+      "original_frame_index": 107,
+      "pts": 107107,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "7ba176d94d35c592eaf5eb4d026ddcc74e7282f916c980cf478d07534f67262c"
+    },
+    {
+      "output_frame_index": 25,
+      "original_frame_index": 108,
+      "pts": 108108,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "09048b80d3ae696b62549ecb6c1e049289a5aeaa862d77e18c6e024df3917c2f"
+    },
+    {
+      "output_frame_index": 26,
+      "original_frame_index": 109,
+      "pts": 109109,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "689576c7b20a2cbf02b0758bcdba63957f69aeeb9687d04066b6335331d8c3ad"
+    },
+    {
+      "output_frame_index": 27,
+      "original_frame_index": 110,
+      "pts": 110110,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "9750a31d575b0facbd06773a3939331608e2b0c98fe49870604da1c5bb280c39"
+    },
+    {
+      "output_frame_index": 28,
+      "original_frame_index": 111,
+      "pts": 111111,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "81aed6c0129b2f47e9e0e843b2cd0b80ad03917d332ec39b3f45fca00c66546c"
+    },
+    {
+      "output_frame_index": 29,
+      "original_frame_index": 112,
+      "pts": 112112,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "3fece8bba136c40255926acda1d71fd88357ac5af759972fab460b0453efddf3"
+    },
+    {
+      "output_frame_index": 30,
+      "original_frame_index": 113,
+      "pts": 113113,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "7e037655770008c8b25ce5969b2c352de26bbd697732ac5b4a56e3eda1614e81"
+    },
+    {
+      "output_frame_index": 31,
+      "original_frame_index": 114,
+      "pts": 114114,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "6d152b0a647795278aad48b4f2b81d1212e24b0dd43ddae4c5f03f5bff258d11"
+    },
+    {
+      "output_frame_index": 32,
+      "original_frame_index": 115,
+      "pts": 115115,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "c50a9b2407ffe4175b3d83984866ce3bc46b55d287caa418d2cd11856f6c3aaf"
+    },
+    {
+      "output_frame_index": 33,
+      "original_frame_index": 116,
+      "pts": 116116,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "f879da93ec3d0472a9c7bec5602877d2df1efdf169c2080cc0fe385811a37ebe"
+    },
+    {
+      "output_frame_index": 34,
+      "original_frame_index": 117,
+      "pts": 117117,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "452c6ebac03c5c06b5642f0a66d5dc094900337461703fbee53c167ca2224d85"
+    },
+    {
+      "output_frame_index": 35,
+      "original_frame_index": 118,
+      "pts": 118118,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "4a7a5dc339502ef9e0bc934111430c395ae2f25fae8381e9f23e8548f954eab4"
+    },
+    {
+      "output_frame_index": 36,
+      "original_frame_index": 119,
+      "pts": 119119,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "58893c1e5be6e9ffb943dee20f38e5006922db7e2c3fb0cc88d741525cc0af08"
+    },
+    {
+      "output_frame_index": 37,
+      "original_frame_index": 120,
+      "pts": 120120,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "eb1bd9c6866b219004b798477455ea2bf2919d6f605809e9f9c2ed7e50d8fd6b"
+    },
+    {
+      "output_frame_index": 38,
+      "original_frame_index": 121,
+      "pts": 121121,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "4c35829546f15526b9b560bddc998781011baab7bbed5aa12ad145e2a9ea9598"
+    },
+    {
+      "output_frame_index": 39,
+      "original_frame_index": 122,
+      "pts": 122122,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "e88bcb9171418643ba76a9804d5b2689b0f3fd06bfc7c12181387f84e6dda487"
+    },
+    {
+      "output_frame_index": 40,
+      "original_frame_index": 123,
+      "pts": 123123,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "c60b32fc2f31e16325f480526f491aaec96ee18451651f4b1a14c5a002719ab8"
+    },
+    {
+      "output_frame_index": 41,
+      "original_frame_index": 124,
+      "pts": 124124,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "fd1de77eb8a138a95ce00e5dea2f1d85f7d9bcb5598455b1174c1221ee1e5098"
+    },
+    {
+      "output_frame_index": 42,
+      "original_frame_index": 125,
+      "pts": 125125,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "208478cdbe65f2a0b6aa57fdfaba01f9d60e4b20cefdd6bbc47ee02c98f800d0"
+    },
+    {
+      "output_frame_index": 43,
+      "original_frame_index": 126,
+      "pts": 126126,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "c75edad5f37895af2c82f947c39a1b96c50e39a3547e09857619b32d1e2e403b"
+    },
+    {
+      "output_frame_index": 44,
+      "original_frame_index": 127,
+      "pts": 127127,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "c077189082b71d3bf70503e1a831157fd777f622fe56bd60f49305d3484e2172"
+    },
+    {
+      "output_frame_index": 45,
+      "original_frame_index": 128,
+      "pts": 128128,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "26e789f67e7ce25c887c78ee50d450202ed7efd4bb0e3d6759efb843e19ea272"
+    },
+    {
+      "output_frame_index": 46,
+      "original_frame_index": 129,
+      "pts": 129129,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "e611dada9f0d3d75d9abd72457cd64cfe6e4d79c55f58e2653963556c79139cd"
+    },
+    {
+      "output_frame_index": 47,
+      "original_frame_index": 130,
+      "pts": 130130,
+      "time_base": "1/30000",
+      "duration": "1001/30000",
+      "sha256": "cc4d291d2040271814d0be7424175267e8526036e5ae6b0e17b34bbf586fdc17"
+    }
+  ],
+  "audio_stream_index": 1,
+  "audio_start_original_sample": 122132,
+  "audio_rounding": "nearest sample; AAC output may add codec padding",
+  "assigned_source_tracklet_id": null,
+  "physical_av_offset_verified": false,
+  "mouth_roi_verified": false,
+  "available_motion_pairs": 3,
+  "roi_reason_counts": {
+    "predicted_requires_review": 8,
+    "head_motion_inconsistent": 8,
+    "missing_dog_or_previous_region": 29,
+    "proposed_regions_require_review": 3
+  },
+  "wall_seconds": 2.0334408930211794,
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1920,
+        "height": 1192,
+        "coded_width": 1920,
+        "coded_height": 1200,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "pix_fmt": "yuv420p",
+        "level": 50,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 4,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30000/1001",
+        "avg_frame_rate": "30000/1001",
+        "time_base": "1/30000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 48048,
+        "duration": "1.601600",
+        "bit_rate": "5830959",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "48",
+        "nb_read_frames": "48",
+        "extradata_size": 45,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc59.37.100 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 70604,
+        "duration": "1.600998",
+        "bit_rate": "125763",
+        "nb_frames": "70",
+        "nb_read_frames": "69",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/workspace/av_m3_artifacts/zenodo-23806945/sample-p01-demo-v2/diagnostic-with-audio.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "1.602000",
+      "size": "1196048",
+      "bit_rate": "5972774",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf59.27.100"
+      }
+    }
+  },
+  "limitations": [
+    "Offline diagnostic rendering, not model speed or attribution accuracy.",
+    "Temporary track IDs are not persistent animal identities.",
+    "No sample-to-session annotation mapping established."
+  ]
+}

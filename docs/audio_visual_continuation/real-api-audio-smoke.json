@@ -1,0 +1,21 @@
+{
+  "scope": "real CPU audio inference + authenticated API; synthetic visual renderer, not GPU/phone proof",
+  "model": "hash-pinned PANNs Cnn6",
+  "source_sha256": "435e476d5d429aa1cc51c23c9b5e5f8f472faf022846996ade18a457621d0552",
+  "audio_visual_status": "ready",
+  "event_count": 2,
+  "exports": {
+    "jsonl": {
+      "bytes": 1406,
+      "sha256": "14820b4d115ae4cac789194962b350970e27152891bf480e969b80a376557a75"
+    },
+    "csv": {
+      "bytes": 289,
+      "sha256": "d8478af8355a39641f48140c644b53ba9aadef84978a879531d60cfe1fdcdea5"
+    }
+  },
+  "video_fixture_preserved": true,
+  "unauthenticated_exports_denied": true,
+  "deletion_checked": true,
+  "wall_seconds": 3.6279775689909
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "category": "dog",
+  "tracker_backend": "ocsort",
+  "tracker_fps": 30,
+  "tracker_options": {},
+  "association_policy": {
+    "min_crop_width": 32,
+    "min_crop_height": 32,
+    "min_sharpness": 50,
+    "min_gallery_views": 2,
+    "max_gallery_overlap_iou": 0.2,
+    "min_cosine_similarity": 0.9,
+    "runner_up_margin": 0.05,
+    "max_gap_seconds": 15,
+    "short_gap_seconds": 1,
+    "max_short_gap_displacement": 2
+  },
+  "policy_status": "exploratory_unvalidated_not_calibrated"
+}

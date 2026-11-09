@@ -1,0 +1,36 @@
+{
+  "local_root": "/workspace/av_m3_artifacts/sparse-only-final",
+  "dense_files_exist": false,
+  "files": [
+    {
+      "relative_path": "experiment-protocol.json",
+      "sha256": "6103364b9f63d3dff6edcf9b1e27357f41e8112cc8cd8ecaf2f7f435db5eb901",
+      "bytes": 1569
+    },
+    {
+      "relative_path": "experiment-complete.json",
+      "sha256": "3469adc92adb8a395b17947ea46373b78505871f058d13b948a83e8b99277821",
+      "bytes": 1547
+    },
+    {
+      "relative_path": "preparation.json",
+      "sha256": "0f26e4ac6da255da3aa931863dcf6db00cf68583167052270ce0d02a39a717cd",
+      "bytes": 159923
+    },
+    {
+      "relative_path": "sparse-v1/face_batch_00.json",
+      "sha256": "a23227026c860ca17ac69f7bfd01fa30a20a85207c84c4b3a694f0483dd7a6de",
+      "bytes": 14249
+    },
+    {
+      "relative_path": "sparse-v1/face_predictions_00.json",
+      "sha256": "9fe733f4a3ad173b674c6038a2fd841999bb18de9c019327b5aaff2924fa68e5",
+      "bytes": 206685
+    },
+    {
+      "relative_path": "sparse-v1/analysis.json",
+      "sha256": "4d27714414204bbb6c3a5eb2ad8ff72fd71e7b37c2aed0df798e68b63d0e2278",
+      "bytes": 831901
+    }
+  ]
+}

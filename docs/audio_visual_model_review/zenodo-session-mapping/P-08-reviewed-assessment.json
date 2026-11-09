@@ -1,0 +1,16 @@
+{
+  "schema_version": "reviewed_soundtrack_mapping_assessment_v1",
+  "review_date": "2026-11-07",
+  "reviewer_kind": "coding_agent_evidence_review_not_independent_human_ground_truth",
+  "diagnostic_file": "P-08-diagnostic.json",
+  "diagnostic_sha256": "bb13330df5a05fe3547a9d180442c70d2c83fd7e24da314aebabadc582c93437",
+  "video_sha256": "e4fb20b36460a2c7132e39d0e2f7d22c38e287698e18508857b9b2e90f450496",
+  "session_audio_sha256": "b92eefd8b34e823e6b6e9659bc668a1c8d665a69e0498c74e3a2b87be5d28137",
+  "physical_camera_alignment_verified": false,
+  "visible_source_ground_truth": false,
+  "trusted_enrollment_enabled": false,
+  "decision": "reject_full_session_clock_mapping",
+  "accepted_video_audio_minus_session_audio_seconds": null,
+  "review_reason": "Five fixedqueries disagree360.19s, whole408s corr.078379; no fullsessionoffsetsupported. Exploratoryfirstminutequeries eachmatchtail+516.69s, but this ispartialcontent and mustnot become fullsessionmapping.",
+  "scope": "No accepted mapping for P-08-S-P_1 to wholecomposite; retain unknown."
+}

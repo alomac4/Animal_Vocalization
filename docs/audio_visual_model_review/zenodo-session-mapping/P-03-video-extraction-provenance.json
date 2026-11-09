@@ -1,0 +1,47 @@
+{
+  "record_id": 23806945,
+  "archive": {
+    "id": "66df3c08-1bbb-4fc2-beea-8b48b4d3dee0",
+    "key": "02 Raw recordings.zip",
+    "size": 43391278265,
+    "checksum": "md5:6af8991ffedefe4b01b73c0084b5da40",
+    "links": {
+      "self": "https://zenodo.org/api/records/23806945/files/02%20Raw%20recordings.zip/content"
+    }
+  },
+  "member": {
+    "name": "02 Raw recordings/P-03/Videos/P-03_synchronized_video.mp4",
+    "compressed": 79480986,
+    "size": 79892103,
+    "offset": 31845546159,
+    "method": 8,
+    "crc32": 1165888708
+  },
+  "method": "HTTP206 bounded ZIP64 member raw-deflate extraction",
+  "http_ranges": [
+    {
+      "start": 31845546159,
+      "end_inclusive": 31845546188,
+      "size": 30,
+      "sha256": "6c523f26ae47dacb55283b3491e2006aa0be6ee0b31882f23a380576a60c634c"
+    },
+    {
+      "start": 31845546189,
+      "end_inclusive": 31845546277,
+      "size": 89,
+      "sha256": "f0504fd9fb1e075f23b85d6a39c1cd81819bf67180005893ddf9158350341235"
+    },
+    {
+      "start": 31845546278,
+      "end_inclusive": 31925027263,
+      "size": 79480986,
+      "sha256": "3f5316f2824a1670e7e9b99d51aece43055b81e9e5185d3133059a52ecf6c74a"
+    }
+  ],
+  "total_transferred_bytes": 79481105,
+  "cap_bytes": 89128960,
+  "member_crc32_verified": true,
+  "archive_full_md5_verified": false,
+  "output_sha256": "edc7b80cec984963cf096a6449946bf89d2145b55e3cc29842fc1f8659ed4c1b",
+  "wall_seconds": 87.02069477702025
+}

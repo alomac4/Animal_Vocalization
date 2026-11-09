@@ -1,0 +1,1352 @@
+{
+  "schema_version": "1.0",
+  "purpose": "unlabeled_offline_dog_mouth_audio_feasibility",
+  "source_sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+  "preparation_sha256": "668c7eda50c2c9d137294c0500e335b4cc49f628da34cca14d9f6dcd8c035f0d",
+  "recording_id": "rec_ef4d869f0bf8c86493f28f07",
+  "analyzed_audio_stream_index": 1,
+  "source_video_interval_seconds": [
+    "79079/15000",
+    "103103/15000"
+  ],
+  "original_frame_count": 48,
+  "observed_dog_crops": 202,
+  "temporary_tracklets": 6,
+  "motion_reason_counts": {
+    "measured_not_classified": 119,
+    "insufficient_shared_region_after_translation": 9,
+    "head_motion_not_translation_consistent": 28,
+    "dog_or_provisional_mouth_not_observed": 90,
+    "mouth_region_too_small": 36
+  },
+  "available_motion_pairs": 119,
+  "available_whole_dog_motion_pairs": 192,
+  "wall_seconds": {
+    "preparation": {
+      "probe": 0.755563518992858,
+      "audio_decode": 0.15459429001202807,
+      "audio_load": 1.4727750220044982,
+      "audio_inference": 0.23286029500013683,
+      "detector_load": 0.0353533119923668,
+      "video_decode_including_skipped_prefix": 0.1216811319172848,
+      "detector_inference": 5.5636654179834295,
+      "tracking": 0.08170240596518852,
+      "preparation_total": 8.823447531991405
+    },
+    "face_batches": 25.33203396901081,
+    "motion": 0.13599182599864434,
+    "synchrony_controls": 0.21791353898879606,
+    "analysis_total": 0.49519165500532836,
+    "sum_preparation_face_analysis": 34.65056328299397
+  },
+  "resource_scope": {
+    "sequence_duration_seconds": 1.6016,
+    "audio_searched_seconds": 10.0,
+    "whole_experiment_real_time_factor_vs_sequence": 21.634967084786446,
+    "warning": "includes searching a longer audio prefix and decode of preceding video frames; not warmed sustained throughput",
+    "analysis_peak_rss_kib": 244496
+  },
+  "attribution_status": "abstained",
+  "assigned_source_tracklet_id": null,
+  "trusted_enrollment_enabled": false,
+  "mouth_open_status": "not_inferred",
+  "attribution_accuracy": null,
+  "limitations": [
+    "Source/visibility/mouth annotations absent; no attribution or mouth-open accuracy claim.",
+    "Provisional landmark envelope and hidden-point predictions may follow head motion or occlusion.",
+    "Primary alignment remains unverified; zero-correction features are separate conditional diagnostics.",
+    "Pearson correlations and shuffled/shifted/muted controls are not animal identity probabilities.",
+    "Multiple possible sources, speech and playback can drive the same audio RMS envelope.",
+    "No winning lag, best track or sole visible dog is converted into a sound owner."
+  ],
+  "face_batches": [
+    {
+      "sha256": "902840a4de4f34a23ede540bca919fc80a50487187a68b1d35c7d006a5ad4db5",
+      "worker_startup_and_allocation_seconds": 2.318704125005752,
+      "total_wall_seconds": 16.048070422009914,
+      "predicted": 128,
+      "unavailable": 0,
+      "model_runtime": {
+        "face": {
+          "count": 128,
+          "first_invoke_seconds": 0.012439841011655517,
+          "total_invoke_seconds": 1.2337426408776082
+        },
+        "landmarks": {
+          "count": 128,
+          "first_invoke_seconds": 0.11977894500887487,
+          "total_invoke_seconds": 11.308396558859386
+        }
+      }
+    },
+    {
+      "sha256": "595765810693ea64cd8229b8517b5a2718523d3176e347e8e1226daf9d5aed58",
+      "worker_startup_and_allocation_seconds": 1.143315141001949,
+      "total_wall_seconds": 9.283963547000894,
+      "predicted": 74,
+      "unavailable": 0,
+      "model_runtime": {
+        "face": {
+          "count": 74,
+          "first_invoke_seconds": 0.01393434799683746,
+          "total_invoke_seconds": 0.7293818470934639
+        },
+        "landmarks": {
+          "count": 74,
+          "first_invoke_seconds": 0.11315222700068261,
+          "total_invoke_seconds": 6.560861940932227
+        }
+      }
+    }
+  ],
+  "fixed_zero_correction_diagnostics_not_verified_alignment": [
+    {
+      "tracklet_id": "ocsort_1",
+      "measured_pairs": 47,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.26407952379387023,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.4942737108229473,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.161876517418631,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.12441626189664841,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.18618537313847353,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.09331823910634696,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.0691916549618322,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.4549747960954071,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.05074480564333645,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.03910813054534182,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.13782489910736914,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.005396186964725083,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "whole_dog_motion",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.32530936673169425,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.20634392405109475,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_2",
+      "measured_pairs": 47,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.2753858983480353,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.04340531542926519,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.17945129153927408,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.09125131273409973,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.10494873545217481,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.1466591665986816,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.16288757586260993,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.0396683417730299,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.08777882397421664,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.07043197026017357,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.10404119488028211,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.12350706188297428,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "whole_dog_motion",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.07467625882711669,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.1778872002205285,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 77,
+              "coverage_fraction": 0.9506172839506173,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_3",
+      "measured_pairs": 12,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.27352145494802643,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.1522451165126604,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.37673629107253664,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.014244578152556352,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.1157727018338484,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.01585562423873361,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.4430219383084627,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.3490898657334707,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.6184919953606949,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.16871790695433062,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.12178698220978346,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": 0.2303911092227037,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "whole_dog_motion",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.6171970062683272,
+              "paired_points": 65,
+              "coverage_fraction": 0.8024691358024691,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.13286826594749196,
+              "paired_points": 65,
+              "coverage_fraction": 0.8024691358024691,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 65,
+              "coverage_fraction": 0.8024691358024691,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_4",
+      "measured_pairs": 12,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.5191993262245507,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.5367384575368715,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.08773642231496596,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.15145836801855134,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.042277311918912625,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.2558683393256801,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.48625606898414264,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": -0.5019685875318646,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.09040566066712855,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.16899449602630598,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "global": {
+              "correlation": 0.09098261289088581,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            },
+            "compensated": {
+              "correlation": -0.3531891805666321,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "available"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 15,
+              "coverage_fraction": 0.18518518518518517,
+              "status": "zero_audio_envelope"
+            }
+          }
+        },
+        {
+          "condition": "whole_dog_motion",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.5984588216418327,
+              "paired_points": 24,
+              "coverage_fraction": 0.2962962962962963,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.02542447042288219,
+              "paired_points": 24,
+              "coverage_fraction": 0.2962962962962963,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 24,
+              "coverage_fraction": 0.2962962962962963,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_5",
+      "measured_pairs": 0,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        },
+        {
+          "condition": "whole_dog_motion",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": -0.3843345205278907,
+              "paired_points": 58,
+              "coverage_fraction": 0.7160493827160493,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": 0.10615074072853704,
+              "paired_points": 58,
+              "coverage_fraction": 0.7160493827160493,
+              "status": "available"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 58,
+              "coverage_fraction": 0.7160493827160493,
+              "status": "zero_audio_envelope"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tracklet_id": "ocsort_7",
+      "measured_pairs": 1,
+      "possible_pairs": 47,
+      "conditions": [
+        {
+          "condition": "raw_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        },
+        {
+          "condition": "stabilized_mouth_vs_head",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        },
+        {
+          "condition": "whole_dog_motion",
+          "physical_alignment_verified": false,
+          "primary": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 3,
+              "coverage_fraction": 0.037037037037037035,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "shuffled_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 3,
+              "coverage_fraction": 0.037037037037037035,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          },
+          "muted_audio": {
+            "lag_seconds": "0",
+            "local": {
+              "correlation": null,
+              "paired_points": 3,
+              "coverage_fraction": 0.037037037037037035,
+              "status": "insufficient_paired_evidence"
+            },
+            "global": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            },
+            "compensated": {
+              "correlation": null,
+              "paired_points": 0,
+              "coverage_fraction": 0.0,
+              "status": "insufficient_paired_evidence"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

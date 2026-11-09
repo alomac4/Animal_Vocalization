@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "seed": 0,
+  "model": "panns",
+  "model_rate": 32000,
+  "checkpoint": "C:/REPLACE_WITH_AUDIO_MODEL_FOLDER/Cnn6.pth",
+  "checkpoint_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275",
+  "window_seconds": 1.0,
+  "hop_seconds": 0.5,
+  "top_k": 5,
+  "max_pcm_bytes": 134217728,
+  "category_mids": {
+    "dog": [
+      "/m/0bt9lr",
+      "/m/05tny_",
+      "/m/07qf0zm",
+      "/m/07rc7d9",
+      "/m/0ghcn6",
+      "/t/dd00136"
+    ],
+    "cat": [
+      "/m/01yrx",
+      "/m/02yds9",
+      "/m/07qrkrw"
+    ],
+    "bird": [
+      "/m/015p6",
+      "/m/020bb7",
+      "/m/07pggtn",
+      "/m/09b5t",
+      "/m/07qn5dc"
+    ]
+  },
+  "proposal_thresholds": {
+    "dog": 0.3,
+    "cat": 0.3,
+    "bird": 0.3
+  },
+  "audio_to_video_offset_seconds": null,
+  "bark_matching": {
+    "enabled": true,
+    "checkpoint": "C:/REPLACE_WITH_AUDIO_MODEL_FOLDER/dogspeak-full-best.pt",
+    "checkpoint_sha256": "bf5634a94f9f6ca6707cdae608e2a2f4627f32de464b4dcb0c96669d0d9a3fff",
+    "face_models": "C:/REPLACE_WITH_DOGFLW_FOLDER",
+    "tensorflow_python": "C:/REPLACE_WITH_ISOLATED_TF_ENV/Scripts/python.exe",
+    "breed_table": "C:/REPLACE_WITH_REPO/configs/audio_visual.breed_family_demo.json"
+  }
+}

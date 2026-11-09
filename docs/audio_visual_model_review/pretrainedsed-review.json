@@ -1,0 +1,115 @@
+{
+  "review_date": "2026-11-06",
+  "repository": "fschmid56/PretrainedSED",
+  "revision": "1aa47e482f7e89904cba2338999345025d8b4e36",
+  "sources": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/README.md",
+      "bytes": 26430,
+      "sha256": "b6f9101fcad76e50a6a5d564198fa52a1199bb6c803ee48743fd10c0d1897fe5"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/LICENSE",
+      "bytes": 1071,
+      "sha256": "399acc6d903cfd65a6cd5baba6a99af3ee534d79161b07854c1a6ffeab3dc88b"
+    },
+    {
+      "path": "inference.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/inference.py",
+      "bytes": 5072,
+      "sha256": "8c918e9aff94243d3c189b18dbb056044b52457274f1689fffc718c904c4502a"
+    },
+    {
+      "path": "models/frame_mn/Frame_MN_wrapper.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/models/frame_mn/Frame_MN_wrapper.py",
+      "bytes": 2437,
+      "sha256": "c9f9be29be6cb5dfb94b03a0cb95a22c35519aaefabf913fdebc0e3fc2f40d77"
+    },
+    {
+      "path": "models/frame_mn/model.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/models/frame_mn/model.py",
+      "bytes": 17450,
+      "sha256": "6c316eab1744c3a6d45537532bd4dfc91718f7132f1de42e79a922c8c5b48077"
+    },
+    {
+      "path": "models/frame_mn/block_types.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/models/frame_mn/block_types.py",
+      "bytes": 6573,
+      "sha256": "1dfa5636aadb209eeaa7e412d5fc422bfefe230b4b30f49a14fe11776eab825c"
+    },
+    {
+      "path": "models/frame_mn/utils.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/models/frame_mn/utils.py",
+      "bytes": 2804,
+      "sha256": "b952d15279cf2fb21658e6916ce23e00e3338187564b4ad9c635a10dd261aac5"
+    },
+    {
+      "path": "models/frame_passt/preprocess.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/models/frame_passt/preprocess.py",
+      "bytes": 5184,
+      "sha256": "1ac324f812566924ab52879077186dcaffdc8a4062ee186153be48e99b658db0"
+    },
+    {
+      "path": "models/prediction_wrapper.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/models/prediction_wrapper.py",
+      "bytes": 10385,
+      "sha256": "53f37f7870a85e64242d07dd087ffb4c72a8a8413d43a593ab46bba85b3983eb"
+    },
+    {
+      "path": "data_util/audioset_classes.py",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/data_util/audioset_classes.py",
+      "bytes": 54411,
+      "sha256": "771adb63768b349171a1668b4b0c2f932f6db1b21e10450c7e9136c0397e076f"
+    },
+    {
+      "path": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/fschmid56/PretrainedSED/1aa47e482f7e89904cba2338999345025d8b4e36/requirements.txt",
+      "bytes": 225,
+      "sha256": "0e40e4bb65d0d57dfe055a084f8e795bab626a7ce646ef5434518afde43f850e"
+    }
+  ],
+  "release_assets": [
+    {
+      "name": "frame_mn06_strong_1.pt",
+      "size": 6636050,
+      "digest": null,
+      "browser_download_url": "https://github.com/fschmid56/PretrainedSED/releases/download/v0.0.1/frame_mn06_strong_1.pt",
+      "updated_at": "2025-02-08T09:50:00Z"
+    },
+    {
+      "name": "frame_mn10_strong_1.pt",
+      "size": 15537114,
+      "digest": null,
+      "browser_download_url": "https://github.com/fschmid56/PretrainedSED/releases/download/v0.0.1/frame_mn10_strong_1.pt",
+      "updated_at": "2025-02-08T09:34:34Z"
+    }
+  ],
+  "strong_class_count": 447,
+  "verified_target_labels": [
+    "Bark",
+    "Bird",
+    "Bow-wow",
+    "Cat",
+    "Dog",
+    "Meow",
+    "Purr",
+    "Whimper (dog)",
+    "Yip"
+  ],
+  "acquisition_status": "metadata_only_no_checkpoint_download_or_execution",
+  "license_assessment": {
+    "code": "MIT at pinned repository LICENSE",
+    "weights": "No separate explicit checkpoint grant located in reviewed release body or README; ambiguous scope requires owner review per plan section 13.",
+    "redistribution_approved": false
+  },
+  "compatibility": {
+    "torch": "Existing CPU torch/torchvision match basic model imports; execution untested",
+    "missing_dependency": "torchaudio for exact Kaldi frontend",
+    "new_environment_required": "Isolate matching torchaudio 2.7.1+cpu; do not install upstream training requirements or upgrade existing torch",
+    "frontend": "16kHz mono; preemphasis .97; nonperiodic Hann400; FFT512; hop160;128Kaldi mel; eval fmin0/fmax7000; log clamp1e-7; (x+4.5)/5",
+    "timing": "Wrapper resamples sequence to250 logits per10s (.04s reporting bins); not independent40ms acoustic resolution",
+    "automatic_downloads": "upstream prediction wrapper auto-downloads; bypass with reviewed local-only hash-pinned loader if approved"
+  }
+}

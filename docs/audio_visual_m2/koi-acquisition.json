@@ -1,0 +1,45 @@
+{
+  "primary_record": "https://zenodo.org/records/7322821",
+  "dataset_license": {
+    "id": "cc-by-4.0"
+  },
+  "media_scope": "Source publisher states Pixabay origin with free commercial use/no attribution; local research only, no redistributed video.",
+  "url": "https://zenodo.org/api/records/7322821/files/videos.zip/content",
+  "member": "videos/Koi_5652_952_540.mp4",
+  "range_bytes": [
+    65,
+    4095649
+  ],
+  "bytes_received": 4095585,
+  "video_bytes": 4099829,
+  "video_sha256": "c85e866edc19351aeb7819e867f1a32ece90a488dd3f1d5b1b44053ab64cc370",
+  "zip_member_crc32": 3934057392,
+  "frames_zip_md5": "md5:f880ea39b2f353ed664b81014343b39f",
+  "frames_zip_sha256": "4be2254ec6eadcd73259ea9348ad75e2e1b5e30296fadf3fa8bb98a670283227",
+  "creators": [
+    {
+      "name": "Ludmila I. Kuncheva",
+      "affiliation": "Bangor University",
+      "orcid": "0000-0002-0415-6964"
+    },
+    {
+      "name": "Jos\u00e9 Luis Garrido-Labrador",
+      "affiliation": "Universidad de Burgos",
+      "orcid": "0000-0002-3441-4223"
+    },
+    {
+      "name": "Ismael Ramos-P\u00e9rez",
+      "affiliation": "Universidad de Burgos",
+      "orcid": "0000-0002-0330-1605"
+    },
+    {
+      "name": "Samuel L. Hennessey",
+      "affiliation": "Bangor University"
+    },
+    {
+      "name": "Juan J. Rodriguez",
+      "affiliation": "Universidad de Burgos",
+      "orcid": "0000-0002-3291-2739"
+    }
+  ]
+}

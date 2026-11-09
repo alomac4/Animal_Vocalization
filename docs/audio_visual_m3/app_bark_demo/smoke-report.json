@@ -1,0 +1,66 @@
+{
+  "source_sha256": "ef357f2ce8ead5f02cd24722bb90a861bc99b37029c4afb56f19580241849fda",
+  "input_duration_seconds": "10",
+  "audio_model_config_sha256": "74850269754003839518f8a4f62c912dfc9c62176a12081221378abef45aef4c",
+  "script_sha256": "869f8ce272ffc1efc2cccb134617aa92ec6b421662871ccd6092df55985a2f8e",
+  "implementation_sha256": {
+    "backend/app.py": "599ffe6d517b6597e0c257e8013a8a2f39cec874431d6e7341ca5daa862cea6b",
+    "backend/jobs.py": "db1d82958f855ac1197b53cd1020f1481078106f871db2bb71b4b40e8369d498",
+    "backend/settings.py": "a99584826909720d5913ef66bbc649329a73b87067834c9ed1cc4bfdd92df469",
+    "backend/audio_visual/application.py": "2ae31966a5427ae90857fa37df07fdf7c6f81b260a0feb7abc995ee2512b4a4b",
+    "backend/audio_visual/bark_results.py": "6a3a4360ec579d944ecb70f04fd0152a18a4425833a9f1d1474a0715ab2b74c9",
+    "backend/audio_visual/pipeline.py": "f87f17ae8ccf7bd074650ac47d78dd7d4d0a7efb1fc155efee1e18df5b551868",
+    "backend/audio_visual/media.py": "077dff826f54fd6d2170edb3796397437b285072cd6205976e49b9ab95859b5e",
+    "backend/audio_visual/worker.py": "ff1341eb38646a393fd76514a5b12720b23f0cdebb4cdbf3db1214cf7a979828",
+    "backend/audio_visual/worker_runtime.py": "0445ad3c9ba896bad61b9bbe1b3a165a1428bae0f2a562ba3ca3cad7fe7a49e5"
+  },
+  "source_snapshots_verified_unchanged": true,
+  "wall_seconds_including_upload_and_audio_worker": 3.539245984982699,
+  "job_states_observed": [
+    "rendering",
+    "ready"
+  ],
+  "bark_analysis": {
+    "status": "ready",
+    "audio_status": "present",
+    "bark_count": 2,
+    "events": [
+      {
+        "start_seconds": 3.5,
+        "end_seconds": 5.0,
+        "source_status": "unknown"
+      },
+      {
+        "start_seconds": 8.5,
+        "end_seconds": 10.0,
+        "source_status": "unknown"
+      }
+    ],
+    "events_truncated": false,
+    "analyzed_duration_seconds": 10.005333333333333,
+    "timeline_duration_seconds": 10.0,
+    "audio_stream_index": 1,
+    "source_status": "unknown",
+    "calibration_status": "uncalibrated",
+    "boundary_status": "coarse_model_window",
+    "timestamp_reference": "original_video_start",
+    "timing_status": "container_clock_only",
+    "physical_alignment_verified": false
+  },
+  "exports": {
+    "jsonl": {
+      "bytes": 1416,
+      "sha256": "64d69983cbf8b8b7aa059f44b98799df64ea37e220c12b4a330dc3b02686501f"
+    },
+    "csv": {
+      "bytes": 295,
+      "sha256": "f5df8df6f2a231c534e6d82a2f6ab77974c9353a991c12c092c1d0a370c8f977"
+    }
+  },
+  "authentication_rejection_verified": true,
+  "deletion_and_retention_cleanup_verified": true,
+  "real_pretrained_audio_executed": true,
+  "isolated_audio_worker_requested": true,
+  "visual_renderer": "passthrough_fixture_not_detector_validation",
+  "phone_tailscale_gpu_validated": false
+}
