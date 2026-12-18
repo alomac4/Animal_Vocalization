@@ -1,0 +1,19 @@
+{
+  "events": 2919,
+  "visual": 49,
+  "frames": 90489,
+  "state_evidence": {
+    "unknown": 313804,
+    "visual": 721,
+    "model": 4934,
+    "quiet_audio": 9403,
+    "visual_overlap": 57
+  },
+  "visual_agreement": 35,
+  "similar_motion": 116,
+  "balanced": 177,
+  "overlapping": 71,
+  "quiet_before": 450,
+  "tested_frames": 15,
+  "max_mean_pixel_error": 5.61
+}
