@@ -1,0 +1,68 @@
+{
+  "video_id": "clean",
+  "event_id": "B570",
+  "frame_number": 11406,
+  "source": "play",
+  "clip": 474,
+  "phase": "candidate",
+  "split": "excluded_neighbor",
+  "similar_motion": true,
+  "tracks": [
+    {
+      "track_id": "B570-A",
+      "bbox": [
+        271,
+        106,
+        76,
+        82
+      ],
+      "region": "body",
+      "segmentation_ref": {
+        "file": "../features/part11.npz",
+        "index": [
+          19,
+          0,
+          4,
+          0
+        ],
+        "crop": [
+          258,
+          96,
+          102
+        ]
+      },
+      "state": "unknown",
+      "loss_mask": false
+    },
+    {
+      "track_id": "B570-B",
+      "bbox": [
+        296,
+        124,
+        115,
+        131
+      ],
+      "region": "body",
+      "segmentation_ref": {
+        "file": "../features/part11.npz",
+        "index": [
+          19,
+          1,
+          4,
+          0
+        ],
+        "crop": [
+          272,
+          108,
+          162
+        ]
+      },
+      "state": "unknown",
+      "loss_mask": false
+    }
+  ],
+  "offscreen_bark": null,
+  "scenario": "unknown",
+  "annotations": [],
+  "reviewed": false
+}
