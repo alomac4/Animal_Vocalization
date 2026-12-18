@@ -1,0 +1,89 @@
+{
+  "250": {
+    "pairs": 47,
+    "density": {
+      "unknown": 56,
+      "3": 86,
+      "2": 55,
+      "4": 32,
+      "5": 21
+    },
+    "view": {
+      "obscured": 65,
+      "axial": 36,
+      "left": 75,
+      "right": 74
+    },
+    "quality": {
+      "soft": 99,
+      "mid": 89,
+      "sharp": 62
+    },
+    "region_frames": [
+      5006,
+      4326,
+      2016,
+      395,
+      1973
+    ],
+    "track_frames": 5328
+  },
+  "500": {
+    "pairs": 88,
+    "density": {
+      "unknown": 112,
+      "3": 154,
+      "2": 124,
+      "4": 69,
+      "5": 41
+    },
+    "view": {
+      "obscured": 120,
+      "axial": 84,
+      "left": 164,
+      "right": 132
+    },
+    "quality": {
+      "soft": 197,
+      "mid": 178,
+      "sharp": 125
+    },
+    "region_frames": [
+      10022,
+      8678,
+      4017,
+      775,
+      3996
+    ],
+    "track_frames": 10656
+  },
+  "1500": {
+    "pairs": 346,
+    "density": {
+      "unknown": 112,
+      "3": 478,
+      "2": 550,
+      "4": 242,
+      "5": 118
+    },
+    "view": {
+      "obscured": 247,
+      "axial": 293,
+      "left": 508,
+      "right": 452
+    },
+    "quality": {
+      "soft": 481,
+      "mid": 579,
+      "sharp": 440
+    },
+    "region_frames": [
+      33945,
+      30313,
+      12272,
+      1912,
+      12888
+    ],
+    "track_frames": 34656
+  }
+}

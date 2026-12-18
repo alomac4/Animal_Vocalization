@@ -1,0 +1,23 @@
+{
+  "250": {
+    "windows": 64,
+    "tracks": 182,
+    "timing": 0.04966761753288059,
+    "candidate_windows": 6,
+    "multiple_candidates": 1
+  },
+  "500": {
+    "windows": 64,
+    "tracks": 182,
+    "timing": 0.0989695651284516,
+    "candidate_windows": 12,
+    "multiple_candidates": 1
+  },
+  "1500": {
+    "windows": 64,
+    "tracks": 182,
+    "timing": 0.11087705249034722,
+    "candidate_windows": 10,
+    "multiple_candidates": 1
+  }
+}

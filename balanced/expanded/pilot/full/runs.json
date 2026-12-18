@@ -1,0 +1,56 @@
+[
+  {
+    "size": 250,
+    "seed": 731,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 250,
+    "seed": 732,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 250,
+    "seed": 733,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 500,
+    "seed": 731,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 500,
+    "seed": 732,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 500,
+    "seed": 733,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 1500,
+    "seed": 731,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 1500,
+    "seed": 732,
+    "steps": 220,
+    "verified_training_tracks": 0
+  },
+  {
+    "size": 1500,
+    "seed": 733,
+    "steps": 220,
+    "verified_training_tracks": 0
+  }
+]

@@ -1,0 +1,188 @@
+{
+ "B068": [
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "A pivots and dashes away, mouth hard to see. B follows A with a delayed head turn after frame 2355.",
+   "verified": false
+  },
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "B follows the passing black dog with a delayed head turn, clearer in expanded oldcheck strip.",
+   "verified": false
+  }
+ ],
+ "B069": [
+  {
+   "A": "barking",
+   "B": "silent",
+   "reason": "A opens its jaw, thrusts upward at 2388\u20132390 then closes at 2391. B holds a nearly still side profile with no visible jaw pulse.",
+   "verified": false
+  }
+ ],
+ "B070": [
+  {
+   "A": "barking",
+   "B": "reaction",
+   "reason": "A gives a short open-jaw upward thrust at 2409\u20132410 then closes at 2412. B shifts its front foot and leans toward A at 2412\u20132414.",
+   "verified": false
+  }
+ ],
+ "B071": [
+  {
+   "A": "barking",
+   "B": "silent",
+   "reason": "A lifts its muzzle sharply with a wide gape at 2469\u20132471 then closes just after at 2473. B faces A without visible jaw or body pulse.",
+   "verified": false
+  }
+ ],
+ "B072": [
+  {
+   "A": "barking",
+   "B": "reaction",
+   "reason": "A retracts its tongue, lifts its open jaw at 2498\u20132500 then closes at 2501. B shifts backward and braces as A comes forward.",
+   "verified": false
+  },
+  {
+   "A": "barking",
+   "B": "reaction",
+   "reason": "A retracts tongue, raises open muzzle and closes jaw. B braces and shifts back as A moves forward.",
+   "verified": false
+  }
+ ],
+ "B317": [
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "A faces away with its muzzle obscured. B lifts its chin and recoils at 2332\u20132334 as A approaches.",
+   "verified": false
+  },
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "B lifts chin and pulls head back as A springs up. A faces away.",
+   "verified": false
+  }
+ ],
+ "B318": [
+  {
+   "A": "barking",
+   "B": "silent",
+   "reason": "A snaps its open jaw upwards at 2371\u20132373 then closes at 2375. B keeps a steady profile, no visible jaw pulse.",
+   "verified": false
+  },
+  {
+   "A": "barking",
+   "B": "silent",
+   "reason": "A opens jaw sharply while dropping into a bow, then closes. B maintains a closed-looking side profile throughout the pulse.",
+   "verified": false
+  }
+ ],
+ "B319": [
+  {
+   "A": "barking",
+   "B": "silent",
+   "reason": "A arches its muzzle upward, gapes at 2399\u20132400 then closes by 2402. B remains still in profile with no visible mouth movement.",
+   "verified": false
+  }
+ ],
+ "B320": [
+  {
+   "A": "unknown",
+   "B": "unknown",
+   "reason": "A springs toward B but its muzzle leaves the crop. B steps toward A with its muzzle turned away, preventing attribution.",
+   "verified": false
+  }
+ ],
+ "B321": [
+  {
+   "A": "unknown",
+   "B": "unknown",
+   "reason": "A drops into a play bow while facing the camera. No clean jaw cycle. B shifts and partially closes its mouth.",
+   "verified": false
+  }
+ ],
+ "B322": [
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "Muzzles overlap and obscure the jaw cycle. B turns its head and steps away at 2481\u20132484.",
+   "verified": false
+  },
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "The two muzzles obscure one another, then B turns and steps away.",
+   "verified": false
+  }
+ ],
+ "B366": [
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "A brings its muzzle to the neck of B. Mouthing cannot be distinguished from calling. B turns and steps away.",
+   "verified": false
+  },
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "B turns its head and steps away from A near the end. A is mouthing or vocalizing near B\u2019s neck.",
+   "verified": false
+  }
+ ],
+ "B554": [
+  {
+   "A": "unknown",
+   "B": "reaction",
+   "reason": "B has a persistently open mouth and then draws its head up and back as A comes in close. No clear bark pulse.",
+   "verified": false
+  }
+ ],
+ "B570": [
+  {
+   "A": "reaction",
+   "B": "unknown",
+   "reason": "A leans and lifts its chin away from B as B rears upward. Visually similar to B317 in reverse role order.",
+   "verified": false
+  }
+ ],
+ "B648": [
+  {
+   "A": "silent",
+   "B": "unknown",
+   "reason": "A's white muzzle stays closed in profile through the peak while stepping toward the pool. B's muzzle overlaps another dog. This is a visual proposal only.",
+   "verified": false
+  }
+ ],
+ "B939": [
+  {
+   "A": "silent",
+   "B": "unknown",
+   "reason": "A turns left, showing a closed jaw in profile at the peak and afterward. B lowers its head out of clear view. This is a visual proposal only.",
+   "verified": false
+  }
+ ],
+ "B1307": [
+  {
+   "A": "barking",
+   "B": "unknown",
+   "reason": "A raises its muzzle sharply and opens the jaws in frames 2 and 3, closes them as its head reaches the top of the thrust near frame 4, then lowers its muzzle. This is a visual proposal only. B's mouth is unclear.",
+   "verified": false
+  },
+  {
+   "A": "barking",
+   "B": "unknown",
+   "verified": false,
+   "reason": "Motion strip review only."
+  }
+ ],
+ "B826": [
+  {
+   "A": "barking",
+   "B": "unknown",
+   "verified": false,
+   "reason": "Motion strip review only."
+  }
+ ]
+}

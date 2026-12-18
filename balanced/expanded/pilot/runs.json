@@ -1,0 +1,110 @@
+[
+  {
+    "size": 250,
+    "train": 200,
+    "test": 103,
+    "steps": 220,
+    "seed": 731,
+    "seconds": 1.96,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.48163938522338867,
+    "template": 0.7808154821395874
+  },
+  {
+    "size": 250,
+    "train": 200,
+    "test": 103,
+    "steps": 220,
+    "seed": 732,
+    "seconds": 1.53,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.48022186756134033,
+    "template": 0.7808154821395874
+  },
+  {
+    "size": 250,
+    "train": 200,
+    "test": 103,
+    "steps": 220,
+    "seed": 733,
+    "seconds": 1.42,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.46573564410209656,
+    "template": 0.7808154821395874
+  },
+  {
+    "size": 500,
+    "train": 397,
+    "test": 103,
+    "steps": 220,
+    "seed": 731,
+    "seconds": 1.33,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.5044280886650085,
+    "template": 0.7792638540267944
+  },
+  {
+    "size": 500,
+    "train": 397,
+    "test": 103,
+    "steps": 220,
+    "seed": 732,
+    "seconds": 1.38,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.5177633762359619,
+    "template": 0.7792638540267944
+  },
+  {
+    "size": 500,
+    "train": 397,
+    "test": 103,
+    "steps": 220,
+    "seed": 733,
+    "seconds": 1.33,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.5082398653030396,
+    "template": 0.7792638540267944
+  },
+  {
+    "size": 1500,
+    "train": 1261,
+    "test": 103,
+    "steps": 220,
+    "seed": 731,
+    "seconds": 1.38,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.5374045372009277,
+    "template": 0.7749151587486267
+  },
+  {
+    "size": 1500,
+    "train": 1261,
+    "test": 103,
+    "steps": 220,
+    "seed": 732,
+    "seconds": 1.34,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.516949474811554,
+    "template": 0.7749151587486267
+  },
+  {
+    "size": 1500,
+    "train": 1261,
+    "test": 103,
+    "steps": 220,
+    "seed": 733,
+    "seconds": 1.19,
+    "verified_training_tracks": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "timing": 0.5266360640525818,
+    "template": 0.7749151587486267
+  }
+]
