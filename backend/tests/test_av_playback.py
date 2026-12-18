@@ -131,17 +131,22 @@ class AnalysisPlaybackTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertEqual(list(self.directory.iterdir()), [])
 
-    def test_unsupported_stream_copy_codec_leaves_no_sidecar(self):
-        source=self.directory/'unsupported.mkv'
-        subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=s=16x16:r=10:d=0.2',
-            '-f','lavfi','-i','anullsrc=r=48000:cl=mono','-t','0.2','-map','0:v:0',
-            '-map','1:a:0','-map','1:a:0','-c:v','ffv1','-c:a','pcm_s16le',str(source)],check=True)
-        original=hashlib.sha256(source.read_bytes()).hexdigest()
+    def test_stream_copy_failure_removes_partial_sidecar(self):
+        # FFV1/PCM muxing support varies by FFmpeg version. Exercise an actual
+        # partial-write failure without assuming that codec pair is unsupported.
+        original=hashlib.sha256(self.source.read_bytes()).hexdigest()
         from backend.audio_visual.media import MediaError
-        with self.assertRaises(MediaError):
-            prepare_analysis_playback(source,self.directory,inspect_media(source),max_source_bytes=1024*1024)
-        self.assertEqual({p.name for p in self.directory.iterdir()},{source.name})
-        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),original)
+        def fail_mux(command, **kwargs):
+            self.assertIn('-c', command)
+            self.assertIn('copy', command)
+            Path(command[-1]).write_bytes(b'partial mux output')
+            raise MediaError('Synthetic stream-copy failure')
+        with patch('backend.audio_visual.playback.run_tool', side_effect=fail_mux) as run:
+            with self.assertRaisesRegex(MediaError, 'stream-copy failure'):
+                prepare_analysis_playback(self.source,self.directory,self.inspected,max_source_bytes=1024*1024)
+        run.assert_called_once()
+        self.assertEqual(list(self.directory.iterdir()),[])
+        self.assertEqual(hashlib.sha256(self.source.read_bytes()).hexdigest(),original)
 
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg tools unavailable')

@@ -110,6 +110,13 @@ class AppBarkResultTests(unittest.TestCase):
         self.assertEqual(result['bark_count'], count)
         self.assertEqual(len(result['events']), MAX_PUBLIC_BARK_EVENTS)
         self.assertTrue(result['events_truncated'])
+        # The private detection gate needs every interval, never the public preview.
+        complete = bark_analysis(inspected(duration=count * 2), {'model': 'panns'},
+                                 [window(str(i * 2), str(i * 2 + 1), bark=.8) for i in range(count)], limit=None)
+        self.assertEqual((len(complete['events']), complete['events_truncated']), (count, False))
+        for limit in (-1, 1.5, True):
+            with self.subTest(limit=limit), self.assertRaises(ValueError):
+                bark_analysis(inspected(), {'model': 'panns'}, [window('0', '1', bark=.8)], limit=limit)
 
     def test_malformed_scores_and_time_order_fail_instead_of_claiming_zero(self):
         for rows in [[window('1', '2', bark=.8), window('0', '1', bark=.8)],

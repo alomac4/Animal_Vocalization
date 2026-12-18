@@ -11,6 +11,7 @@ except ImportError:  # The existing server can run on Windows.
 import time
 
 from .baselines import Baseline
+from .audio_preprocessing import channel_model_views, channel_scoring_options, fuse_score_windows
 from .contracts import AudioClock, VideoFrame, seconds, integer
 from .events import propose
 from .media import Cancelled, decode_audio, inspect_media, run_tool
@@ -44,6 +45,15 @@ def analyze_source(source, config, *, model=None, cancel=None):
             raise ValueError('Cannot reuse a model with another configuration')
         windows = (model.score(audio['model_pcm'], cancel=cancel) if config['model']=='panns_sed'
                    else model.score(audio['model_pcm']))
+        channel_options=channel_scoring_options(config.get('experimental_channel_scoring'))
+        if channel_options['enabled']:
+            if config['model']!='panns':
+                raise ValueError('Per-channel scoring requires the reviewed PANNs baseline')
+            channel_views,channel_report=channel_model_views(audio['original_pcm'],audio['metadata'],
+                config['model_rate'],config.get('experimental_channel_scoring'))
+            channel_results=[model.score(view) for view in channel_views]
+            windows=fuse_score_windows(windows,channel_results,channel_report)
+            audio['metadata']['experimental_channel_scoring']=channel_report
         if cancel is not None and cancel.is_set():
             raise Cancelled('Audio analysis cancelled')
         original = metadata['audio']
@@ -62,6 +72,8 @@ def analyze_source(source, config, *, model=None, cancel=None):
             event['boundary_status'] = boundary_status
             event['model_native_stride_samples'] = 10240
     packages = ['numpy', 'torch', 'torchlibrosa'] if config['model'] != 'yamnet' else ['numpy', 'tensorflow-cpu', 'keras']
+    if config.get('experimental_channel_scoring',{}).get('enabled') is True:
+        packages.append('scipy')
     versions = {}
     for package in packages:
         try:

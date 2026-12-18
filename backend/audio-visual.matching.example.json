@@ -43,6 +43,22 @@
     "checkpoint_sha256": "bf5634a94f9f6ca6707cdae608e2a2f4627f32de464b4dcb0c96669d0d9a3fff",
     "face_models": "C:/REPLACE_WITH_DOGFLW_FOLDER",
     "tensorflow_python": "C:/REPLACE_WITH_ISOLATED_TF_ENV/Scripts/python.exe",
-    "breed_table": "C:/REPLACE_WITH_REPO/configs/audio_visual.breed_family_demo.json"
+    "breed_table": "C:/REPLACE_WITH_REPO/configs/audio_visual.breed_family_demo.json",
+    "acoustic_depth_consistency": {
+      "enabled": false,
+      "minimum_anchors": 2,
+      "minimum_depth_frames": 2,
+      "minimum_consistency": 0.5,
+      "maximum_depth_dispersion": 0.35,
+      "minimum_signal_to_noise": 2.0
+    },
+    "pulse_motion": {
+      "enabled": false,
+      "checkpoint": "C:/REPLACE_WITH_DATA_FOLDER/bark_peaks/run_v2b/best.pt",
+      "checkpoint_sha256": "b371e6e58cabe3c1a04bb87b7e0964e6e1781cf93f9d209ac56aa4eb29d30294",
+      "response_threshold": 1.0,
+      "response_margin": 0.5,
+      "pool_seconds": 0.75
+    }
   }
 }

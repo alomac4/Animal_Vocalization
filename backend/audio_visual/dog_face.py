@@ -144,14 +144,16 @@ WORKER = r'''
 import hashlib, json, sys, time
 import numpy as np
 import tensorflow as tf
-tf.config.threading.set_intra_op_parallelism_threads(2)
+threads=int(sys.argv[2]) if len(sys.argv)>2 else 2
+if not 1<=threads<=16: raise ValueError('Invalid thread count')
+tf.config.threading.set_intra_op_parallelism_threads(threads)
 tf.config.threading.set_inter_op_parallelism_threads(2)
 models={}; timings={}
 for key, filename, expected in json.loads(sys.argv[1]):
     with open(filename,'rb') as handle: digest=hashlib.sha256(handle.read()).hexdigest()
     if digest != expected: raise ValueError('Model content mismatch')
     start=time.perf_counter()
-    model=tf.lite.Interpreter(model_path=filename,num_threads=2)
+    model=tf.lite.Interpreter(model_path=filename,num_threads=threads)
     model.allocate_tensors()
     ins=model.get_input_details(); outs=model.get_output_details()
     if len(ins)!=1 or len(outs)!=1: raise ValueError('Unexpected tensor contract')
@@ -176,15 +178,12 @@ for line in sys.stdin:
 '''
 
 
-def run_batch(manifest, models, tensorflow_python, *, timeout_seconds=180, cancel=None):
-    """Persistent isolated TF worker; parent retains Pillow and all identity data."""
-    started=time.perf_counter()
+def validate_manifest(manifest):
+    """Return per-crop identity metadata for a bounded research manifest."""
     if (not isinstance(manifest, dict) or manifest.get('schema_version') != '1.0'
             or manifest.get('purpose') != 'noncommercial_research'
             or set(manifest) - {'schema_version','purpose','crops','source_sha256'}):
         raise ValueError('Explicit noncommercial research manifest required')
-    if type(timeout_seconds) not in (int,float) or not np.isfinite(timeout_seconds) or not 1 <= timeout_seconds <= 600:
-        raise ValueError('Batch deadline must be 1..600 seconds')
     if 'source_sha256' in manifest and (not isinstance(manifest['source_sha256'],str)
             or not re.fullmatch('[0-9a-f]{64}',manifest['source_sha256'])):
         raise ValueError('Invalid original source SHA-256')
@@ -211,96 +210,167 @@ def run_batch(manifest, models, tensorflow_python, *, timeout_seconds=180, cance
         total += path.stat().st_size
         if total > MAX_TOTAL_BYTES: raise ValueError('Total batch crop byte budget exceeded')
         metadata.append({k:row[k] for k in required - {'path'}})
+    return rows, metadata
+
+
+def pinned_model_specs(models):
     specs = []
     for key, (name, (size,digest)) in zip(('face','landmarks'), MODELS.items()):
         path=Path(models)/name
         if not path.is_file() or path.stat().st_size != size or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError('Pinned model content mismatch')
         specs.append((key,str(path.resolve()),digest))
-    start=time.perf_counter(); validation_seconds=start-started; deadline=started+timeout_seconds
-    results=[]; invokes={'face':[],'landmarks':[]}
-    with tempfile.TemporaryDirectory(prefix='av-dog-face-batch-') as temporary:
-        directory=Path(temporary); input_path=directory/'input.npy'
-        with (directory/'worker.stderr').open('w') as stderr:
-            from .worker_runtime import child_environment
-            env=dict(child_environment(),TF_CPP_MIN_LOG_LEVEL='2')
-            process=subprocess.Popen([str(tensorflow_python),'-u','-c',WORKER,json.dumps(specs)],
-                stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=stderr,text=True,env=env)
-            messages=queue.Queue(maxsize=2)
-            def read_lines():
-                try:
-                    while True:
-                        line=process.stdout.readline(131073)
-                        messages.put(line)
-                        if not line or len(line)>131072:break
-                except (OSError,ValueError):
-                    try:messages.put_nowait('')
-                    except queue.Full:pass
-            threading.Thread(target=read_lines,daemon=True).start()
-            def receive():
-                limit=min(deadline,time.perf_counter()+45)
+    return specs
+
+
+class FaceWorkerSession:
+    """One isolated TF process reused for every crop batch of a job.
+
+    Starting TensorFlow and allocating both interpreters dominates small batches;
+    a session pays that once. Each batch keeps the 128-crop/byte limits, and any
+    error, cancellation or deadline closes the process so it is never reused.
+    """
+
+    def __init__(self, models, tensorflow_python, *, threads=2):
+        if type(threads) is not int or not 1 <= threads <= 16:
+            raise ValueError('Face worker threads must be 1..16')
+        self.specs = pinned_model_specs(models)
+        self.tensorflow_python = tensorflow_python
+        self.threads = threads
+        self.process = None
+        self.ready = None
+        self.loaded = None
+        self.temporary = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
+    def start(self, deadline, cancel):
+        if self.process is not None:
+            return
+        started = time.perf_counter()
+        self.temporary = tempfile.TemporaryDirectory(prefix='av-dog-face-batch-')
+        directory = Path(self.temporary.name)
+        self.input_path = directory/'input.npy'
+        self.stderr = (directory/'worker.stderr').open('w')
+        from .worker_runtime import child_environment
+        env=dict(child_environment(),TF_CPP_MIN_LOG_LEVEL='2')
+        self.process=subprocess.Popen([str(self.tensorflow_python),'-u','-c',WORKER,json.dumps(self.specs),str(self.threads)],
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.stderr,text=True,env=env)
+        self.messages=queue.Queue(maxsize=2)
+        process, messages = self.process, self.messages
+        def read_lines():
+            try:
                 while True:
-                    if cancel is not None and cancel.is_set():
-                        from .media import Cancelled
-                        raise Cancelled('Dog face processing cancelled')
-                    remaining=limit-time.perf_counter()
-                    if remaining<=0:raise TimeoutError('Isolated dog-face worker exceeded deadline')
-                    try:line=messages.get(timeout=min(.1,remaining))
-                    except queue.Empty:continue
-                    if not line or len(line)>131072:raise RuntimeError('Isolated dog-face worker failed')
-                    return json.loads(line)
+                    line=process.stdout.readline(131073)
+                    messages.put(line)
+                    if not line or len(line)>131072:break
+            except (OSError,ValueError):
+                try:messages.put_nowait('')
+                except queue.Full:pass
+        threading.Thread(target=read_lines,daemon=True).start()
+        self.ready=self.receive(deadline, cancel)
+        if self.ready.get('ready') is not True: raise RuntimeError('Worker did not initialize')
+        self.loaded=time.perf_counter()-started
+
+    def receive(self, deadline, cancel):
+        limit=min(deadline,time.perf_counter()+45)
+        while True:
+            if cancel is not None and cancel.is_set():
+                from .media import Cancelled
+                raise Cancelled('Dog face processing cancelled')
+            remaining=limit-time.perf_counter()
+            if remaining<=0:raise TimeoutError('Isolated dog-face worker exceeded deadline')
+            try:line=self.messages.get(timeout=min(.1,remaining))
+            except queue.Empty:continue
+            if not line or len(line)>131072:raise RuntimeError('Isolated dog-face worker failed')
+            return json.loads(line)
+
+    def run(self, manifest, *, timeout_seconds=180, cancel=None):
+        started=time.perf_counter()
+        if type(timeout_seconds) not in (int,float) or not np.isfinite(timeout_seconds) or not 1 <= timeout_seconds <= 600:
+            raise ValueError('Batch deadline must be 1..600 seconds')
+        rows, metadata = validate_manifest(manifest)
+        deadline=started+timeout_seconds
+        try:
+            reused = self.process is not None
+            self.start(deadline, cancel)
+            start=time.perf_counter(); validation_seconds=start-started
+            results=[]; invokes={'face':[],'landmarks':[]}
             def invoke(key, x):
-                np.save(input_path,x,allow_pickle=False)
-                process.stdin.write(json.dumps({'model':key,'input':str(input_path)})+'\n');process.stdin.flush()
-                answer=receive()
+                np.save(self.input_path,x,allow_pickle=False)
+                self.process.stdin.write(json.dumps({'model':key,'input':str(self.input_path)})+'\n');self.process.stdin.flush()
+                answer=self.receive(deadline, cancel)
                 if answer.get('model') != key: raise RuntimeError('Unexpected worker response')
                 elapsed=answer['invoke_seconds']
                 if type(elapsed) not in (float,int) or not np.isfinite(elapsed) or elapsed<0:
                     raise RuntimeError('Invalid worker timing')
                 invokes[key].append(elapsed)
                 return answer['output']
+            actual_input_bytes=0
+            for row, identity in zip(rows,metadata):
+                rgb,crop_bytes=read_crop(row['path'],row['sha256'])
+                actual_input_bytes += crop_bytes
+                if actual_input_bytes > MAX_TOTAL_BYTES:
+                    raise ValueError('Actual total crop byte budget exceeded')
+                x,geometry=letterbox(rgb)
+                prediction=invoke('face',x)
+                result={**identity,'dog_crop_size_wh':[rgb.shape[1],rgb.shape[0]],'letterbox':geometry}
+                try:
+                    face=face_geometry(prediction,geometry)
+                except ValueError:
+                    results.append({**result,'status':'unavailable','reason':'invalid_or_tiny_predicted_face'})
+                    continue
+                landmark_output=invoke('landmarks',landmark_input(rgb,face['landmark_crop_xyxy']))
+                try:
+                    projected=project_landmarks(landmark_output,face['landmark_crop_xyxy'])
+                except ValueError:
+                    results.append({**result,**face,'status':'unavailable','reason':'invalid_predicted_landmarks'})
+                    continue
+                results.append({**result,**face,**projected,'status':'predicted_requires_review'})
+        except BaseException:
+            self.close()
+            raise
+        def timing(values):
+            return {'count':len(values),'first_invoke_seconds':values[0] if values else None,
+                    'subsequent_invoke_seconds':values[1:], 'total_invoke_seconds':sum(values)}
+        return {'schema_version':'1.0','purpose':'noncommercial_research','crops':results,
+            'source_sha256':manifest.get('source_sha256'),'license':'CC-BY-NC-4.0',
+            'model_hashes':{k:v[1] for k,v in MODELS.items()},'tensorflow_version':self.ready['tensorflow_version'],
+            'worker_startup_and_allocation_seconds':0.0 if reused else self.loaded,
+            'worker_reused':reused,'allocation_seconds':self.ready['allocation_seconds'],
+            'model_runtime':{k:timing(v) for k,v in invokes.items()},
+            'input_and_model_validation_seconds':validation_seconds,'total_wall_seconds':time.perf_counter()-started,
+            'automatic_enrollment_enabled':False,'limitations':['No per-point visibility or anatomical lip-pair mapping.',
+              'Predicted mouth envelope requires manual overlay review; not aperture or barking evidence.',
+              'Dog crop track IDs are caller metadata, never model-predicted source identities.']}
+
+    def close(self):
+        process, self.process = self.process, None
+        if process is not None:
             try:
-                ready=receive()
-                if ready.get('ready') is not True: raise RuntimeError('Worker did not initialize')
-                loaded=time.perf_counter()-start
-                actual_input_bytes=0
-                for row, identity in zip(rows,metadata):
-                    rgb,crop_bytes=read_crop(row['path'],row['sha256'])
-                    actual_input_bytes += crop_bytes
-                    if actual_input_bytes > MAX_TOTAL_BYTES:
-                        raise ValueError('Actual total crop byte budget exceeded')
-                    x,geometry=letterbox(rgb)
-                    prediction=invoke('face',x)
-                    result={**identity,'dog_crop_size_wh':[rgb.shape[1],rgb.shape[0]],'letterbox':geometry}
-                    try:
-                        face=face_geometry(prediction,geometry)
-                    except ValueError:
-                        results.append({**result,'status':'unavailable','reason':'invalid_or_tiny_predicted_face'})
-                        continue
-                    landmark_output=invoke('landmarks',landmark_input(rgb,face['landmark_crop_xyxy']))
-                    try:
-                        projected=project_landmarks(landmark_output,face['landmark_crop_xyxy'])
-                    except ValueError:
-                        results.append({**result,**face,'status':'unavailable','reason':'invalid_predicted_landmarks'})
-                        continue
-                    results.append({**result,**face,**projected,'status':'predicted_requires_review'})
-                process.stdin.write('{"stop":true}\n');process.stdin.flush()
-                process.wait(timeout=max(.1,min(5,deadline-time.perf_counter())))
-                if process.returncode: raise RuntimeError('Isolated worker exited unsuccessfully')
-            except subprocess.TimeoutExpired as exc:
-                raise TimeoutError('Isolated dog-face worker shutdown exceeded deadline') from exc
-            finally:
-                if process.poll() is None: process.kill();process.wait(timeout=5)
-                process.stdin.close();process.stdout.close()
-    def timing(values):
-        return {'count':len(values),'first_invoke_seconds':values[0] if values else None,
-                'subsequent_invoke_seconds':values[1:], 'total_invoke_seconds':sum(values)}
-    return {'schema_version':'1.0','purpose':'noncommercial_research','crops':results,
-        'source_sha256':manifest.get('source_sha256'),'license':'CC-BY-NC-4.0',
-        'model_hashes':{k:v[1] for k,v in MODELS.items()},'tensorflow_version':ready['tensorflow_version'],
-        'worker_startup_and_allocation_seconds':loaded,'allocation_seconds':ready['allocation_seconds'],
-        'model_runtime':{k:timing(v) for k,v in invokes.items()},
-        'input_and_model_validation_seconds':validation_seconds,'total_wall_seconds':time.perf_counter()-started,
-        'automatic_enrollment_enabled':False,'limitations':['No per-point visibility or anatomical lip-pair mapping.',
-          'Predicted mouth envelope requires manual overlay review; not aperture or barking evidence.',
-          'Dog crop track IDs are caller metadata, never model-predicted source identities.']}
+                if process.poll() is None:
+                    process.stdin.write('{"stop":true}\n');process.stdin.flush()
+                    process.wait(timeout=5)
+            except (OSError, ValueError, subprocess.TimeoutExpired):
+                pass
+            if process.poll() is None: process.kill();process.wait(timeout=5)
+            for stream in (process.stdin, process.stdout):
+                try:stream.close()
+                except OSError:pass
+        if getattr(self, 'stderr', None) is not None:
+            self.stderr.close(); self.stderr = None
+        if self.temporary is not None:
+            self.temporary.cleanup(); self.temporary = None
+
+
+def run_batch(manifest, models, tensorflow_python, *, timeout_seconds=180, cancel=None, threads=2):
+    """One-shot isolated TF worker; parent retains Pillow and all identity data."""
+    validate_manifest(manifest)
+    if type(timeout_seconds) not in (int,float) or not np.isfinite(timeout_seconds) or not 1 <= timeout_seconds <= 600:
+        raise ValueError('Batch deadline must be 1..600 seconds')
+    with FaceWorkerSession(models, tensorflow_python, threads=threads) as session:
+        return session.run(manifest, timeout_seconds=timeout_seconds, cancel=cancel)

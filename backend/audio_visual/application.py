@@ -65,8 +65,38 @@ def uploaded_digest(source, *, max_bytes, cancel=None):
     return digest.hexdigest()
 
 
-def analyze_upload(source, config_path, cancel):
-    """Explicit local CPU model configuration only; never auto-install/download."""
+def reuse_prior_result(source, config, prior, cancel=None, *, max_source_bytes=256 * 1024 * 1024):
+    """Accept a phase-1 proposal result for matching instead of re-scoring audio.
+
+    The prior must come from the same configuration and the same upload bytes;
+    the publisher still revalidates every clock/event contract independently.
+    """
+    if (not isinstance(prior, (tuple, list)) or len(prior) != 3 or not isinstance(prior[0], dict)
+            or not isinstance(prior[1], list) or not isinstance(prior[2], list)):
+        raise ValueError('Invalid prior audio result structure')
+    metadata, events, windows = prior
+    if metadata.get('config') != config:
+        raise ValueError('Prior audio result used another configuration')
+    digest = uploaded_digest(source, max_bytes=max_source_bytes, cancel=cancel)
+    if metadata.get('source_sha256') != digest:
+        raise ValueError('Prior audio result describes other source bytes')
+    if 'bark_matching' in metadata:
+        raise ValueError('Prior audio result already contains matching output')
+    return metadata, events, windows
+
+
+def analyze_upload(source, config_path, cancel, *, matching=True, prior=None, model=None):
+    """Explicit local CPU model configuration only; never auto-install/download.
+
+    ``matching=False`` returns bark proposals before any visual evidence exists
+    (the bark-interval detection gate); matching then runs in a later call.
+    ``prior`` is that phase-1 result: the matching call then reuses its scores
+    instead of decoding and scoring the same audio a second time.
+    """
+    if type(matching) is not bool:
+        raise ValueError('Matching selection must be explicit')
+    if prior is not None and not matching:
+        raise ValueError('A prior audio result is only reused for matching')
     path = Path(config_path)
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 64 * 1024:
         raise ValueError('Explicit local audio configuration required')
@@ -77,10 +107,15 @@ def analyze_upload(source, config_path, cancel):
                                            and 0 < seconds(config.get('hop_seconds')) <= seconds(config['window_seconds'])):
         raise ValueError('Category model window exceeds bounded server pilot')
     # TensorFlow/YAMNet stays in its separately managed experiment interpreter.
-    from .pipeline import analyze_source
-    result = analyze_source(source, config, cancel=cancel)
+    if prior is not None:
+        result = reuse_prior_result(source, config, prior, cancel)
+    else:
+        from .pipeline import analyze_source
+        # A reused (warm) model must have been built from this exact configuration;
+        # analyze_source rejects any mismatch.
+        result = analyze_source(source, config, model=model, cancel=cancel)
     options=config.get('bark_matching')
-    if isinstance(options,dict) and options.get('enabled') is True:
+    if matching and isinstance(options,dict) and options.get('enabled') is True:
         metadata, events, windows = result
         try:
             from .bark_results import bark_analysis
@@ -90,6 +125,41 @@ def analyze_upload(source, config_path, cancel):
         except Exception as exc:
             metadata['bark_matching']={'status':'unavailable','failure_kind':type(exc).__name__}
     return result
+
+
+_INSPECTION_CACHE = {}
+_INSPECTION_LOCK = __import__('threading').Lock()
+_INSPECTION_CACHE_SIZE = 4
+
+
+def inspect_upload(source, *, cancel=None, max_source_bytes):
+    """inspect_media once per unchanged upload within this server process.
+
+    The gate builder and the publisher both validate against the same upload.
+    A repeat call still re-hashes the file and compares its stat, so a changed
+    or replaced upload is always inspected again; only the frame probe is reused.
+    """
+    from copy import deepcopy
+    source = Path(source)
+    before = source.stat()
+    # The inspector's identity is part of the key, so a substituted inspector
+    # (tests, research seams) never receives another inspector's cached result.
+    key = (id(inspect_media), str(source.resolve()), before.st_size, before.st_mtime_ns,
+           getattr(before, 'st_ino', 0))
+    with _INSPECTION_LOCK:
+        cached = _INSPECTION_CACHE.get(key)
+    if cached is not None:
+        digest = uploaded_digest(source, max_bytes=max_source_bytes, cancel=cancel)
+        after = source.stat()
+        if (digest == cached['source_sha256']
+                and (after.st_size, after.st_mtime_ns) == (before.st_size, before.st_mtime_ns)):
+            return deepcopy(cached)
+    inspected = inspect_media(source, cancel=cancel, max_source_bytes=max_source_bytes)
+    with _INSPECTION_LOCK:
+        _INSPECTION_CACHE[key] = deepcopy(inspected)
+        while len(_INSPECTION_CACHE) > _INSPECTION_CACHE_SIZE:
+            _INSPECTION_CACHE.pop(next(iter(_INSPECTION_CACHE)))
+    return inspected
 
 
 def _identifier(value):
@@ -170,6 +240,26 @@ def _validated_events(metadata, events, inspected):
     return exported, original
 
 
+def bark_gate_for_result(source, result, *, expected_source_sha256, max_source_bytes, padding_seconds, cancel=None):
+    """Bind phase-1 bark proposals to the upload before selecting frames to detect.
+
+    Applies the publisher's own source/clock/event checks, then keeps every bark
+    interval (not only the public first 128) for the server-private gate.
+    """
+    from ..detection_gate import build_gate
+    from .bark_results import bark_analysis, visual_gate_analysis
+    _cancelled(cancel)
+    metadata, events, raw_windows = result
+    inspected = inspect_upload(source, cancel=cancel, max_source_bytes=max_source_bytes)
+    if inspected['source_sha256'] != expected_source_sha256:
+        raise ValueError('Audio source differs from original uploaded bytes')
+    _validated_events(metadata, events, inspected)
+    bark = bark_analysis(inspected, metadata.get('config'), raw_windows, cancel=cancel, limit=None)
+    visual_gate=visual_gate_analysis(inspected,metadata.get('config'),raw_windows,cancel=cancel)
+    _cancelled(cancel)
+    return build_gate(inspected,visual_gate,padding_seconds=padding_seconds,display_bark=bark),bark
+
+
 def _write_bytes_new(path, content):
     temporary = None
     try:
@@ -188,7 +278,7 @@ def publish_exports(source, directory, result, *, expected_source_sha256, max_so
     """Revalidate upload/contract independently of injected inference code."""
     _cancelled(cancel)
     metadata, events, raw_windows = result
-    inspected = inspect_media(source, cancel=cancel, max_source_bytes=max_source_bytes)
+    inspected = inspect_upload(source, cancel=cancel, max_source_bytes=max_source_bytes)
     if inspected['source_sha256'] != expected_source_sha256:
         raise ValueError('Audio source differs from original uploaded bytes')
     rows, original = _validated_events(metadata, events, inspected)

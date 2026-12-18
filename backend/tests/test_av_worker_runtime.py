@@ -38,6 +38,45 @@ class AudioWorkerRuntimeTests(unittest.TestCase):
         self.assertEqual(result,({'fixture':True},[],[]))
         self.assertFalse(list(self.root.glob('.audio-worker-*')))
 
+    def test_proposal_only_phase_is_an_explicit_child_flag(self):
+        script = self.script("output.write_text(json.dumps({'metadata':{'skip':'--skip-matching' in sys.argv},'events':[],'windows':[]}))\n")
+        with patch('backend.audio_visual.worker_runtime.WORKER_SCRIPT', script):
+            self.assertEqual(analyze_in_subprocess(self.source,self.config,Path(sys.executable),None,timeout=3)[0],{'skip':False})
+            self.assertEqual(analyze_in_subprocess(self.source,self.config,Path(sys.executable),None,timeout=3,matching=False)[0],{'skip':True})
+            with self.assertRaises(ValueError):
+                analyze_in_subprocess(self.source,self.config,Path(sys.executable),None,timeout=3,matching='no')
+        self.assertFalse(list(self.root.glob('.audio-worker-*')))
+
+    def test_matching_child_receives_phase_one_result_instead_of_rescoring(self):
+        script = self.script(
+            "prior=None\n"
+            "if '--prior' in sys.argv:\n"
+            "    prior=json.loads(pathlib.Path(sys.argv[sys.argv.index('--prior')+1]).read_text())\n"
+            "output.write_text(json.dumps({'metadata':{'prior':prior},'events':[],'windows':[]}))\n")
+        prior = ({'config': {'a': 1}}, [{'event_id': 'e'}], [{'scores': [0.5]}])
+        with patch('backend.audio_visual.worker_runtime.WORKER_SCRIPT', script):
+            result = analyze_in_subprocess(self.source,self.config,Path(sys.executable),None,timeout=3,prior=prior)
+            self.assertEqual(result[0]['prior'], {'metadata': prior[0], 'events': prior[1], 'windows': prior[2]})
+            self.assertIsNone(analyze_in_subprocess(self.source,self.config,Path(sys.executable),None,timeout=3)[0]['prior'])
+            with self.assertRaises(ValueError):
+                analyze_in_subprocess(self.source,self.config,Path(sys.executable),None,timeout=3,
+                                      matching=False,prior=prior)
+        self.assertFalse(list(self.root.glob('.audio-worker-*')))
+
+    def test_prior_result_must_match_configuration_and_source_bytes(self):
+        import hashlib
+        from backend.audio_visual.application import reuse_prior_result
+        digest = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        config = {'model': 'panns'}
+        good = ({'config': config, 'source_sha256': digest}, [], [])
+        self.assertIs(reuse_prior_result(self.source, config, good)[0], good[0])
+        for bad in (({'config': {'model': 'other'}, 'source_sha256': digest}, [], []),
+                    ({'config': config, 'source_sha256': '0'*64}, [], []),
+                    ({'config': config, 'source_sha256': digest, 'bark_matching': {}}, [], []),
+                    ({'config': config}, []), 'not-a-result'):
+            with self.assertRaises(ValueError):
+                reuse_prior_result(self.source, config, bad)
+
     def test_real_child_cancellation_cleans_private_result_directory(self):
         script = self.script("time.sleep(10)\n")
         cancel = threading.Event(); timer = threading.Timer(.15,cancel.set); timer.start()

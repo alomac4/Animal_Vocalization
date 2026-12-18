@@ -381,7 +381,7 @@ class AudioVisualAPITests(unittest.TestCase):
         self.assertNotIn(job_id, manager.jobs)
         self.assertFalse(job.directory.exists())
 
-    def test_export_allowlist_integrity_missing_file_and_symlink_rejection(self):
+    def test_export_allowlist_integrity_and_missing_file_rejection(self):
         job_id = self.upload()
         metadata = self.ready(job_id)
         job = self.client.app.state.manager.jobs[job_id]
@@ -392,9 +392,25 @@ class AudioVisualAPITests(unittest.TestCase):
         path.write_bytes(original + b'corrupt')
         self.assertEqual(self.client.get(metadata['audio_visual']['exports']['jsonl'], headers=self.headers).status_code, 404)
         path.unlink()
+        self.assertEqual(self.client.get(metadata['audio_visual']['exports']['jsonl'], headers=self.headers).status_code, 404)
+
+    def test_export_symlink_rejection(self):
+        job_id = self.upload()
+        metadata = self.ready(job_id)
+        job = self.client.app.state.manager.jobs[job_id]
+        path = job.directory / EXPORT_NAMES['jsonl']
+        original = path.read_bytes()
+        path.unlink()
         outside = self.root / 'outside.jsonl'
         outside.write_bytes(original)
-        path.symlink_to(outside)
+        try:
+            path.symlink_to(outside)
+        except NotImplementedError:
+            self.skipTest('Symlinks unavailable on this host')
+        except OSError as exc:
+            if getattr(exc, 'winerror', None) == 1314:
+                self.skipTest('Windows symlink privilege unavailable')
+            raise
         self.assertEqual(self.client.get(metadata['audio_visual']['exports']['jsonl'], headers=self.headers).status_code, 404)
         self.client.delete(f'/jobs/{job_id}', headers=self.headers)
         self.assertEqual(outside.read_bytes(), original)
@@ -410,6 +426,197 @@ class AudioVisualAPITests(unittest.TestCase):
         self.assertEqual(metadata['audio_visual']['bark_analysis']['status'], 'missing_audio')
         self.assertIsNone(metadata['audio_visual']['bark_analysis']['bark_count'])
         self.assertEqual(self.client.get(metadata['audio_visual']['exports']['jsonl'], headers=self.headers).content, b'')
+
+
+def synthetic_media(path, *, seconds=2, rate=10, audio_rate=48000, audio=True):
+    import subprocess
+    command = ['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', f'color=s=16x16:r={rate}:d={seconds}']
+    if audio:
+        command += ['-f', 'lavfi', '-i', f'sine=frequency=440:sample_rate={audio_rate}:duration={seconds}',
+                    '-c:a', 'pcm_s16le']
+    subprocess.run(command + ['-c:v', 'ffv1', str(path)], check=True)
+    return path.read_bytes()
+
+
+@unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg tools unavailable')
+class BarkGatedDetectionAPITests(unittest.TestCase):
+    """Audio bark proposals select the only frames the visual worker analyzes."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        config = self.root / 'explicit-audio-config.json'
+        config.write_text('{}')
+        self.settings = Settings(token='a' * 48, runtime=self.root / 'jobs', weights=self.root / 'weights.pt',
+            inference_python=Path('unused-python'), audio_visual_enabled=True, audio_visual_config=config,
+            detection_scope='bark_intervals', bark_detection_padding_seconds=.5)
+        self.gates, self.calls = [], []
+        self.client = TestClient(create_app(self.settings, self.render, self.processor(('1/2', '1'))))
+        self.client.__enter__()
+        self.manager = self.client.app.state.manager
+        self.headers = {'Authorization': 'Bearer ' + self.settings.token, 'Content-Type': 'application/octet-stream'}
+
+    def tearDown(self):
+        self.client.__exit__(None, None, None)
+        self.assertEqual(list(self.settings.runtime.iterdir()), [])
+        self.temp.cleanup()
+
+    def render(self, job, update):
+        from backend.detection_gate import GATE_NAME, load_gate
+        self.gates.append(load_gate(job.directory / GATE_NAME, source_sha256=job.source_sha256))
+        render(job, update)
+
+    def processor(self, *per_call):
+        """Each argument is one call's (start, end) bark window, or None for no bark."""
+        from backend.tests.test_av_bark_results import window
+        def run(source, config, cancel):
+            spans = per_call[min(len(self.calls), len(per_call) - 1)]
+            self.calls.append(source.name)
+            metadata, events, _ = inferred_fixture(source, config, cancel)
+            metadata['config']['model'] = 'panns'
+            # A scored negative window means no barks; absent model output is
+            # unavailable and must never be presented as a verified zero.
+            windows = [window(*spans, bark=.8)] if spans else [window('0', '2')]
+            return metadata, events, windows
+        return run
+
+    def finish(self, content, expected='ready'):
+        response = self.client.post('/jobs', content=content, headers=self.headers)
+        self.assertEqual(response.status_code, 202, response.text)
+        self.assertEqual(response.json()['detection_scope'], 'bark_intervals')
+        job_id = response.json()['id']
+        for _ in range(300):
+            result = self.client.get(f'/jobs/{job_id}', headers=self.headers)
+            if result.json()['status'] in ('ready', 'failed') and not self.manager.jobs[job_id].running:
+                self.assertEqual(result.json()['status'], expected, result.text)
+                return job_id, result.json()
+            time.sleep(.01)
+        self.fail('Gated job did not complete')
+
+    def test_detection_follows_bark_proposals_and_selects_only_bark_frames(self):
+        job_id, payload = self.finish(synthetic_media(self.root / 'clip.mkv'))
+        self.assertEqual(len(self.calls), 1)  # Matching disabled: proposals are published as-is.
+        gate = self.gates[0]
+        self.assertEqual((gate.status, gate.frame_count, gate.interval_count), ('ready', 20, 1))
+        self.assertEqual(gate.display.ranges, ((5, 10),))   # 0.5-1.0 s at 10 fps
+        self.assertEqual(gate.detect.ranges, ((0, 15),))    # +/-0.5 s detector padding
+        bark = payload['audio_visual']['bark_analysis']
+        self.assertEqual([(e['start_seconds'], e['end_seconds']) for e in bark['events']], [(.5, 1.)])
+        self.assertEqual(payload['detection_scope'], 'bark_intervals')
+        directory = self.manager.jobs[job_id].directory
+        self.assertEqual({p.name for p in directory.iterdir()}, {'result.mp4', COMPLETION_NAME, *EXPORT_NAMES.values()})
+
+    def test_job_reports_validation_while_listening_before_any_detection(self):
+        started, release = threading.Event(), threading.Event()
+        proposals = self.processor(('1/2', '1'))
+        def delayed(source, config, cancel):
+            started.set()
+            while not release.wait(.01):
+                if cancel.is_set():
+                    raise Cancelled('cancelled')
+            return proposals(source, config, cancel)
+        self.manager.audio_visual_processor = delayed
+        response = self.client.post('/jobs', content=synthetic_media(self.root / 'clip.mkv'), headers=self.headers)
+        job_id = response.json()['id']
+        self.assertTrue(started.wait(3))
+        metadata = self.client.get(f'/jobs/{job_id}', headers=self.headers).json()
+        self.assertEqual((metadata['status'], metadata['audio_visual']['status']), ('validating', 'processing'))
+        self.assertEqual(self.gates, [])
+        release.set()
+        for _ in range(300):
+            if self.client.get(f'/jobs/{job_id}', headers=self.headers).json()['status'] == 'ready' \
+                    and not self.manager.jobs[job_id].running:
+                break
+            time.sleep(.01)
+        self.assertEqual(len(self.gates), 1)
+
+    def test_failed_proposals_render_the_video_without_any_detection(self):
+        def fail(source, config, cancel):
+            self.calls.append(source.name)
+            raise ValueError('private diagnostic must not appear')
+        self.manager.audio_visual_processor = fail
+        job_id, payload = self.finish(synthetic_media(self.root / 'clip.mkv'))
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual((self.gates[0].status, self.gates[0].detect.ranges), ('unavailable', ()))
+        self.assertEqual(payload['audio_visual']['status'], 'failed')
+        self.assertNotIn('private diagnostic', json.dumps(payload))
+        self.assertEqual(self.client.get(f'/jobs/{job_id}/video', headers=self.headers).content, VIDEO)
+
+    def test_missing_audio_selects_no_frames(self):
+        _, payload = self.finish(synthetic_media(self.root / 'silent.mkv', audio=False))
+        self.assertEqual((self.gates[0].status, self.gates[0].detect.ranges), ('missing_audio', ()))
+        self.assertEqual(payload['audio_visual']['bark_analysis']['status'], 'missing_audio')
+
+    def test_no_bark_proposals_select_no_frames(self):
+        self.manager.settings = replace(self.manager.settings, bark_attribution_enabled=True)
+        self.manager.audio_visual_processor = self.processor(None)
+        _, payload = self.finish(synthetic_media(self.root / 'clip.mkv'))
+        self.assertEqual((self.gates[0].status, self.gates[0].detect.ranges), ('no_barks', ()))
+        self.assertEqual(payload['audio_visual']['bark_analysis']['bark_count'], 0)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_missing_model_output_is_unavailable_not_zero_barks(self):
+        proposals = self.processor(None)
+        def missing(source, config, cancel):
+            metadata, events, _ = proposals(source, config, cancel)
+            return metadata, events, []
+        self.manager.audio_visual_processor = missing
+        _, payload = self.finish(synthetic_media(self.root / 'clip.mkv'))
+        self.assertEqual((self.gates[0].status, self.gates[0].detect.ranges), ('unavailable', ()))
+        self.assertIsNone(payload['audio_visual']['bark_analysis']['bark_count'])
+
+    def test_matching_phase_never_republishes_different_bark_proposals(self):
+        self.manager.settings = replace(self.manager.settings, bark_attribution_enabled=True)
+        for second, expected_calls in ((('1/2', '1'), 2), (('3/2', '2'), 2)):
+            with self.subTest(second=second):
+                self.calls.clear()
+                self.manager.audio_visual_processor = self.processor(('1/2', '1'), second)
+                job_id, payload = self.finish(synthetic_media(self.root / f'clip-{second[0][0]}.mkv'))
+                self.assertEqual(len(self.calls), expected_calls)
+                bark = payload['audio_visual']['bark_analysis']
+                # The boxes were gated on 0.5-1.0 s, so that is what gets published.
+                self.assertEqual([(e['start_seconds'], e['end_seconds']) for e in bark['events']], [(.5, 1.)])
+                self.assertEqual(bark['matching_status'], 'unavailable')
+                self.client.delete(f'/jobs/{job_id}', headers=self.headers)
+
+    def test_matching_failure_keeps_phase_one_bark_times(self):
+        self.manager.settings = replace(self.manager.settings, bark_attribution_enabled=True)
+        proposals = self.processor(('1/2', '1'))
+        def second_call_fails(source, config, cancel):
+            if self.calls:
+                self.calls.append('matching')
+                raise RuntimeError('matching crashed')
+            return proposals(source, config, cancel)
+        self.manager.audio_visual_processor = second_call_fails
+        _, payload = self.finish(synthetic_media(self.root / 'clip.mkv'))
+        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(payload['audio_visual']['status'], 'ready')
+        self.assertEqual(payload['audio_visual']['bark_analysis']['bark_count'], 1)
+
+    def test_clips_longer_than_matching_limit_skip_the_second_audio_pass(self):
+        self.manager.settings = replace(self.manager.settings, bark_attribution_enabled=True)
+        _, payload = self.finish(synthetic_media(self.root / 'long.mkv', seconds=31, rate=2, audio_rate=8000))
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(payload['audio_visual']['bark_analysis']['bark_count'], 1)
+
+    def test_cancel_while_listening_never_starts_detection(self):
+        started = threading.Event()
+        def wait_for_cancel(source, config, cancel):
+            started.set()
+            while not cancel.is_set():
+                time.sleep(.01)
+            raise Cancelled('cancelled')
+        self.manager.audio_visual_processor = wait_for_cancel
+        response = self.client.post('/jobs', content=synthetic_media(self.root / 'clip.mkv'), headers=self.headers)
+        job_id = response.json()['id']
+        self.assertTrue(started.wait(3))
+        self.assertEqual(self.client.delete(f'/jobs/{job_id}', headers=self.headers).status_code, 204)
+        for _ in range(200):
+            if job_id not in self.manager.jobs:
+                break
+            time.sleep(.01)
+        self.assertNotIn(job_id, self.manager.jobs)
+        self.assertEqual(self.gates, [])
 
 
 class DisabledAndSettingsTests(unittest.TestCase):
@@ -436,6 +643,38 @@ class DisabledAndSettingsTests(unittest.TestCase):
                 self.assertEqual(client.get(f'/jobs/{job_id}/audio-visual/jsonl', headers=headers).status_code, 404)
                 self.assertEqual({path.name for path in manager.jobs[job_id].directory.iterdir()}, {'result.mp4'})
                 self.assertIsNone(manager.jobs[job_id].source_sha256)
+
+    def test_bark_interval_detection_is_strict_opt_in(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            base = Settings(token='x' * 48, runtime=root / 'jobs', weights=root / 'weights', inference_python=Path('unused'))
+            self.assertEqual(base.detection_scope, 'full_clip')
+            with self.assertRaisesRegex(ValueError, 'requires opt-in audio-visual'):
+                replace(base, detection_scope='bark_intervals')
+            enabled = replace(base, audio_visual_enabled=True, audio_visual_config=root / 'audio.json')
+            self.assertEqual(replace(enabled, detection_scope='bark_intervals').detection_scope, 'bark_intervals')
+            for change in ({'detection_scope': 'everything'}, {'bark_detection_padding_seconds': .4},
+                           {'bark_detection_padding_seconds': float('nan')}, {'bark_detection_padding_seconds': True},
+                           {'bark_track_presence_seconds': 3.5}, {'bark_track_presence_seconds': -1}):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    replace(enabled, **{'detection_scope': 'bark_intervals', **change})
+            path = root / 'server-sandbox.json'
+            config = {'token': 'x' * 48, 'device': 'cuda:0', 'weights': 'unused.pt', 'inference_python': 'unused-python',
+                      'breed_weights': 'unused-breed.pt', 'audio_visual_enabled': True,
+                      'audio_visual_config': str(root / 'audio.json'), 'detection_scope': 'bark_intervals',
+                      'bark_detection_padding_seconds': 1.5}
+            with patch.dict(os.environ, {'BARK_CONFIG': str(path), 'BARK_API_TOKEN': 'x' * 48}):
+                path.write_text(json.dumps(config))
+                loaded = Settings.load()
+                self.assertEqual((loaded.detection_scope, loaded.bark_detection_padding_seconds), ('bark_intervals', 1.5))
+                for value in (True, ['bark_intervals'], 'bark'):
+                    with self.subTest(value=value):
+                        path.write_text(json.dumps({**config, 'detection_scope': value}))
+                        with self.assertRaises(ValueError):
+                            Settings.load()
+                path.write_text(json.dumps({**config, 'audio_visual_enabled': False}))
+                with self.assertRaises(ValueError):
+                    Settings.load()
 
     def test_settings_are_strict_and_never_enable_without_explicit_config(self):
         with tempfile.TemporaryDirectory() as temp:

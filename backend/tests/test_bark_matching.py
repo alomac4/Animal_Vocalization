@@ -6,11 +6,35 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 import numpy as np
-from backend.audio_visual.bark_matching import match_events, empty, gates
+from backend.audio_visual.bark_matching import acoustic_depth_options, match_events, empty, gates
 from backend.audio_visual.breed_compatibility import BreedSemanticTable
 from backend.audio_visual.bark_visual import read_observations, write_observations
-from backend.audio_visual.bark_attribution import validate_matches, mouth_evidence
+from backend.audio_visual.bark_attribution import (acoustic_level,mouth_evidence,mouth_sampling_options,
+    select_mouth_frames,validate_matches,visual_depth_evidence)
+
+
+class ProposalPhaseTests(unittest.TestCase):
+    def test_proposal_phase_never_attempts_matching(self):
+        from unittest.mock import patch
+        from backend.audio_visual.application import analyze_upload
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / 'config.json'
+            config.write_text(json.dumps({'model': 'panns', 'model_rate': 32000, 'window_seconds': 1.0,
+                                          'hop_seconds': .5, 'bark_matching': {'enabled': True}}))
+            source = Path(tmp) / 'input.video'
+            with patch('backend.audio_visual.pipeline.analyze_source', return_value=({'fixture': True}, [], [])), \
+                    patch('backend.audio_visual.bark_results.bark_analysis', return_value={'status': 'ready'}), \
+                    patch('backend.audio_visual.bark_attribution.analyze_matches', return_value={'status': 'ready'}) as matches:
+                metadata, _, _ = analyze_upload(source, config, None, matching=False)
+                matches.assert_not_called()
+                self.assertNotIn('bark_matching', metadata)
+                metadata, _, _ = analyze_upload(source, config, None)
+                matches.assert_called_once()
+                self.assertEqual(metadata['bark_matching'], {'status': 'ready'})
+            with self.assertRaises(ValueError):
+                analyze_upload(source, config, None, matching='no')
 
 
 def table():
@@ -66,16 +90,83 @@ class MatchingTests(unittest.TestCase):
         data=[event(0,True),event(1,True,vector=(0,1))]
         self.assertEqual(match_events(data,table())[1]['reason'],'mouth_signature_conflict')
 
+    def test_signature_anchor_chain_cannot_drift(self):
+        data=[event(0,True),event(1,True,vector=(math.cos(.1),math.sin(.1))),
+              event(2,True,vector=(math.cos(.21),math.sin(.21)))]
+        self.assertEqual(match_events(data,table())[2]['reason'],'mouth_signature_conflict')
+
+    def test_acoustic_depth_is_reject_only_and_requires_consistent_anchor_calibration(self):
+        data=[event(0,True),event(1,True),event(2)]
+        for row in data:
+            row['acoustic_level']=.1
+            row['candidates'][1]['depth']=dict(metres=4.,frame_count=5,dispersion=.05)
+        data[2]['acoustic_level']=.2
+        data[2]['candidates'][1]['depth']=dict(metres=2.,frame_count=5,dispersion=.05)
+        options=dict(enabled=True)
+        result=match_events(data,table(),acoustic_depth=options)
+        self.assertEqual(result[2]['method'],'signature_visual_breed')
+        self.assertEqual(result[2]['visual_depth_metres'],2.)
+        self.assertEqual(result[2]['acoustic_distance_metres'],2.)
+        self.assertEqual(result[2]['distance_consistency'],1.)
+
+        data[2]['candidates'][1]['depth']['metres']=8.
+        rejected=match_events(data,table(),acoustic_depth=options)[2]
+        self.assertIsNone(rejected['suggested_dog_id'])
+        self.assertEqual(rejected['reason'],'acoustic_visual_distance_conflict')
+
+        data[2]['candidates'][1]['depth']=None
+        missing=match_events(data,table(),acoustic_depth=options)[2]
+        self.assertIsNone(missing['suggested_dog_id'])
+        self.assertEqual(missing['reason'],'acoustic_visual_distance_unavailable')
+
     def test_invalid_gates_and_event_order_rejected(self):
         for override in ({'unknown':1},{'signature_similarity':float('nan')},{'minimum_anchors':1}):
             with self.assertRaises(ValueError):gates(override)
         with self.assertRaises(ValueError):match_events([event(1),event(0)],table())
+        for options in ({'enabled':'yes'},{'minimum_anchors':1},{'minimum_consistency':0},
+                        {'minimum_signal_to_noise':101},{'unknown':1}):
+            with self.assertRaises(ValueError):acoustic_depth_options(options)
 
     def test_constant_mouth_signal_does_not_confirm_barking(self):
         samples=[dict(time=i*.05,lip=.1,center=np.array([5.,5.]),radius=4.,tracklet_id='a') for i in range(12)]
         result=mouth_evidence(samples,11,lambda t:abs(math.sin(t*7)))
         self.assertEqual(result['score'],0.)
         self.assertTrue(result['available'])
+
+    def test_audio_level_and_visual_depth_abstain_on_weak_clipped_or_unstable_evidence(self):
+        rate=1000;t=np.arange(400)/rate
+        signal=.2*np.sin(2*np.pi*50*t);noise=.005*np.sin(2*np.pi*37*t)
+        self.assertGreater(acoustic_level(signal,noise,rate,2),.1)
+        self.assertIsNone(acoustic_level(noise,noise,rate,2))
+        self.assertIsNone(acoustic_level(np.ones(400),noise,rate,2))
+        depth=visual_depth_evidence([4,4.1,3.9,4],2,.35)
+        self.assertAlmostEqual(depth['metres'],4)
+        self.assertIsNone(visual_depth_evidence([2,8,2,8],2,.35))
+
+    def test_bounded_mouth_sampling_caps_dogs_and_keeps_contiguous_views(self):
+        clocks=[SimpleNamespace(start=i*.05) for i in range(20)]
+        observations=[]
+        for index in range(20):
+            rows=[dict(dog_id=dog,tracklet_id=f'track_{dog}',box=[10*dog,10,10*dog+100+dog,130])
+                  for dog in range(1,7)]
+            observations.append({'observations':rows})
+        options=mouth_sampling_options(dict(enabled=True,max_frames_per_candidate=10,
+            max_candidates_per_event=4,minimum_dog_box_pixels=64,total_crop_budget=64))
+        selected=select_mouth_frames(list(range(20)),observations,clocks,
+            {'start_seconds':.2,'end_seconds':.8},0.,{'width':1000,'height':720},options,64)
+        self.assertEqual(len(selected),4)
+        self.assertTrue(all(7<=len(indices)<=10 for indices in selected.values()))
+        self.assertTrue(all(all(b-a==1 for a,b in zip(indices,indices[1:])) for indices in selected.values()))
+        self.assertLessEqual(sum(map(len,selected.values())),64)
+
+    def test_mouth_processing_failure_abstains_only_that_event(self):
+        value=event(0);value['mouth_processing_failed']=True
+        result=match_events([value],table())[0]
+        self.assertIsNone(result['suggested_dog_id'])
+        self.assertEqual(result['reason'],'mouth_processing_unavailable')
+        for options in ({'enabled':'yes'},{'max_frames_per_candidate':6},
+                        {'max_candidates_per_event':17},{'total_crop_budget':63},{'unknown':1}):
+            with self.subTest(options=options),self.assertRaises(ValueError):mouth_sampling_options(options)
 
 
 class VisualBindingTests(unittest.TestCase):
@@ -113,6 +204,9 @@ class VisualBindingTests(unittest.TestCase):
         for key,value in (('start_seconds',.1),('suggested_dog_id',2),('suggested_dog_id',True),('mouth_synchrony',float('nan'))):
             invalid=deepcopy(self.value);invalid['events'][0][key]=value
             with self.assertRaises(ValueError):validate_matches(invalid,self.bark,self.inspected,self.path,self.stats)
+        invalid=deepcopy(self.value);invalid['events'][0]['visual_depth_metres']=3
+        invalid['events'][0]['suggested_dog_id']=None;invalid['events'][0]['method']=None
+        with self.assertRaises(ValueError):validate_matches(invalid,self.bark,self.inspected,self.path,self.stats)
 
     def test_sidecar_frame_geometry_and_same_frame_identity_collisions_rejected(self):
         original=self.path.read_text();rows=[json.loads(x) for x in original.splitlines()]
@@ -122,6 +216,37 @@ class VisualBindingTests(unittest.TestCase):
         self.path.write_text(original)
         wrong=dict(self.inspected,source_sha256='b'*64)
         with self.assertRaises(ValueError):read_observations(self.path,wrong)
+
+    def test_depth_pro_bark_frames_bind_to_source_track_and_stay_private(self):
+        spool=self.root/'depth-spool.jsonl'
+        spool.write_text(''.join(json.dumps(dict(frame=i,detections=[dict(track_id=7,
+            box=[1,1,20,20],confidence=.8)]))+'\n' for i in range(4)))
+        depths=self.root/'depth.jsonl'
+        depths.write_text(''.join(json.dumps(dict(frame=i,depths=(
+            [dict(source_track_id=7,metres=3+i/10)] if i in (1,2) else [])))+'\n' for i in range(4)))
+        path=self.root/'depth.visual.jsonl'
+        winners={7:dict(identity_id=50,breed=dict(name='husky',votes=4,known_votes=4))}
+        write_observations(spool,path,winners,source_sha256='a'*64,frame_count=4,width=32,height=32,
+                           depth_spool=depths)
+        header,rows,_,_=read_observations(path,self.inspected)
+        self.assertEqual(header['depth_method'],'apple_depth_pro_bark_frames')
+        self.assertNotIn('depth_metres',rows[0]['observations'][0])
+        self.assertEqual(rows[1]['observations'][0]['depth_metres'],3.1)
+        self.assertEqual(rows[2]['observations'][0]['depth_metres'],3.2)
+        value=dict(self.value,visual_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            visual_run_id=header['run_id'],events=[dict(start_seconds=0.,end_seconds=.4,
+                **dict(empty('fixture'),suggested_dog_id=1,method='signature_visual_breed',
+                    signature_similarity=.99,breed_compatibility=.8,visual_depth_metres=3.1,
+                    acoustic_distance_metres=3.2,distance_consistency=.97))])
+        clean=validate_matches(value,self.bark,self.inspected,path,self.stats)
+        self.assertEqual(clean[0]['visual_depth_metres'],3.1)
+
+        bad=self.root/'bad-depth.jsonl'
+        bad.write_text(''.join(json.dumps(dict(frame=i,depths=(
+            [dict(source_track_id=99,metres=3)] if i==1 else [])))+'\n' for i in range(4)))
+        with self.assertRaises(ValueError):
+            write_observations(spool,self.root/'bad.visual.jsonl',winners,source_sha256='a'*64,
+                               frame_count=4,width=32,height=32,depth_spool=bad)
 
 
 class MatchingAPITests(unittest.TestCase):

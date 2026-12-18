@@ -60,11 +60,28 @@ def read_worker_result(path, *, max_bytes=MAX_RESULT_BYTES):
     return value['metadata'], value['events'], value['windows']
 
 
+def write_prior_result(path, prior, *, max_bytes=MAX_RESULT_BYTES):
+    """Serialize a phase-1 (metadata, events, windows) result for the matching child."""
+    if not isinstance(prior, (tuple, list)) or len(prior) != 3:
+        raise ValueError('Invalid prior audio result')
+    payload = {'metadata': prior[0], 'events': prior[1], 'windows': prior[2]}
+    count = 0
+    with Path(path).open('xb') as handle:
+        for chunk in json.JSONEncoder(allow_nan=False, separators=(',', ':')).iterencode(payload):
+            encoded = chunk.encode('utf-8')
+            count += len(encoded)
+            if count > max_bytes:
+                raise ValueError('Prior audio result exceeds budget')
+            handle.write(encoded)
+
+
 def analyze_in_subprocess(source, config, python, cancel, *, timeout=1200,
-                          max_result_bytes=MAX_RESULT_BYTES):
+                          max_result_bytes=MAX_RESULT_BYTES, matching=True, prior=None,
+                          warm_worker=None):
     from .media import Cancelled
     if (type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0
-            or type(max_result_bytes) is not int or not 0 < max_result_bytes <= MAX_RESULT_BYTES):
+            or type(max_result_bytes) is not int or not 0 < max_result_bytes <= MAX_RESULT_BYTES
+            or type(matching) is not bool or (prior is not None and not matching)):
         raise ValueError('Invalid isolated audio limits')
     source, config, python = Path(source).absolute(), Path(config).absolute(), Path(python).absolute()
     # Preserve venv executable symlinks; resolving one selects the base interpreter.
@@ -76,9 +93,27 @@ def analyze_in_subprocess(source, config, python, cancel, *, timeout=1200,
         raise Cancelled('Audio processing cancelled')
     with tempfile.TemporaryDirectory(prefix='.audio-worker-', dir=source.parent) as folder:
         output = Path(folder) / 'result.json'
-        command = [str(python), '-I', str(WORKER_SCRIPT), '--source', str(source),
-                   '--config', str(config), '--output', str(output),
+        request = ['--source', str(source), '--config', str(config), '--output', str(output),
                    '--max-result-bytes', str(max_result_bytes)]
+        if not matching:
+            request.append('--skip-matching')
+        if prior is not None:
+            prior_path = Path(folder) / 'prior.json'
+            write_prior_result(prior_path, prior)
+            request.extend(['--prior', str(prior_path)])
+        if warm_worker is not None:
+            # Same request arguments, handled by an already-loaded worker process.
+            from ..warm_workers import WarmWorkerCancelled
+            try:
+                done = warm_worker.submit(request, cancel=cancel, deadline=time.monotonic() + timeout)
+            except WarmWorkerCancelled as exc:
+                raise Cancelled('Audio processing cancelled') from exc
+            if done.get('ok') is not True:
+                raise RuntimeError('Isolated audio processing failed')
+            if cancel is not None and cancel.is_set():
+                raise Cancelled('Audio processing cancelled')
+            return read_worker_result(output, max_bytes=max_result_bytes)
+        command = [str(python), '-I', str(WORKER_SCRIPT), *request]
         options = {'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt' else {'start_new_session': True}
         process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                    stderr=subprocess.DEVNULL, env=child_environment(), **options)
