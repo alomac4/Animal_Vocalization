@@ -3,6 +3,16 @@
 Workspace: `C:\Work\Classes\Animal_Vocalization_Approach2`.
 This report distinguishes executable deployment checks from research claims.
 
+## November 17: bark-interval continuation
+
+The opt-in bark-interval mode passed 110 focused synthetic tests: 108 passed,
+2 skipped for Windows symlink privileges, zero failures/errors (35.423 s on the
+final revalidation).
+The prepared private preset passed configuration/path validation. No real-model
+gated smoke, phone check, service switch or research evaluation was performed;
+Docker was unavailable. See [the exact scope, command and remaining limits](BARK_INTERVAL_MODE.md).
+The broad run below is historical and was not rerun by this continuation.
+
 ## Passed
 
 - ARM64 release assembly, separate package `com.animalvocalization.bark.approach2`,
@@ -111,6 +121,11 @@ two dogs, two bark intervals, `matching_status=experimental_suggestions`, zero
 suggested individuals, video byte ranges, JSONL/CSV exports and deletion cleanup.
 No jobs remain. The server was left running at 127.0.0.1:8002 (observed PID 7828).
 Report: `C:\Work\Classes\Animal_Vocalization_Approach2\docs\approach2-demo-smoke.json`.
+
+That PID and running-state statement records the historical smoke only. During
+the final bark-interval continuation, no process was listening on port 8002; no
+service was started, stopped or switched. The private bark-interval preset passed
+configuration/path validation but still needs a deliberate real-model smoke.
 
 The initial standalone API environment omitted NumPy, which publisher-side
 matching validation imports even though inference itself is isolated. Installing

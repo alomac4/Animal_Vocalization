@@ -1,5 +1,23 @@
 # BARK! Approach 2
 
+## Bark-only detection follow-up
+
+The new opt-in mode detects around audio bark intervals and draws boxes only
+during them. Its separate private preset is prepared and configuration-validated;
+the running server has not been switched. See [mode, startup and validation](docs/BARK_INTERVAL_MODE.md)
+and [recommendations for quieter/dense barks and the barking dog](docs/BARK_DETECTION_RECOMMENDATIONS.md).
+The default launcher command below still selects the earlier full-clip preset.
+
+## Desktop inference workbench
+
+After deliberately starting the reviewed server, open `http://127.0.0.1:8002/ui`
+on this PC and enter the private token from `START_HERE.local.md`. The buildless
+workbench supports server/model readiness checks, local source preview, authenticated
+inference, cancellation, processed-video review, bark/depth evidence, timing reports,
+JSONL/CSV/report downloads, explicit result deletion and an in-memory run comparison
+table. See [desktop workbench behavior and safety](docs/DESKTOP_INFERENCE_WORKBENCH.md).
+Opening this tracked guide does not start or switch the server.
+
 ## APK
 
 `C:\Work\Classes\Animal_Vocalization_Approach2\mobile\dist\bark-approach2.apk`
@@ -20,6 +38,11 @@ Uses localhost:8002. A validation instance may already be running; the launcher
 refuses an occupied port. Use the separate Approach 2 token from
 `C:\Work\Classes\Animal_Vocalization_Approach2\backend\server.approach2.local.json`.
 
+For a copy-ready token and connection details, open the private local Start Here file:
+`C:\Work\Classes\Animal_Vocalization_Approach2\START_HERE.local.md`.
+That file is ignored by Git; keep it private. Do not paste the token into this
+tracked guide.
+
 For phone access, with Tailscale connected on both devices, run separately:
 
 ```powershell
@@ -28,7 +51,11 @@ For phone access, with Tailscale connected on both devices, run separately:
 
 Paste Tailscale's printed HTTPS URL (port 8444) and the Approach 2 token into
 **BARK! Approach 2**. The existing Approach 1 HTTPS port 8443 remains unchanged.
-This task did not enable 8444 or test a phone connection.
+On November 17, 2026, a separate foreground-mode Serve session on port 8444
+was started and authenticated HTTPS health was verified from this PC. This
+session is not configured to survive reboot; actual phone access remains
+untested. The exact app HTTPS address is in the private local Start Here file
+above. Do not enter the localhost HTTP address in the app; it requires HTTPS.
 
 ## Documentation
 

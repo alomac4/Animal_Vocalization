@@ -2,6 +2,12 @@
 
 ## Scope and quick start
 
+November 17 update: [bark-interval mode](BARK_INTERVAL_MODE.md) adds opt-in
+audio-first frame selection and a separately prepared private preset. It has
+synthetic regression coverage but is not active on the running server. The
+full-clip pipeline and default startup below describe the earlier preset.
+See [research recommendations](BARK_DETECTION_RECOMMENDATIONS.md) for accuracy work.
+
 Workspace: `C:\Work\Classes\Animal_Vocalization_Approach2`.
 Approach 1 remains at `C:\Work\Classes\Animal_Vocalization`; its APK, configuration
 and credentials are not overwritten. The histories are independent.
