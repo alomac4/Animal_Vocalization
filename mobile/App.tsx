@@ -441,6 +441,7 @@ function MainScreen() {
         accessibilityState={{ disabled: !readyJob || event.seekSeconds === null || (barkResults.seekTarget === 'analysis_playback' ? !connection : !picked) }}
         disabled={!readyJob || event.seekSeconds === null || (barkResults.seekTarget === 'analysis_playback' ? !connection : !picked)} onPress={() => { if (event.seekSeconds !== null) playBark(event.seekSeconds); }}>
         <Text style={styles.statisticText}>Possible bark{event.suggestedDogId !== undefined ? ` · Dog #${event.suggestedDogId}?` : ' · Unassigned'} · <Text style={event.seekSeconds === null ? undefined : styles.orange}>{event.timeLabel}{event.seekSeconds !== null ? ' ▶' : ''}</Text></Text>
+        {event.visualDepthMetres !== undefined && <Text style={styles.hint}>Depth Pro ≈ {event.visualDepthMetres.toFixed(1)} m · bark-level estimate ≈ {event.acousticDistanceMetres!.toFixed(1)} m · uncalibrated agreement check</Text>}
       </Pressable>)}
     {barkResults?.state === 'ready' && barkResults.hiddenCount > 0 &&
       <Text style={styles.hint}>Showing the first {barkResults.events.length} of {barkResults.barkCount} possible bark intervals.</Text>}

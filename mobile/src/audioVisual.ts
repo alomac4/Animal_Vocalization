@@ -15,7 +15,7 @@ export const BARK_TIMING_NOTE = 'Clip times are approximate. Possible dog matche
 const MAX_BARK_EVENTS = 128;
 const DISPLAY_BARK_EVENTS = 12;
 
-export type BarkInterval = { startSeconds: number; endSeconds: number; timeLabel: string; seekSeconds: number | null; suggestedDogId?: number; matchMethod?: 'mouth_motion' | 'signature_visual_breed' };
+export type BarkInterval = { startSeconds: number; endSeconds: number; timeLabel: string; seekSeconds: number | null; suggestedDogId?: number; matchMethod?: 'mouth_motion' | 'signature_visual_breed'; visualDepthMetres?: number; acousticDistanceMetres?: number; distanceConsistency?: number };
 export type BarkAnalysisSummary = {
   state: 'ready' | 'missing_audio' | 'unavailable';
   message: string;
@@ -116,15 +116,30 @@ export function barkAnalysisSummary(job: Pick<Job, 'id' | 'audio_visual' | 'dog_
   let matchingValid = bark.matching_status === 'experimental_suggestions'
     && bark.profile_scope === 'this_video_only' && bark.automatic_enrollment_enabled === false;
   const knownDogs = new Set((job?.dog_statistics ?? []).map(dog => dog.dog_id));
-  const matchByIndex: Array<{ dog: number; method: 'mouth_motion' | 'signature_visual_breed' } | null> = [];
+  const matchByIndex: Array<{ dog: number; method: 'mouth_motion' | 'signature_visual_breed'; visualDepthMetres?: number; acousticDistanceMetres?: number; distanceConsistency?: number } | null> = [];
   if (matchingValid) {
     for (const raw of bark.events) {
       const hint = object(object(raw)?.attribution);
       if (!hint) { matchingValid = false; break; }
-      if (hint.suggested_dog_id === null && hint.method === null) { matchByIndex.push(null); continue; }
+      const visualDepth = hint.visual_depth_metres;
+      const acousticDistance = hint.acoustic_distance_metres;
+      const consistency = hint.distance_consistency;
+      const distanceValues = [visualDepth, acousticDistance, consistency];
+      const hasDistance = distanceValues.some(value => value !== null && value !== undefined);
+      if (hint.suggested_dog_id === null && hint.method === null) {
+        if (hasDistance) { matchingValid = false; break; }
+        matchByIndex.push(null); continue;
+      }
       if (!Number.isSafeInteger(hint.suggested_dog_id) || !knownDogs.has(hint.suggested_dog_id as number)
           || !['mouth_motion', 'signature_visual_breed'].includes(hint.method as string)) { matchingValid = false; break; }
-      matchByIndex.push({ dog: hint.suggested_dog_id as number, method: hint.method as 'mouth_motion' | 'signature_visual_breed' });
+      if (hasDistance && (hint.method !== 'signature_visual_breed'
+          || !distanceValues.every(value => typeof value === 'number' && Number.isFinite(value))
+          || (visualDepth as number) < .1 || (visualDepth as number) > 200
+          || (acousticDistance as number) < .1 || (acousticDistance as number) > 200
+          || (consistency as number) < 0 || (consistency as number) > 1)) { matchingValid = false; break; }
+      matchByIndex.push({ dog: hint.suggested_dog_id as number, method: hint.method as 'mouth_motion' | 'signature_visual_breed',
+        ...(hasDistance ? { visualDepthMetres: visualDepth as number, acousticDistanceMetres: acousticDistance as number,
+          distanceConsistency: consistency as number } : {}) });
     }
   }
   let invalidSeek = false;
@@ -153,6 +168,11 @@ export function barkAnalysisSummary(job: Pick<Job, 'id' | 'audio_visual' | 'dog_
     const hint = matchByIndex[index];
     if (hint) {
       event.suggestedDogId = hint.dog; event.matchMethod = hint.method;
+      if (hint.visualDepthMetres !== undefined) {
+        event.visualDepthMetres = hint.visualDepthMetres;
+        event.acousticDistanceMetres = hint.acousticDistanceMetres;
+        event.distanceConsistency = hint.distanceConsistency;
+      }
       (dogMatches[hint.dog] ??= []).push(event);
     }
   });

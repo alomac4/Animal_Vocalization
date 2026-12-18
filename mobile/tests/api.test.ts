@@ -523,19 +523,23 @@ test('experimental bark hypotheses group only known dogs and preserve global int
   const bark = barkMetadata(job);
   Object.assign(bark, { matching_status: 'experimental_suggestions', profile_scope: 'this_video_only', automatic_enrollment_enabled: false });
   const events = bark.events as Array<Record<string, unknown>>;
-  events[0].attribution = { suggested_dog_id: 2, method: 'mouth_motion' };
+  events[0].attribution = { suggested_dog_id: 2, method: 'signature_visual_breed',
+    visual_depth_metres: 3.2, acoustic_distance_metres: 3.4, distance_consistency: .94 };
   events[1].attribution = { suggested_dog_id: null, method: null };
   const result = barkAnalysisSummary(job)!;
   assert.equal(result.matchingState, 'experimental');
   assert.equal(result.events.length, 2);
   assert.equal(result.events[0].suggestedDogId, 2);
+  assert.equal(result.events[0].visualDepthMetres, 3.2);
+  assert.equal(result.events[0].acousticDistanceMetres, 3.4);
+  assert.equal(result.events[0].distanceConsistency, .94);
   assert.equal(result.dogMatches?.[2].length, 1);
   assert.equal(result.events[1].suggestedDogId, undefined);
   assert.equal(result.events[0].seekSeconds, 5.5);
 });
 
 test('forged bark dog IDs, persistent profiles and unrecognized methods cannot create app matches', () => {
-  for (const invalid of ['dog', 'method', 'profile', 'enrollment']) {
+  for (const invalid of ['dog', 'method', 'profile', 'enrollment', 'distance']) {
     const job = barkJob() as Job;
     job.dog_statistics = [{ dog_id: 2, name: 'Dog #2', breed: 'Husky', votes: 4, known_votes: 4 }];
     const bark = barkMetadata(job);
@@ -546,6 +550,7 @@ test('forged bark dog IDs, persistent profiles and unrecognized methods cannot c
     if (invalid === 'method') (events[0].attribution as Record<string, unknown>).method = 'breed_only';
     if (invalid === 'profile') bark.profile_scope = 'cross_video';
     if (invalid === 'enrollment') bark.automatic_enrollment_enabled = true;
+    if (invalid === 'distance') (events[0].attribution as Record<string, unknown>).visual_depth_metres = 3;
     const result = barkAnalysisSummary(job)!;
     assert.equal(result.state, 'ready');
     assert.equal(result.matchingState, 'unavailable');
