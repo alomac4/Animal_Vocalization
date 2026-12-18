@@ -1,0 +1,104 @@
+id,scene,proposal_source,caller_status,250_A_sync,250_B_sync,500_A_sync,500_B_sync
+B008,swimming,visual_review,unknown,0.2352,,0.4244,
+B009,swimming,visual_review,unknown,-0.3571,,-0.5975,
+B010,swimming,visual_review,unknown,0.5459,,0.6884,
+B011,swimming,visual_review,unknown,-0.0578,,0.5196,
+B019,field,visual_review,unknown,0.297,,0.2928,
+B020,field,visual_review,unknown,0.2303,,0.2309,
+B021,field,visual_review,unknown,-0.3177,,0.2264,
+B022,field,visual_review,unknown,-0.1285,,-0.1299,
+B031,swimming,visual_review,unknown,0.836,,0.8501,
+B032,swimming,visual_review,unknown,-0.2173,,-0.1331,
+B037,swimming,visual_review,unknown,0.1785,,0.3978,
+B065,table,sync_proposal,unknown,-0.2624,-0.714,0.138,-0.6809
+B068,close play,visual_review,unknown,0.7608,0.2195,0.7888,0.2975
+B069,table,visual_review,unknown,0.4808,-0.3261,0.2868,-0.2785
+B070,table,visual_review,unknown,0.5177,-0.121,0.7643,-0.0448
+B071,close play,visual_review,unknown,0.0722,-0.3805,0.2472,-0.096
+B072,close play,visual_review,unknown,0.8272,0.3012,0.8036,0.2714
+B084,wading pool,sync_proposal,unknown,0.1661,0.0234,0.4474,0.1619
+B087,open yard,sync_proposal,unknown,0.4136,0.6192,-0.1789,0.5471
+B088,table,sync_proposal,unknown,0.2975,0.5773,-0.2896,0.708
+B097,open yard,sync_proposal,unknown,0.256,-0.1194,0.413,-0.2616
+B108,wading pool,sync_proposal,unknown,-0.456,-0.1355,-0.1331,0.4127
+B110,table,sync_proposal,unknown,-0.0783,0.0703,-0.3546,0.2788
+B113,gate,sync_proposal,unknown,0.4063,0.1031,0.5388,-0.3266
+B114,gate,sync_proposal,unknown,-0.3941,0.171,0.0234,-0.4166
+B115,gate,sync_proposal,unknown,0.1738,0.0839,-0.0905,0.1547
+B132,handler,sync_proposal,unknown,0.7164,0.7075,0.781,0.2976
+B134,table,sync_proposal,unknown,0.0083,0.0761,-0.0579,0.4336
+B142,gate,sync_proposal,unknown,-0.2526,0.1084,-0.3249,-0.0106
+B147,close play,sync_proposal,unknown,0.0609,-0.0279,0.3496,-0.1424
+B148,gate,sync_proposal,unknown,0.4273,-0.03,-0.239,0.4238
+B162,open yard,sync_proposal,unknown,0.9232,-0.458,0.8383,-0.4821
+B163,gate,sync_proposal,unknown,0.682,-0.0722,0.5698,0.287
+B164,gate,sync_proposal,unknown,0.0919,0.3708,-0.3598,0.5832
+B177,gate,sync_proposal,unknown,-0.2115,-0.1227,0.018,0.809
+B178,open yard,sync_proposal,unknown,-0.3378,-0.08,-0.5335,0.108
+B194,wading pool,sync_proposal,unknown,0.2295,-0.0205,-0.2852,0.085
+B195,gate,sync_proposal,unknown,0.0312,0.099,0.521,0.3409
+B199,wading pool,sync_proposal,unknown,-0.6363,-0.5487,-0.6608,-0.4743
+B203,wading pool,sync_proposal,unknown,-0.0419,-0.0329,-0.2807,-0.3992
+B204,close play,sync_proposal,unknown,0.4936,-0.2364,0.6656,-0.3562
+B205,wall,sync_proposal,unknown,-0.2969,-0.1784,0.2111,-0.6163
+B206,handler,sync_proposal,unknown,-0.0187,0.233,-0.1636,0.261
+B207,wading pool,sync_proposal,unknown,-0.7221,0.0507,-0.4671,-0.2516
+B228,wall,sync_proposal,unknown,-0.114,0.5909,0.6026,0.5227
+B229,wall,sync_proposal,unknown,-0.5196,-0.0465,0.4052,-0.1911
+B230,close play,sync_proposal,unknown,-0.6844,0.6876,-0.3721,0.7526
+B231,wading pool,sync_proposal,unknown,-0.6874,0.3207,-0.4501,0.7686
+B234,close play,sync_proposal,unknown,0.8038,-0.2391,0.0914,0.2723
+B235,gate,sync_proposal,unknown,-0.18,-0.1221,-0.3405,-0.0617
+B258,swimming,visual_review,unknown,0.5819,,0.5823,
+B259,swimming,visual_review,unknown,0.8902,,0.8382,
+B260,swimming,visual_review,unknown,-0.1001,,0.0323,
+B261,swimming,visual_review,unknown,0.8857,,0.8583,
+B270,field,visual_review,unknown,-0.3211,,-0.5475,
+B271,field,visual_review,unknown,0.1153,,0.6397,
+B272,field,visual_review,unknown,0.0815,,0.1689,
+B273,tree,visual_review,unknown,0.8847,,0.8419,
+B280,swimming,visual_review,unknown,0.3597,,0.3706,
+B281,swimming,visual_review,unknown,0.9612,,0.9482,
+B282,swimming,visual_review,unknown,0.143,,0.2282,
+B286,swimming,visual_review,unknown,0.1575,,-0.3525,
+B287,swimming,visual_review,unknown,0.2311,,-0.1191,
+B311,table,sync_proposal,unknown,0.2494,0.5666,0.5177,0.638
+B317,close play,visual_review,unknown,0.6181,-0.4815,0.749,-0.5911
+B318,table,visual_review,unknown,0.5447,0.0368,0.3903,-0.2984
+B319,table,visual_review,unknown,0.6903,0.5012,0.5255,-0.2309
+B320,table,visual_review,unknown,0.2313,0.2016,0.3672,0.5551
+B321,close play,visual_review,unknown,0.1523,0.0864,-0.0811,-0.4062
+B322,close play,visual_review,unknown,-0.8294,-0.3605,-0.8862,0.0573
+B323,close play,sync_proposal,unknown,0.0688,-0.5045,0.0818,-0.4383
+B337,table,sync_proposal,unknown,-0.1003,0.5042,-0.5897,0.7217
+B362,gate,sync_proposal,unknown,0.329,0.1157,0.7527,0.4079
+B363,gate,sync_proposal,unknown,-0.4973,0.4242,0.2615,0.7256
+B366,close play,visual_review,unknown,0.5227,0.2052,0.7165,0.6683
+B381,handler,sync_proposal,unknown,0.0867,0.723,0.7825,0.7525
+B384,handler,sync_proposal,unknown,0.2349,-0.0429,-0.3579,-0.6524
+B388,wall,sync_proposal,unknown,-0.4724,0.587,-0.2994,0.3551
+B393,fence,sync_proposal,unknown,-0.0065,-0.2882,0.4286,-0.1831
+B396,wall,sync_proposal,unknown,-0.6285,-0.7537,0.2975,-0.7792
+B398,gate,sync_proposal,unknown,-0.0341,-0.0681,-0.1022,-0.7005
+B401,gate,sync_proposal,unknown,0.2339,0.4702,0.2457,0.3685
+B414,gate,sync_proposal,unknown,0.6603,-0.8061,0.1989,-0.4782
+B415,gate,sync_proposal,unknown,-0.597,0.0772,-0.256,0.3151
+B416,gate,sync_proposal,unknown,-0.1417,-0.0863,0.173,-0.728
+B417,open yard,sync_proposal,unknown,-0.5445,-0.2546,-0.1848,0.6272
+B428,gate,sync_proposal,unknown,0.1221,0.3764,-0.0955,0.0782
+B429,table,sync_proposal,unknown,-0.4073,0.0307,-0.0518,0.1508
+B430,open yard,sync_proposal,unknown,-0.1816,0.2237,0.2212,-0.0972
+B443,wading pool,sync_proposal,unknown,0.5387,0.4001,0.5381,0.5196
+B444,wading pool,sync_proposal,unknown,-0.1603,0.6703,0.1486,0.5902
+B445,wading pool,sync_proposal,unknown,-0.2383,0.1995,-0.2882,0.6465
+B455,wading pool,sync_proposal,unknown,0.2537,-0.7266,-0.1179,-0.3811
+B456,close play,sync_proposal,unknown,0.4778,0.6462,0.6272,0.5166
+B457,wading pool,sync_proposal,unknown,0.6462,0.4067,0.6408,0.3189
+B478,close play,sync_proposal,unknown,0.5966,0.3414,0.5223,0.0747
+B479,handler,sync_proposal,unknown,-0.665,-0.2201,0.1379,0.1938
+B480,wall,sync_proposal,unknown,0.5888,0.2036,0.6982,0.1451
+B481,close play,sync_proposal,unknown,-0.2323,0.0165,-0.0806,-0.4359
+B482,wading pool,sync_proposal,unknown,0.6954,0.3156,0.6231,0.4596
+B485,close play,sync_proposal,unknown,-0.2045,-0.3717,-0.1544,0.2848
+B493,open yard,sync_proposal,unknown,-0.2749,0.4757,-0.1076,-0.1422
+B499,wading pool,sync_proposal,unknown,0.6632,0.0505,0.703,0.5006
