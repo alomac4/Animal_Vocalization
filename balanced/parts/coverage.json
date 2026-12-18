@@ -1,0 +1,138 @@
+{
+  "250A": {
+    "tracks": 250,
+    "frames": 1678,
+    "any_frame": {
+      "outline": 248,
+      "head": 215,
+      "muzzle": 143,
+      "back": 143,
+      "hind_legs": 106,
+      "tail": 149,
+      "face_points": 90,
+      "lower_face_motion": 53
+    },
+    "all_frames": {
+      "outline": 242,
+      "head": 191,
+      "muzzle": 89,
+      "back": 80,
+      "hind_legs": 53,
+      "tail": 72,
+      "face_points": 12,
+      "lower_face_motion": 7
+    },
+    "frame_count": {
+      "outline": 1659,
+      "head": 1393,
+      "muzzle": 760,
+      "back": 777,
+      "hind_legs": 567,
+      "tail": 821,
+      "face_points": 349,
+      "lower_face_motion": 184
+    }
+  },
+  "250B": {
+    "tracks": 194,
+    "frames": 1389,
+    "any_frame": {
+      "outline": 193,
+      "head": 175,
+      "muzzle": 99,
+      "back": 126,
+      "hind_legs": 105,
+      "tail": 136,
+      "face_points": 78,
+      "lower_face_motion": 55
+    },
+    "all_frames": {
+      "outline": 190,
+      "head": 153,
+      "muzzle": 57,
+      "back": 76,
+      "hind_legs": 58,
+      "tail": 78,
+      "face_points": 16,
+      "lower_face_motion": 8
+    },
+    "frame_count": {
+      "outline": 1376,
+      "head": 1188,
+      "muzzle": 568,
+      "back": 742,
+      "hind_legs": 578,
+      "tail": 799,
+      "face_points": 321,
+      "lower_face_motion": 189
+    }
+  },
+  "500A": {
+    "tracks": 500,
+    "frames": 3325,
+    "any_frame": {
+      "outline": 496,
+      "head": 437,
+      "muzzle": 298,
+      "back": 273,
+      "hind_legs": 214,
+      "tail": 280,
+      "face_points": 194,
+      "lower_face_motion": 113
+    },
+    "all_frames": {
+      "outline": 480,
+      "head": 378,
+      "muzzle": 179,
+      "back": 149,
+      "hind_legs": 112,
+      "tail": 141,
+      "face_points": 30,
+      "lower_face_motion": 16
+    },
+    "frame_count": {
+      "outline": 3271,
+      "head": 2773,
+      "muzzle": 1551,
+      "back": 1516,
+      "hind_legs": 1169,
+      "tail": 1559,
+      "face_points": 742,
+      "lower_face_motion": 373
+    }
+  },
+  "500B": {
+    "tracks": 388,
+    "frames": 2758,
+    "any_frame": {
+      "outline": 386,
+      "head": 349,
+      "muzzle": 207,
+      "back": 251,
+      "hind_legs": 204,
+      "tail": 263,
+      "face_points": 159,
+      "lower_face_motion": 112
+    },
+    "all_frames": {
+      "outline": 377,
+      "head": 302,
+      "muzzle": 111,
+      "back": 134,
+      "hind_legs": 109,
+      "tail": 146,
+      "face_points": 33,
+      "lower_face_motion": 10
+    },
+    "frame_count": {
+      "outline": 2722,
+      "head": 2351,
+      "muzzle": 1147,
+      "back": 1412,
+      "hind_legs": 1110,
+      "tail": 1501,
+      "face_points": 631,
+      "lower_face_motion": 349
+    }
+  }
+}
