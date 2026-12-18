@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bark Picker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e151b;color:#edf4f7;font:15px/1.4 "Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:16px 24px}
+header,.row,.tools,.actions,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{margin-bottom:12px}h1{font-size:21px;letter-spacing:-.6px;margin:0}h2{font-size:22px;margin:0 0 4px;letter-spacing:-.6px}
+svg{color:#57e6bf}.spacer{flex:1}.muted,small{color:#a1b4c0}small{font-size:13px}
+button,a,select{font:inherit;font-weight:550;color:inherit;background:#22303b;border:1px solid #344650;padding:9px 13px;border-radius:9px;cursor:pointer;text-decoration:none}
+button:hover,a:hover,select:hover,button.selected{border-color:#62e5c0;background:#25433e;color:#95fce2}
+:focus-visible{outline:3px solid #ffcf65}button:disabled{opacity:.4;cursor:default}button.primary{color:#07251d;background:#62e5c0;border-color:#62e5c0}
+progress{width:130px;height:7px;accent-color:#62e5c0}#counter{font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:18px}
+.stage{background:#070b0d;position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+video,canvas#overlay{display:block;width:100%;height:100%;position:absolute;inset:0}
+#overlay{touch-action:manipulation}#gate{position:absolute;inset:0;display:grid;place-items:center;background:#08131980}
+#gate button{padding:14px 26px;font-size:18px}#gate span{color:white}
+aside{background:#17232c;border:1px solid #2a3944;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:clamp(175px,39vh,430px);overflow-y:auto;padding:2px}
+.dog{position:relative;padding:0;overflow:hidden;border:2px solid #344650;background:#0b1217}
+.dog canvas{display:block;width:100%;aspect-ratio:1.36}.dog span{position:absolute;left:4px;top:4px;border-radius:6px;background:#0e151beb;padding:1px 7px;color:white;font-size:14px}
+.dog.selected,.dog.hot,.dog:hover{border-color:#62e5c0}.dog.linked{border-color:#c79bff}.dog.linked span{background:#c79bff;color:#1d0b33}.dog.anchor{outline:3px dashed #c79bff;outline-offset:-3px}#join.on{border-color:#c79bff;background:#3a2a52;color:#e6d4ff}.dog.selected span{background:#62e5c0;color:#07251d}
+.dog.selected:after{content:'✓';position:absolute;right:5px;bottom:5px;font-size:16px;color:#06261e;background:#62e5c0;border-radius:50%;padding:0 5px}
+#note{font-size:14px;color:#aec3cf;min-height:38px}#note.alert{color:#ffce83}
+#timeline{position:relative;height:24px;margin:8px 0 4px}
+#rail,#target{position:absolute;height:6px;top:9px;border-radius:6px;left:0;right:0;background:#384954}
+#target{background:#ffc360;right:auto}#seek{margin:0;width:100%;position:absolute;inset:0;appearance:none;background:transparent;cursor:pointer}
+#seek::-webkit-slider-thumb{appearance:none;background:white;height:19px;width:5px;border-radius:4px}
+#seek::-moz-range-thumb{background:white;height:19px;width:5px;border-radius:4px}
+#phase{color:#ffc360;font-weight:650}#phase.active{background:#ffc360;color:#221800;padding:2px 8px;border-radius:5px}
+.row{margin:0 0 8px}#clipname{font-size:13px;color:#afc0ca;letter-spacing:.3px}
+.tools button,.tools select{font-size:14px;padding:7px 11px}
+.actions{margin:14px 0}.actions button{flex:1;white-space:nowrap}kbd{font:12px monospace;color:#98acb7;border:1px solid #52616d;border-radius:4px;padding:1px 4px;margin-left:5px}
+#saveinfo{color:#62e5c0;font-size:13px}#saveinfo.error{color:#ffb074}
+#undo{background:transparent}#prompt{position:absolute;left:50%;top:8px;transform:translateX(-50%);padding:5px 10px;background:#0e151bee;border-radius:6px;pointer-events:none}
+[hidden]{display:none!important}input[type=checkbox]{accent-color:#62e5c0}#multirow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:860px){.layout{grid-template-columns:1fr}#choices{grid-template-columns:repeat(4,1fr)}main{padding:12px}aside{padding:12px}progress{display:none}}
+@media(min-width:861px) and (max-height:810px){main{max-width:1150px;padding-top:8px}.actions{margin:8px 0}header{margin-bottom:6px}}
+</style>
+<main>
+<header><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4 16v4M11 10v16M18 4v28M25 12v12M32 16v4"/></svg><h1>Bark Picker</h1>
+<span class="spacer"></span><span id="saveinfo">Connecting…</span><span id="counter"></span><progress id="progress" value="0"></progress>
+<button id="undo" disabled>Undo <kbd>Z</kbd></button><a href="export" download="bark_labels.json">Export JSON</a></header>
+<div class="layout">
+<section>
+<div class="row"><span id="clipname">Loading clips…</span><span class="spacer"></span><span id="phase">Target bark</span></div>
+<div class="stage">
+<video id="video" playsinline loop preload="auto"></video><canvas id="overlay" width="1280" height="720"></canvas>
+<div id="prompt" hidden></div><div id="gate"><span>Loading clip…</span><button id="start" class="primary" hidden>▶ Play with sound</button></div>
+</div>
+<div id="timeline"><div id="rail"></div><div id="target"></div><input id="seek" aria-label="Video frame" type="range" min="0" max="30" value="0"></div>
+<div class="tools"><button id="play">Play</button><button id="replay">↻ Replay</button><button id="peak">Peak frame</button>
+<select id="speed" aria-label="Speed"><option value="1">1×</option><option value=".75">0.75×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+<label><input id="boxes" type="checkbox" checked> Boxes</label><span class="spacer"></span><small id="frame"></small></div>
+<div class="actions"><button id="offscreen">Offscreen <kbd>O</kbd></button><button id="no_bark">No bark <kbd>N</kbd></button><button id="unboxed" title="The barking dog is visible but has no box">No box <kbd>B</kbd></button><button id="unresolved">Unsure <kbd>?</kbd></button><button id="skip">Skip <kbd>S</kbd></button></div>
+<small>Listen for the bark in the gold interval. Space pauses. ← and → step one frame. Skip returns later.</small>
+</section>
+<aside>
+<div><h2>Which dog barked?</h2><div id="note">Click a dog or its photo to save and continue.</div></div>
+<div id="choices"></div>
+<div class="spacer"></div>
+<div id="multirow"><button id="join" title="One dog split into two numbers? Join them first.">Same dog <kbd>D</kbd></button><button id="multi">Multiple dogs <kbd>M</kbd></button></div>
+<label id="extra" hidden><input id="outside" type="checkbox"> Also an offscreen bark</label>
+<button id="confirm" class="primary" hidden>Save and next ↵</button>
+<small>Photos show the peak frame. Number keys 1–9 also select a dog. One dog split into two numbers: Shift-click or right-click both parts (or press D), then pick the dog.</small>
+</aside></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), video=$('video'),ctx=$('overlay').getContext('2d');
+let queue=[],labels=new Map(),rev=0,e=null,ready=false,busy=false,multi=false,selection=new Set(),hot='',keys=[],frame=0,serial=0,guard=0;
+let nextBlob=null,blobURL='',pending=null,groups=[],anchor='',joining=false;
+const def='Click a dog or its photo to save and continue.';
+function note(s=def,warn=false){$('note').textContent=s;$('note').classList.toggle('alert',warn)}
+function status(s,error=false){$('saveinfo').textContent=s;$('saveinfo').classList.toggle('error',error)}
+async function api(path,opts){
+ const r=await fetch(path,opts);
+ if(!r.ok){let msg;try{msg=(await r.json()).error}catch{}throw Error(msg||'Reload the page to reconnect.')}
+ return path.startsWith('clip/')?r.blob():r.json()
+}
+function stats(s){
+ rev=s.rev;labels=new Map(s.edits.map(x=>[x.id,x]));$('progress').max=queue.length;$('progress').value=labels.size;
+ $('counter').textContent=labels.size+' / '+queue.length;$('undo').disabled=!labels.size;
+ status(labels.size?'Saved locally':'Autosave on')
+}
+function prep(uid){return Promise.all([api('event/'+uid),api('clip/'+uid)])}
+function gate(text,click=false){
+ $('gate').hidden=!text&&!click;$('gate').firstElementChild.textContent=text||'';
+ $('gate').firstElementChild.hidden=!text;$('start').hidden=!click
+}
+async function run(){
+ gate('');
+ try{await video.play()}catch(err){if(err.name==='NotAllowedError')gate('',true);else if(err.name!=='AbortError')gate('Playback failed. Reload the page.')}
+}
+function changeMulti(on){
+ multi=on;selection.clear();$('multi').innerHTML=on?'Cancel selection <kbd>M</kbd>':'Multiple dogs <kbd>M</kbd>';
+ $('extra').hidden=$('confirm').hidden=!on;$('outside').checked=false;
+ note(on?'Pick all callers, then save.':def);highlight()
+}
+function groupOf(k){return groups.find(g=>g.includes(k))||[k]}
+function tag(k){return groupOf(k).map(x=>keys.indexOf(x)+1).sort((a,b)=>a-b).join('+')}
+function setJoin(on){
+ joining=on;if(!on)anchor='';$('join').classList.toggle('on',on);
+ if(on)note('Click the two parts of the same dog.');highlight()
+}
+function join(k){
+ if(!anchor){anchor=k;joining=true;$('join').classList.add('on');note('Now click the other part of dog '+tag(k)+'.');highlight();return}
+ const a=anchor;anchor='';
+ if(a===k){setJoin(false);note(def);return}
+ if(groupOf(a).includes(k)){groups=groups.filter(g=>!g.includes(k));note('Unjoined. Pick the dog that barked.')}
+ else{
+  const was=selection.has(a)||selection.has(k),g=[...new Set([...groupOf(a),...groupOf(k)])];
+  groups=groups.filter(x=>!x.some(y=>g.includes(y)));groups.push(g);
+  if(was)for(const x of g)selection.add(x);
+  note('Joined as one dog ('+tag(k)+'). Now pick the dog that barked.')
+ }
+ joining=false;$('join').classList.remove('on');highlight()
+}
+function highlight(){
+ for(const b of $('choices').children){
+  const k=b.dataset.key;b.classList.toggle('selected',selection.has(k));b.classList.toggle('hot',k===hot);
+  b.classList.toggle('linked',groupOf(k).length>1);b.classList.toggle('anchor',k===anchor);b.querySelector('span').textContent=tag(k)
+ }
+ $('confirm').disabled=!selection.size;draw(frame)
+}
+function draw(n){
+ ctx.clearRect(0,0,1280,720);if(!e||!ready)return;
+ frame=n;$('seek').value=n;$('frame').textContent=(n+1)+' / 31';
+ const active=n>=e.first&&n<=e.last;
+ $('phase').textContent=active?'● Target bark':'Target bark';$('phase').classList.toggle('active',active);
+ for(const [i,k] of keys.entries()){
+  const b=e.boxes[n][k],sel=selection.has(k)||groupOf(hot).includes(k),linked=groupOf(k).length>1||anchor===k;
+  if(!b||(!$('boxes').checked&&!sel))continue;
+  let [x,y,u,v]=b.map(a=>a*2);
+  const color=sel?'#60ffd3':linked?'#c79bff':'#ffffff',label=tag(k);
+  if(sel){ctx.fillStyle='#35ffbd22';ctx.fillRect(x,y,u-x,v-y)}
+  for(const [c,width] of [['#051519a8',sel?8:5],[color,sel?5:2]]){
+   ctx.strokeStyle=c;ctx.lineWidth=width;ctx.strokeRect(x+2,y+2,u-x-4,v-y-4)
+  }
+  const top=Math.max(0,y-34),wide=Math.max(42,label.length*15+12);ctx.fillStyle=sel?color:'#08171fe6';ctx.fillRect(x,top,wide,34);
+  ctx.font='bold 25px Segoe UI';ctx.fillStyle=sel?'#0d2023':color;ctx.fillText(label,x+7,top+26)
+ }
+}
+function photos(){
+ $('choices').replaceChildren();
+ for(const [i,k] of keys.entries()){
+  const b=document.createElement('button'),c=document.createElement('canvas'),tag=document.createElement('span');
+  b.className='dog';b.dataset.key=k;tag.textContent=i+1;b.ariaLabel='Dog '+(i+1);
+  const [x,y,u,v]=e.boxes[15][k];c.width=256;c.height=188;
+  const s=Math.max(70,u-x,(v-y)*256/188)*1.12,h=s*188/256;
+  c.getContext('2d').drawImage(video,(x+u-s)/2,(y+v-h)/2,s,h,0,0,256,188);
+  b.append(c,tag);b.onclick=ev=>pick(k,ev.shiftKey);b.oncontextmenu=ev=>{ev.preventDefault();pick(k,true)};
+  b.onmouseenter=()=>{hot=k;highlight()};b.onmouseleave=()=>{hot='';highlight()};
+  $('choices').append(b)
+ }
+}
+function onFrame(_,meta){
+ if(ready)draw(Math.max(0,Math.min(30,Math.floor(meta.mediaTime*25+.001))));
+ video.requestVideoFrameCallback(onFrame)
+}
+if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(onFrame);
+else video.ontimeupdate=()=>draw(Math.min(30,Math.floor(video.currentTime*25)));
+function loadVideo(blob){
+ return new Promise((resolve,reject)=>{
+  if(blobURL)URL.revokeObjectURL(blobURL);
+  video.onerror=()=>reject(Error('Clip could not be decoded.'));
+  video.onloadedmetadata=()=>{video.currentTime=.605};
+  video.onseeked=()=>{video.onseeked=null;video.onloadedmetadata=null;photos();resolve()};
+  blobURL=URL.createObjectURL(blob);video.src=blobURL;video.load()
+ })
+}
+async function openClip(uid){
+ const id=++serial;busy=true;ready=false;video.pause();hot='';$('choices').replaceChildren();$('prompt').hidden=true;
+ ctx.clearRect(0,0,1280,720);gate('Loading clip…');groups=[];anchor='';joining=false;$('join').classList.remove('on');changeMulti(false);
+ if(!uid){e=null;busy=false;gate('All clips reviewed. Your labels are saved.');$('clipname').textContent='Complete';return}
+ try{
+  const [item,blob]=await(nextBlob?.uid===uid?nextBlob.data:prep(uid));
+  if(id!==serial)return;e=item;
+  keys=Object.keys(e.boxes[15]).sort((a,b)=>e.boxes[15][a][0]-e.boxes[15][b][0]);
+  $('clipname').textContent='VIDEO '+String(e.video).padStart(2,'0')+'   /   '+new Date(e.peak*10).toISOString().slice(11,22)+'   ·   '+keys.length+' dogs';
+  $('target').style.left=e.first/31*100+'%';$('target').style.width=(1+e.last-e.first)/31*100+'%';
+  await loadVideo(blob);if(id!==serial)return;
+  video.playbackRate=+$('speed').value;video.currentTime=0;ready=true;busy=false;guard=performance.now()+350;draw(0);await run();
+  let uid2=queue.find(k=>!labels.has(k)&&k!==uid);
+  nextBlob=uid2?{uid:uid2,data:prep(uid2)}:null;
+  nextBlob?.data.catch(()=>{if(nextBlob?.uid===uid2)nextBlob=null})
+ }catch(err){busy=false;gate('Could not load clip. Reload or reopen Bark Picker.');status(err.message,true)}
+}
+function allowed(){return ready&&!busy&&performance.now()>guard&&$('start').hidden}
+function pick(k,linking=false){
+ if(!allowed()||!keys.includes(k))return;
+ $('prompt').hidden=true;
+ if(linking||joining){join(k);return}
+ if(multi){const on=!selection.has(k);for(const x of groupOf(k))on?selection.add(x):selection.delete(x);highlight();return}
+ save('visible',groupOf(k))
+}
+async function save(outcome,dogs=[]){
+ if(!allowed())return;
+ let first=e.first,last=e.last;
+ const callers=[...new Set(dogs.map(k=>groupOf(k).join()))].map(x=>x.split(','));
+ const ok=n=>callers.every(g=>g.some(k=>e.boxes[n][k]));
+ while(first<15&&!ok(first))first++;
+ while(last>15&&!ok(last))last--;
+ if(e.boxes.slice(first,last+1).some((_,i)=>!ok(first+i))){
+   note('Tracking drops out during the bark. Choose Unsure or another dog.',true);return
+ }
+ if((first!==e.first||last!==e.last)&&!confirm('This dog is only tracked for part of the bark. Save the visible part?'))return;
+ await commit({id:e.id,outcome,dogs,same:groups,first,last})
+}
+async function commit(payload){
+ if(busy)return;busy=true;video.pause();status('Saving…');
+ try{
+  const result=await api('save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,rev})});
+  stats(result);await openClip(result.focus||queue.find(k=>!labels.has(k)))
+ }catch(err){busy=false;status('Not saved',true);note(err.message,true)}
+}
+function hits(ev){
+ const r=$('overlay').getBoundingClientRect(),x=(ev.clientX-r.left)*640/r.width,y=(ev.clientY-r.top)*360/r.height;
+ const matches=[],tags=[];
+ for(const k of keys){
+  const b=e.boxes[frame][k];if(!b)continue;
+  const [a,h,u,v]=b,top=Math.max(0,h-17);
+  if(x>=a&&x<=a+21&&y>=top&&y<=top+17&&$('boxes').checked)tags.push(k);
+  if(x>=a&&x<=u&&y>=h&&y<=v)matches.push(k)
+ }
+ return tags.length?tags:matches
+}
+$('overlay').onmousemove=ev=>{
+ if(!ready)return;
+ const list=hits(ev);hot=list.length===1?list[0]:'';
+ $('overlay').style.cursor=list.length?'pointer':'default';highlight()
+};
+$('overlay').onmouseleave=()=>{hot='';highlight()};
+$('overlay').oncontextmenu=ev=>{ev.preventDefault();if(!allowed())return;const list=hits(ev);if(list.length===1)pick(list[0],true)};
+$('overlay').onclick=ev=>{
+ if(!allowed())return;
+ const list=hits(ev);
+ if(list.length===1)pick(list[0],ev.shiftKey);
+ else if(list.length){
+  video.pause();$('prompt').textContent='Overlapping dogs · choose photo '+list.map(k=>keys.indexOf(k)+1).join(' or ');$('prompt').hidden=false
+ }else toggle()
+};
+function toggle(){if(ready){if(video.paused)run();else video.pause()}}
+function seek(n){
+ if(!ready)return;
+ video.pause();n=Math.max(0,Math.min(30,n));video.currentTime=(n+.1)/25;draw(n)
+}
+$('start').onclick=run;$('play').onclick=toggle;
+video.onplay=()=>$('play').textContent='Pause';video.onpause=()=>$('play').textContent='Play';
+$('replay').onclick=()=>{if(ready){video.currentTime=0;run()}};
+$('peak').onclick=()=>seek(15);$('seek').oninput=()=>seek(+$('seek').value);
+$('speed').onchange=()=>video.playbackRate=+$('speed').value;
+$('boxes').onchange=()=>draw(frame);
+$('multi').onclick=()=>{if(ready&&!busy)changeMulti(!multi)};
+$('join').onclick=()=>{if(allowed())setJoin(!joining)};
+$('confirm').onclick=()=>{if(selection.size)save($('outside').checked?'mixed':'visible',[...selection])};
+$('undo').onclick=()=>{if(labels.size&&!busy)commit({action:'undo'})};
+$('skip').onclick=()=>{
+ if(!allowed())return;
+ queue=queue.filter(k=>k!==e.id);queue.push(e.id);
+ openClip(queue.find(k=>!labels.has(k)))
+};
+for(const k of ['unresolved','offscreen','unboxed','no_bark'])$(k).onclick=()=>save(k);
+document.onkeydown=ev=>{
+ if(ev.repeat||ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.tagName==='SELECT')return;
+ const key=ev.key.toLowerCase();
+ if(key===' '){ev.preventDefault();toggle()}
+ else if(key==='arrowleft'||key==='arrowright'){ev.preventDefault();seek(frame+(key==='arrowright'?1:-1))}
+ else if(key==='enter'&&multi){ev.preventDefault();$('confirm').click()}
+ else if(/^[1-9]$/.test(key))pick(keys[Number(key)-1]);
+ else {const id={z:'undo',m:'multi',d:'join',b:'unboxed',o:'offscreen',n:'no_bark','?':'unresolved',s:'skip',r:'replay'}[key];if(id){ev.preventDefault();$(id).click()}}
+};
+setInterval(()=>api('ping').catch(()=>status('Disconnected · reopen the app',true)),30000);
+api('state').then(s=>{queue=s.queue;stats(s);openClip(queue.find(k=>!labels.has(k)))}).catch(()=>gate('Could not load progress. Reopen Bark Picker.'));
+</script></html>
