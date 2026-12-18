@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bark review</title>
+<style>
+*{box-sizing:border-box}body{background:#10191c;color:#edf4f2;font:16px/1.45 system-ui;margin:auto;padding:3vw;max-width:1250px}
+header,nav,footer{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:15px 0}h1{font-size:26px;margin:0 auto 0 0}small,p{color:#aec6c7}
+main{display:grid;grid-template-columns: minmax(0,1fr) 295px;gap:24px}button,select,input{font:inherit;background:#203135;color:inherit;border:1px solid #415558;padding:8px 12px;border-radius:7px;cursor:pointer}button:hover,button:focus{border-color:#65e5bd}button.active,#play{background:#75e6c1;color:#122625}aside{overflow:auto;height:70vh}aside button{width:100%;text-align:left;margin-bottom:6px;font-size:14px}#stage{position:relative;aspect-ratio:16/9;background:black;cursor:crosshair;overflow:hidden}video{width:100%;display:block;height:100%;pointer-events:none}
+.dot{position:absolute;width:10%;aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 0 1px #0007;pointer-events:none}
+.dot b{position:absolute;background:var(--ink);color:#112;padding:0 5px;border-radius:10px;left:-10px;top:-5px}
+#seek{width:100%;padding:0;accent-color:#75e6c1}#info{color:#75e6c1}#status{color:#ffdc84}
+@media(max-width:830px){main{display:block}aside{height:40vh}}
+</style>
+<header><h1>Bark review</h1><small id="count"></small><button id="save">Export reviews</button></header>
+<nav><select id="set"><option value="500">All 500 proposals</option><option value="250">First 250</option><option value="plus">Added 250</option><option value="multi">Multiple dogs</option><option value="overlap">Possible overlap</option><option value="unknown">Unresolved</option><option value="all">All 517 events</option></select><select id="src"><option value="">All videos</option></select><span id="info"></span></nav>
+<main><section>
+<div id="stage"><video id="v" playsinline preload="auto"></video></div>
+<input id="seek" type="range" min="-750" max="750" step="1" value="0" aria-label="Milliseconds from bark">
+<nav><button id="prev">←</button><button id="play">Replay</button><button id="peak">At bark</button><button id="slow">1×</button><button id="next">→</button><label><input type="checkbox" id="loop" checked> Loop</label><label><input type="checkbox" id="show" checked> Markers</label></nav>
+<strong id="names"></strong><p id="note"></p>
+<footer><button id="accept">Looks right</button><button id="uncertain">Unsure</button><button id="reject">Not a bark</button><button id="clear">Clear marks</button><button id="reset">Reset event</button></footer>
+<div id="status"></div>
+<p>Click a dog at the bark peak to add a marker. Click near an existing marker to remove it. Mark every dog you hear barking together. Press “Looks right” to accept the current marks. Edits stay in this browser when storage is available. Export before closing.</p>
+<small>Space plays or pauses. Use ← and → to navigate. Markers show approximate positions at the peak and fade outside the target window. These AI proposals need review.</small>
+</section><aside id="list"></aside></main>
+<script src="review.js"></script>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),key='bark-review-v1',colors=['#ffe057','#69efff','#ff98ea','#aaff99']
+let edits={},items=[],index=0,e,playing=false,storage=true
+try{edits=JSON.parse(localStorage.getItem(key)||'{}')}catch{storage=false}
+for(const [k,[name]] of Object.entries(sources)) $('src').add(new Option(name,k))
+function marks(){return edits[e.id]?.markers??e.markers}
+function clock(t){return new Date(t*1000).toISOString().slice(11,23)}
+function render(){
+ document.querySelectorAll('.dot').forEach(el=>el.remove())
+ marks().forEach((m,i)=>{
+ let dot=document.createElement('div');dot.className='dot'
+ dot.style.cssText='--ink:'+colors[i%4]+';left:'+m.x*100+'%;top:'+m.y*100+'%'
+ let b=document.createElement('b');b.textContent=i+1;dot.append(b);$('stage').append(dot)
+ })
+ $('names').textContent=marks().map((m,i)=>(i+1)+' · '+m.description).join('   /   ')||'Source unresolved'
+ $('note').textContent=sources[e.source][0]+' · '+clock(e.peak_s)+' · '+(e.overlap==='possible'?'Possible overlap':'Overlap unknown')+' · '+(e.subset===250?'First 250':e.subset?'Added 250':'Outside sets')
+ $('status').textContent=(edits[e.id]?.decision||'Pending review')+(storage?'':' · Storage unavailable. Export to keep changes.')
+ $('count').textContent=Object.keys(edits).length+' edited / 517'
+ $('info').textContent=(index+1)+' of '+items.length
+ const btn=$('list').children[index]
+ btn.textContent=caption(e)
+ sync()
+}
+function caption(r){return (edits[r.id]?'✓ ':'')+'#'+(rows.indexOf(r)+1)+'   '+clock(r.peak_s)+' · '+(r.markers[0]?.dog_id||'unknown')}
+function select(i){
+ playing=false;v.pause();index=(i+items.length)%items.length;e=items[index]
+ let file='cache/'+e.source+'.mp4'
+ if(v.getAttribute('src')!==file)v.src=file
+ v.currentTime=e.preview_s
+ $('play').textContent='Replay'
+ Array.from($('list').children).forEach((b,j)=>b.classList.toggle('active',j===index))
+ $('list').children[index].scrollIntoView({block:'nearest'})
+ render()
+}
+function filter(){
+ let s=$('set').value,k=$('src').value
+ items=rows.filter(r=>(!k||r.source===k)&&({all:true,500:!!r.subset,250:r.subset===250,plus:r.subset===500,multi:r.multi_dog_scene&&!!r.subset,overlap:r.overlap==='possible',unknown:!r.subset})[s])
+ if(!items.length){$('src').value='';return filter()}
+ $('list').replaceChildren(...items.map((r,i)=>{let b=document.createElement('button');b.textContent=caption(r);b.onclick=()=>select(i);return b}))
+ select(0)
+}
+function sync(){
+ if(!e)return
+ let delta=v.currentTime-e.preview_s
+ $('seek').value=delta*1000
+ document.querySelectorAll('.dot').forEach(d=>d.style.opacity=$('show').checked&&Math.abs(delta)<.14?1:0)
+}
+function frame(){
+ if(playing){
+ if(v.currentTime>=e.preview_s+.75||v.ended){
+ if($('loop').checked){v.currentTime=Math.max(0,e.preview_s-.75);v.play()}else stop()
+ }
+ sync()
+ }
+ requestAnimationFrame(frame)
+}
+function stop(){playing=false;v.pause();$('play').textContent='Replay'}
+function toggle(){
+ if(playing)return stop()
+ v.currentTime=Math.max(0,e.preview_s-.75);playing=true;$('play').textContent='Pause'
+ v.play().catch(()=>{stop();$('status').textContent='Playback failed. Check the local cache folder.'})
+}
+function save(decision,markers){
+ if(decision)edits[e.id]={decision,markers,overlap:markers.length>1?'possible':'unknown'}
+ else delete edits[e.id]
+ try{localStorage.setItem(key,JSON.stringify(edits))}catch{storage=false}
+ render()
+}
+$('set').onchange=$('src').onchange=filter
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1)
+$('play').onclick=toggle;$('peak').onclick=()=>{stop();v.currentTime=e.preview_s}
+$('slow').onclick=()=>{v.playbackRate=v.playbackRate===1?.5:1;$('slow').textContent=v.playbackRate+'×'}
+$('seek').oninput=()=>{stop();v.currentTime=Math.max(0,e.preview_s+Number($('seek').value)/1000)}
+$('show').onchange=sync;v.onseeked=sync
+$('stage').onclick=ev=>{
+ if(playing||Math.abs(v.currentTime-e.preview_s)>.06||!$('show').checked){$('show').checked=true;$('peak').click();sync();return}
+ let rect=$('stage').getBoundingClientRect(),x=(ev.clientX-rect.left)/rect.width,y=(ev.clientY-rect.top)/rect.height
+ let ms=marks().slice(),i=ms.findIndex(m=>Math.hypot(m.x-x,(m.y-y)*9/16)<.044)
+ if(i>=0)ms.splice(i,1)
+ else ms.push({x,y,dog_id:'point-'+Date.now(),description:'Reviewer marker'})
+ save('Edited',ms)
+}
+$('accept').onclick=()=>save(marks().length?'Accepted':'Unsure',marks())
+$('reject').onclick=()=>save('Not a bark',[])
+$('uncertain').onclick=()=>save('Unsure',[])
+$('clear').onclick=()=>save('Edited',[])
+$('reset').onclick=()=>save(null)
+$('save').onclick=()=>{
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({sources,reviews:rows.filter(r=>edits[r.id]).map(r=>({original:r,review:edits[r.id]}))},null,2)],{type:'application/json'}))
+ a.download='bark-reviews.local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+document.onkeydown=ev=>{
+ if(['SELECT','INPUT'].includes(ev.target.tagName))return
+ let action={' ':'play',ArrowLeft:'prev',ArrowRight:'next'}[ev.key]
+ if(action){ev.preventDefault();$(action).click()}
+}
+filter();frame()
+</script></html>

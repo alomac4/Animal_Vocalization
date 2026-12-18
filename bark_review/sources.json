@@ -1,0 +1,32 @@
+{
+  "v1": {
+    "title": "Barking compilation",
+    "sha256": "14da30e98f9e4407e8419ba7644438c0e26e97e8efc588a9ef8e459c9ae8cc15",
+    "preview_offset_s": 0,
+    "sample_rate": 44100
+  },
+  "v2": {
+    "title": "Few dogs - barking only",
+    "sha256": "0ffca08800c419c3bda6037b812a719e413f77989e65a0464c6cc645d09680df",
+    "preview_offset_s": 0,
+    "sample_rate": 44100
+  },
+  "yard": {
+    "title": "Dogs playing outside",
+    "sha256": "ef4d869f0bf8c86493f28f0777a4f6d2d9b3d5890aa98839b43ee22865c89c46",
+    "preview_offset_s": 0,
+    "sample_rate": 44100
+  },
+  "room": {
+    "title": "Dog bark smoke",
+    "sha256": "4859bd4f74df764886868360acdff0da55dad7993fd4d3827d0a00332828b06e",
+    "preview_offset_s": 0,
+    "sample_rate": 44100
+  },
+  "pool": {
+    "title": "Doggy Daycare TV",
+    "sha256": "1e0e600e65c6b2fd8fb506437f4d6fdaf3bb3e9a912c77c27491e8fdaca8fc80",
+    "preview_offset_s": 8950,
+    "sample_rate": 44100
+  }
+}
