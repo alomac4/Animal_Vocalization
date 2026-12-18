@@ -26,8 +26,11 @@ mobile/android/
 mobile/ios/
 mobile/.env
 *.local.json
+/START_HERE.local.md
 backend/.audio-venv/
 backend/.tf-venv/
+backend/.trt-venv/
+backend/assets/tensorrt/
 backend/tools/
 backend/assets/audio/
 backend/*.local.py
