@@ -6,8 +6,11 @@ import threading
 
 
 def bounded_batch_size(frame, requested, budget_bytes=128 * 1024 * 1024):
-    if not 1 <= requested <= 8:
-        raise ValueError("Dog frame batch must be 1–8")
+    if not 1 <= requested <= 16:
+        raise ValueError("Dog frame batch must be 1–16")
+    if requested > 8:
+        # Larger opt-in batches get a larger host budget (still bounded: 512 MiB).
+        budget_bytes = max(budget_bytes, 512 * 1024 * 1024)
     height, width, channels = frame.shape
     # Consumer batch, two queued batches and producer batch can coexist.
     return max(1, min(requested, budget_bytes // max(1, height * width * channels * 4)))

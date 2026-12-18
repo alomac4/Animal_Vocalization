@@ -30,8 +30,12 @@ class FrameBatchTests(unittest.TestCase):
         frame = SimpleNamespace(shape=(4096, 4096, 3))
         self.assertEqual(bounded_batch_size(frame, 8), 1)
         self.assertEqual(bounded_batch_size(SimpleNamespace(shape=(480, 640, 3)), 4), 4)
-        with self.assertRaises(ValueError):
-            bounded_batch_size(frame, 9)
+        # Opt-in batches above 8 use a 512 MiB host budget: 4K frames still cap at 2.
+        self.assertEqual(bounded_batch_size(frame, 16), 2)
+        self.assertEqual(bounded_batch_size(SimpleNamespace(shape=(1080, 1920, 3)), 16), 16)
+        for invalid in (0, 17):
+            with self.assertRaises(ValueError):
+                bounded_batch_size(frame, invalid)
 
     def test_decode_failure_propagates_and_thread_exits(self):
         frame = SimpleNamespace(shape=(100, 100, 3))

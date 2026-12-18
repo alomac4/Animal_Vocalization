@@ -65,6 +65,8 @@ class APITests(unittest.TestCase):
         self.assertTrue(response.json()["half"])
         self.assertEqual(response.json()["crop_upscaler"], "opencv_lanczos4")
         self.assertEqual(response.json()["pipeline"], "dog_boxes_then_breed_crops")
+        self.assertEqual(response.json()["detection_scope"], "full_clip")
+        self.assertIsNone(response.json()["bark_detection_padding_seconds"])
         self.assertEqual(response.json()["tracking"], "confirmed_ocsort_sequential")
         self.assertEqual(response.json()["track_buffer_seconds"], 3)
         self.assertEqual(response.json()["track_min_hits"], 3)

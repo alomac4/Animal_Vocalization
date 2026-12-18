@@ -5,7 +5,7 @@ from unittest.mock import Mock, patch
 
 from backend.super_resolution import output_size, tile_regions
 from backend.tests.test_breed_pipeline import Frame, Model, result
-from backend.worker import infer_dog_regions
+from backend.worker import infer_dog_regions,infer_frame_batch
 
 
 class SuperResolutionTests(unittest.TestCase):
@@ -56,6 +56,19 @@ class SuperResolutionTests(unittest.TestCase):
         self.assertEqual(infer_dog_regions(Frame(), Model([result()]), Model([]), args, [0],
                                           upscaler=upscaler), [])
         upscaler.enhance.assert_not_called()
+
+    def test_breed_mask_retains_dog_box_and_appearance_without_crop_classifier(self):
+        args=SimpleNamespace(device='cuda:0',imgsz=1280,breed_imgsz=960,breed_conf=.25,
+                             breed_batch=4,crop_upscale=4,half=True)
+        dog=Model([result([[10,20,60,80]],[.9],[0])]);breed=Model([])
+        with patch('backend.worker.crop_appearance',return_value=(1.,0.)), \
+                patch('backend.worker.upscale_dog_crop') as upscale:
+            regions=infer_frame_batch([Frame()],dog,breed,args,[0],breed_mask=[False])[0]
+        self.assertEqual(len(regions),1)
+        self.assertIsNone(regions[0]['breed'])
+        self.assertFalse(regions[0]['breed_evaluated'])
+        self.assertEqual(regions[0]['appearance'],(1.,0.))
+        self.assertEqual(breed.calls,[]);upscale.assert_not_called()
 
     def test_crop_batch_upscaling_preserves_order_and_original_tracking_appearance(self):
         args = SimpleNamespace(device="cuda:0", imgsz=1536, breed_imgsz=960,

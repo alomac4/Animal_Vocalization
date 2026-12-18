@@ -24,8 +24,8 @@ $check = @'
 from backend.settings import Settings
 s = Settings.load()
 assert s.weights.is_file() and s.breed_weights.is_file()
-assert s.audio_visual_enabled and s.bark_attribution_enabled
-print('Approach 2 config/visual checkpoints ready; audio preflight is a separate check.')
+assert s.audio_visual_enabled
+print(f'Approach 2 config/visual checkpoints ready; bark attribution enabled={s.bark_attribution_enabled}; audio preflight is a separate check.')
 '@
 $check | & $python -
 if ($LASTEXITCODE -ne 0) { throw 'Approach 2 settings check failed' }

@@ -5,6 +5,7 @@ import asyncio
 import secrets
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from starlette.responses import FileResponse, Response
@@ -13,6 +14,9 @@ from .jobs import CapacityError, JobManager
 from .settings import Settings
 from .distance import DistancePreset
 from .depth_distance import metadata as depth_metadata
+
+
+DESKTOP_UI = Path(__file__).with_name("desktop_ui")
 
 
 class LeasedVideoResponse(FileResponse):
@@ -53,13 +57,40 @@ def create_app(settings: Settings | None = None, renderer=None, audio_visual_pro
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; base-uri 'none'; connect-src 'self'; "
+            "img-src 'self' data:; media-src 'self' blob:; object-src 'none'; "
+            "script-src 'self'; style-src 'self'; frame-ancestors 'none'; form-action 'self'"
+        )
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["X-Frame-Options"] = "DENY"
         return response
+
+    @app.get("/ui", include_in_schema=False)
+    def desktop_ui():
+        """Serve the buildless local client; authentication happens in its API calls."""
+        return FileResponse(DESKTOP_UI / "index.html", media_type="text/html")
+
+    @app.get("/ui/styles.css", include_in_schema=False)
+    def desktop_ui_styles():
+        return FileResponse(DESKTOP_UI / "styles.css", media_type="text/css")
+
+    @app.get("/ui/app.js", include_in_schema=False)
+    def desktop_ui_script():
+        return FileResponse(DESKTOP_UI / "app.js", media_type="text/javascript")
 
     @app.get("/health", dependencies=[Depends(authenticate)])
     def health():
         return {"status": "ok", "model": config.model_label, "device": config.device,
                 "imgsz": config.imgsz,
                 "pipeline": "dog_boxes_then_breed_crops",
+                "detection_scope": config.detection_scope,
+                "audio_visual_enabled": config.audio_visual_enabled,
+                "bark_attribution_enabled": config.bark_attribution_enabled,
+                "distance_enabled": config.distance_enabled,
+                "bark_detection_padding_seconds": (config.bark_detection_padding_seconds
+                                                   if config.detection_scope == "bark_intervals" else None),
                 "tracking": ("confirmed_motion_color_hungarian" if config.tracker_backend == "motion_color"
                              else f"confirmed_{config.tracker_backend}_sequential"),
                 "tracker_backend": config.tracker_backend,
@@ -88,6 +119,7 @@ def create_app(settings: Settings | None = None, renderer=None, audio_visual_pro
                 "breed_enabled": config.breed_weights is not None,
                 "breed_conf": config.breed_conf,
                 "breed_imgsz": config.breed_imgsz, "breed_batch": config.breed_batch,
+                "breed_stride_frames": config.breed_stride_frames,
                 "half": config.half,
                 "crop_upscaler": "realesr-general-x4v3" if config.upscaler_weights else "opencv_lanczos4",
                 "upscaler_weights_available": bool(config.upscaler_weights and config.upscaler_weights.is_file()),

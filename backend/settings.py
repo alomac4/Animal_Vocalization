@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DETECTION_SCOPES = ("full_clip", "bark_intervals")
+VIDEO_ENCODERS = ("libx264", "h264_nvenc")
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,7 @@ class Settings:
     breed_conf: float = 0.25
     breed_imgsz: int = 960
     breed_batch: int = 4
+    breed_stride_frames: int = 1
     dog_batch: int = 1
     upscaler_batch: int = 8
     track_link_seconds: float = 6.0
@@ -54,8 +58,41 @@ class Settings:
     audio_visual_enabled: bool = False
     audio_visual_config: Path | None = None
     audio_visual_python: Path | None = None
+    # "bark_intervals" runs dog detection only around audio bark proposals and
+    # draws boxes only inside them. Opt-in; it requires the audio stage.
+    detection_scope: str = "full_clip"
+    bark_detection_padding_seconds: float = 1.0
+    bark_track_presence_seconds: float = .5
+    # Opt-in speed settings (docs/SPEED_OPTIMIZATIONS.md). Defaults keep the
+    # reviewed cold, x264, every-frame behavior.
+    preload_visual_models: bool = False
+    video_encoder: str = "libx264"
+    detect_stride_frames: int = 1
+    warm_workers: bool = False
+    render_threads: int = 2
 
     def __post_init__(self):
+        if type(self.render_threads) is not int or not 1 <= self.render_threads <= 16:
+            raise ValueError("render_threads must be an integer from 1 to 16")
+        if type(self.preload_visual_models) is not bool or type(self.warm_workers) is not bool:
+            raise ValueError("preload_visual_models and warm_workers must be boolean")
+        if self.video_encoder not in VIDEO_ENCODERS:
+            raise ValueError("video_encoder must be 'libx264' or 'h264_nvenc'")
+        if type(self.detect_stride_frames) is not int or not 1 <= self.detect_stride_frames <= 4:
+            raise ValueError("detect_stride_frames must be an integer from 1 to 4")
+        if self.warm_workers and self.distance_enabled and self.distance_backend == "depth_pro":
+            raise ValueError("Warm workers cannot be combined with Depth Pro distance")
+        if self.detection_scope not in DETECTION_SCOPES:
+            raise ValueError("detection_scope must be 'full_clip' or 'bark_intervals'")
+        if self.detection_scope == "bark_intervals" and self.audio_visual_enabled is not True:
+            raise ValueError("Bark-interval detection requires opt-in audio-visual analysis")
+        padding = self.bark_detection_padding_seconds
+        # The matcher reads +/-0.5 s of visual context around each bark.
+        if type(padding) not in (int, float) or not math.isfinite(padding) or not .5 <= padding <= 5:
+            raise ValueError("Bark detection padding must be 0.5-5 seconds")
+        presence = self.bark_track_presence_seconds
+        if type(presence) not in (int, float) or not math.isfinite(presence) or not 0 <= presence <= 3:
+            raise ValueError("Bark track presence must be 0-3 seconds")
         if type(self.bark_attribution_enabled) is not bool or (self.bark_attribution_enabled and not self.audio_visual_enabled):
             raise ValueError("Bark attribution requires opt-in audio-visual analysis")
         if type(self.audio_visual_enabled) is not bool:
@@ -96,6 +133,7 @@ class Settings:
             raise ValueError("Breed confidence threshold must be greater than zero and at most one")
         breed_imgsz = int(config.get("breed_imgsz", 960))
         breed_batch = int(config.get("breed_batch", 4))
+        breed_stride_frames = int(config.get("breed_stride_frames",1))
         dog_batch = int(config.get("dog_batch", 1))
         upscaler_batch = int(config.get("upscaler_batch", 8))
         track_link_seconds = float(config.get("track_link_seconds", 6))
@@ -121,8 +159,8 @@ class Settings:
         if not (0 <= track_reconnect_seconds <= 30 and 0 <= track_presence_seconds <= 10
                 and 0 <= track_presence_ratio <= .1 and 0 <= track_clip_presence_ratio <= .1):
             raise ValueError("Invalid identity recovery/presence settings")
-        if not 1 <= dog_batch <= 8 or not 1 <= upscaler_batch <= 8:
-            raise ValueError("Dog and upscaler batches must be 1–8")
+        if not 1 <= dog_batch <= 16 or not 1 <= upscaler_batch <= 8:
+            raise ValueError("Dog batch must be 1–16 and upscaler batch 1–8")
         if not 0 <= track_link_seconds <= 10:
             raise ValueError("Track linking window must be 0–10 seconds")
         crop_upscale = float(config.get("crop_upscale", 4.0))
@@ -131,6 +169,8 @@ class Settings:
             raise ValueError("Breed input size must be a multiple of 32 between 32 and 2048")
         if not 1 <= breed_batch <= 8 or not 1 <= crop_upscale <= 4:
             raise ValueError("Breed batch must be 1–8 and crop upscale limit must be 1–4")
+        if not 1<=breed_stride_frames<=60:
+            raise ValueError("Breed stride must be 1–60 frames")
         if not isinstance(half, bool):
             raise ValueError("half must be a boolean")
         dog_conf = float(config.get("dog_conf", .25))
@@ -145,7 +185,19 @@ class Settings:
             raise ValueError("Require 0 < dog_conf <= track_high_conf <= track_new_conf <= 1")
         if track_min_hits != 3 or not 1 <= track_buffer_seconds <= 10:
             raise ValueError("Use three confirmation hits and a 1–10 second track buffer")
-        return cls(bark_attribution_enabled=config.get("bark_attribution_enabled", False),
+        detection_scope = config.get("detection_scope", "full_clip")
+        if not isinstance(detection_scope, str):
+            raise ValueError("detection_scope must be a string")
+        return cls(preload_visual_models=config.get("preload_visual_models", False),
+                   video_encoder=config.get("video_encoder", "libx264"),
+                   detect_stride_frames=config.get("detect_stride_frames", 1),
+                   warm_workers=config.get("warm_workers", False),
+                   render_threads=config.get("render_threads", 2),
+                   bark_attribution_enabled=config.get("bark_attribution_enabled", False),
+                   detection_scope=detection_scope,
+                   # No coercion: __post_init__ rejects booleans/strings explicitly.
+                   bark_detection_padding_seconds=config.get("bark_detection_padding_seconds", 1.0),
+                   bark_track_presence_seconds=config.get("bark_track_presence_seconds", .5),
                    audio_visual_enabled=audio_visual_enabled,
                    audio_visual_config=Path(audio_visual_config) if audio_visual_config is not None else None,
                    audio_visual_python=Path(audio_visual_python) if audio_visual_python is not None else None,
@@ -155,7 +207,8 @@ class Settings:
                     model_label=config.get("model_label", cls.model_label), device=device, imgsz=imgsz,
                     process_timeout_seconds=process_timeout,
                    breed_weights=Path(config["breed_weights"]), breed_conf=breed_conf,
-                   breed_imgsz=breed_imgsz, breed_batch=breed_batch, crop_upscale=crop_upscale, half=half,
+                   breed_imgsz=breed_imgsz, breed_batch=breed_batch,breed_stride_frames=breed_stride_frames,
+                   crop_upscale=crop_upscale, half=half,
                    dog_conf=dog_conf, track_high_conf=track_high_conf, track_new_conf=track_new_conf,
                     track_min_hits=track_min_hits, track_buffer_seconds=track_buffer_seconds,
                     upscaler_weights=Path(config["upscaler_weights"]) if config.get("upscaler_weights") else None,
