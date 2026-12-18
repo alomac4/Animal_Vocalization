@@ -1,0 +1,11 @@
+\begin {table}[H]
+\caption {CL2 Video Upload interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#1 & Connection profile from CL1 Connection Settings. In-app state, persisted with Expo SecureStore. & \pbox{3cm}{HTTPS base URL \\ Bearer token} & \pbox{3cm}{N/A} \\ \hline
+    \#2 & Video upload request to SI1 Secure Tunnel. HTTPS through Tailscale Serve (port 8444), raw binary body. & \pbox{3cm}{HTTP 202 job record (id, status) \\ HTTP 4xx error (413, 415, 429)} & \pbox{3cm}{POST /\allowbreak{}jobs \\ Raw video bytes (MP4, MOV, WebM) \\ Bearer token} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

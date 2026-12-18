@@ -1,0 +1,32 @@
+BARK! uses a client-server architecture with five layers (Figure \ref{fig:layers}). The Client Layer runs on the phone (or in a browser on the PC). The other four layers run on the owner's Windows PC. Each layer talks to the next only through a defined interface: HTTPS REST between the Client and Service Interface Layers; in-process Python calls between the Service Interface and Job Management Layers; and operating-system subprocess boundaries plus files in a per-job directory between Job Management and the two analysis layers. The Visual Analysis and Audio Analysis Layers are peers. They never call each other directly; they exchange only two private files (the detection gate and the observation sidecar) that the Job Management Layer places in the job directory.
+
+\begin{figure}[h!]
+	\centering
+ 	\includegraphics[width=\textwidth]{images/layers.pdf}
+ \caption{BARK! architectural layers}
+ \label{fig:layers}
+\end{figure}
+
+\subsection{Client Layer Description}
+The Client Layer is the only layer people use. Its main member is the BARK! Android app, built with React Native, Expo and TypeScript for ARM64 devices running Android 7.0 or later. A small buildless web page served by the PC at \texttt{/ui} provides the same functions in a local browser. The layer stores the server URL and token, lets the user pick and upload a video, polls job progress, and shows the results: the rendered video, dog and breed statistics, bark timestamps, and download/share of exports. It holds no models and makes no analysis decisions; it shows the server's results and uncertainty notes as delivered. Its only interface to the rest of the system is the authenticated REST API.
+
+\subsection{Service Interface Layer Description}
+The Service Interface Layer is the single entry point to the PC. Tailscale Serve terminates HTTPS on port 8444 of the tailnet and forwards requests to a FastAPI application served by Uvicorn on \texttt{127.0.0.1:8002} (one worker, no reload). The layer checks the bearer token on every API call, adds security headers, validates uploads (content type, size and a 600-second upload timeout), maps HTTP requests to job operations, and streams result files. The REST endpoints are: \texttt{GET /health}, \texttt{POST /jobs}, \texttt{GET /jobs/\{id\}}, \texttt{GET /jobs/\{id\}/video}, \texttt{GET /jobs/\{id\}/bark-playback}, \texttt{GET /jobs/\{id\}/audio-visual/\{jsonl|csv\}} and \texttt{DELETE /jobs/\{id\}}. The last three result endpoints exist only when audio-visual analysis is enabled.
+
+\subsection{Job Management Layer Description}
+The Job Management Layer owns the life of every job. It loads the private configuration, reserves capacity (two jobs), queues work onto a single processing worker, and moves each job through the states queued, validating, detecting, rendering, and then ready or failed. It launches the analysis workers in their own interpreters, collects their progress, enforces the 1,200-second stage timeout, honors cancellation, and deletes intermediate files. Finished results are kept for 1,800 seconds and are then removed. This is the only layer that knows about both analysis layers, so it also decides their order. In the default \texttt{full\_clip} scope the visual pass runs first and the audio pass second. In the \texttt{bark\_intervals} scope, audio bark proposals run first, a detection gate is built from them, the visual pass runs only inside the gated ranges, and optional matching runs last.
+
+\subsection{Visual Analysis Layer Description}
+The Visual Analysis Layer runs as one GPU subprocess using PyTorch, Ultralytics YOLO and OpenCV. It decodes the video, detects dogs with a fine-tuned detector, estimates breed on each dog crop, tracks dogs with OC-SORT \cite{Cao2023} plus conservative re-linking, takes a clip-level breed vote per dog, and renders an H.264 MP4 with the boxes and IDs drawn into the frames. It also writes a private observation sidecar that the audio matcher uses. Its interface is the subprocess command line (inputs), JSON progress lines on standard output, and files in the job directory (outputs).
+
+\subsection{Audio Analysis Layer Description}
+The Audio Analysis Layer runs on the CPU in a separate Python environment, with an extra TensorFlow Lite child process for dog face landmarks. It reads the audio and its exact timestamps with FFprobe/FFmpeg, scores bark events with a frozen PANNs Cnn6 model \cite{Kong2020} trained on AudioSet \cite{Gemmeke2017}, turns bark proposals into a detection gate, measures mouth motion of visible dogs with DogFLW landmarks \cite{Martvel2025}, computes acoustic signatures with a DogSpeak-trained CNN \cite{Lekhak2025}, decides attributions through fixed evidence gates, and publishes validated exports. The layer is experimental and runs only when \texttt{audio\_visual\_enabled} is set; attribution also needs \texttt{bark\_attribution\_enabled}. Its result returns to the Job Management Layer as one size-limited JSON file.
+
+\subsection{Conventions}
+\begin{itemize}
+	\item Layers use the prefixes CL (Client), SI (Service Interface), JM (Job Management), VA (Visual Analysis) and AA (Audio Analysis). Subsystems are numbered within their layer, for example VA2.
+	\item Data flows are numbered \#1 to \#36 across the whole system. The same number is used in the data flow catalog and in every subsystem interface table. A flow is named in the direction of its main data; $\leftrightarrow$ marks a two-way exchange. Data returned on the same flow (for example an HTTP response) is listed as ``Return''.
+	\item Interface types are: HTTPS REST/JSON; in-process Python calls; subprocess boundaries (command-line arguments in, JSON lines or a size-limited JSON file out); files in the job directory with names chosen by the server, never by the upload; and in-memory arrays inside one worker.
+	\item Times are seconds on the source video's presentation clock, and frame numbers are original decoded frame indices.
+	\item Results use the words ``candidate'', ``suggested'', ``unknown'' and ``abstained''. A suggested barking dog is never described as identified.
+\end{itemize}

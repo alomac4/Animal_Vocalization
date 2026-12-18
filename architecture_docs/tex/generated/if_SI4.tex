@@ -1,0 +1,11 @@
+\begin {table}[H]
+\caption {SI4 Upload Intake interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#8 & Upload stream from SI3 REST API Router. ASGI request stream. & \pbox{3cm}{Request body chunks \\ Content-Type and Content-Length} & \pbox{3cm}{Job record or HTTP error} \\ \hline
+    \#9 & Reserved job submission to JM2 Job Manager. In-process call (JobManager.submit). & \pbox{3cm}{N/A} & \pbox{3cm}{Job ID \\ input.video file \\ Source SHA-256 digest} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

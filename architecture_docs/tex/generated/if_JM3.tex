@@ -1,0 +1,15 @@
+\begin {table}[H]
+\caption {JM3 Worker Supervisor interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#13 & Processing request from JM2 Job Manager. Thread-pool executor with one processing worker. & \pbox{3cm}{Job directory \\ Phase (gate, render, match) \\ Cancel event} & \pbox{3cm}{N/A} \\ \hline
+    \#14 & Audio worker launch to AA1 Audio \& Clock Extractor. Isolated CPU subprocess. & \pbox{3cm}{N/A} & \pbox{3cm}{Source video path \\ Audio configuration path \\ Matching flag} \\ \hline
+    \#15 & Bark analysis result from AA7 Result Publisher. Size-limited JSON result file (IPC). & \pbox{3cm}{Bounded result JSON \\ Bark status and intervals \\ Matches and abstentions} & \pbox{3cm}{N/A} \\ \hline
+    \#16 & Visual worker launch to VA1 Frame Decoder. CUDA subprocess command-line arguments. & \pbox{3cm}{N/A} & \pbox{3cm}{Source video path \\ Detector and breed weights \\ Detection gate file \\ Tracking parameters} \\ \hline
+    \#17 & Visual progress records from VA5 Video Renderer. JSON lines on worker stdout. & \pbox{3cm}{Stage and progress \\ Detection and track counts \\ Dog statistics \\ Performance timings} & \pbox{3cm}{N/A} \\ \hline
+    \#18 & Status update to JM2 Job Manager. JobManager.update under the lock. & \pbox{3cm}{N/A} & \pbox{3cm}{Status and progress \\ Error text \\ Audio-visual summary} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

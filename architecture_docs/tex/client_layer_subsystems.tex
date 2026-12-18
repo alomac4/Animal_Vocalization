@@ -1,0 +1,85 @@
+The Client Layer is the user-facing part of BARK!. The Android app (CL1--CL4) is the main client; the Desktop Web UI (CL5) is a local alternative on the PC. Trade-off: all models run on the PC instead of the phone. This keeps the APK small, needs no on-device GPU and keeps model weights off the phone, but it means the app works only while the PC server is running and reachable on the tailnet.
+
+\subsection{CL1 Connection Settings}
+Lets the user enter the server's HTTPS address and the bearer token, checks the connection, and stores both values for the other client subsystems.
+
+\subsubsection{Assumptions}
+The user copies the HTTPS URL printed by Tailscale Serve (port 8444) and the token from the PC's private start guide. The phone is signed in to the same tailnet. Plain HTTP and localhost addresses are not accepted.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Normalize the entered URL and reject non-HTTPS addresses.
+	\item Store the URL and token in Expo SecureStore, isolated by the app's package ID.
+	\item Check the connection with an authenticated \texttt{GET /health} call.
+	\item Provide the connection profile to CL2, CL3 and CL4.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_CL1.tex}
+
+\subsection{CL2 Video Upload}
+Lets the user pick one video from the system file picker, preview it, and upload it to the server.
+
+\subsubsection{Assumptions}
+The video already exists on the phone. The app does not record video or audio. The server rejects files over 250 MiB or longer than 300 seconds.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Open the Expo document picker for a single video file.
+	\item Send the file as a raw binary body to \texttt{POST /jobs} with the bearer token.
+	\item Show clear messages for HTTP 413 (too large), 415 (wrong type), 429 (server busy) and 408 (upload timeout).
+	\item Pass the returned job ID to CL3.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_CL2.tex}
+
+\subsection{CL3 Job Monitor}
+Polls the job status, shows the current stage and progress, and lets the user cancel.
+
+\subsubsection{Assumptions}
+Job records live only in server memory. A server restart loses them, and the monitor then reports the job as expired.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Poll \texttt{GET /jobs/\{id\}} and translate the status into a stage label (uploading, finding dogs, preparing the MP4).
+	\item Send \texttt{DELETE /jobs/\{id\}} when the user cancels; the call is safe to retry.
+	\item Hand the completed job payload to CL4 when the status is ready, or show the error when it failed.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_CL3.tex}
+
+\subsection{CL4 Results Viewer}
+Shows the finished results: the rendered video, dog and breed statistics, bark timestamps, and export downloads.
+
+\subsubsection{Assumptions}
+Results are temporary and must be downloaded before the server deletes them (30 minutes after the job finishes). Bark times and suggested dogs are experimental.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Download and play the rendered MP4 with \texttt{expo-video}.
+	\item List dog IDs with their consensus breed, or ``unknown''.
+	\item List bark intervals as \texttt{m:ss.mmm} timestamps; tapping one seeks the video (using the bark playback file when available).
+	\item Show suggested barking dogs and their match method only when the server supplies them, together with the uncertainty notes.
+	\item Download JSONL/CSV exports and share files with \texttt{expo-sharing}.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_CL4.tex}
+
+\subsection{CL5 Desktop Web UI}
+A buildless HTML, CSS and JavaScript page served by the server at \texttt{/ui}. It offers upload, progress, playback, bark timestamps with click-to-seek, and timing figures in a browser on the PC.
+
+\subsubsection{Assumptions}
+It is used only on the PC itself (\texttt{127.0.0.1:8002}) and is never published to the internet. The token is typed in for each session.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Keep the token in session memory only, never in URLs, source or logs.
+	\item Call the same authenticated REST endpoints as the phone and play the result from a blob URL.
+	\item Keep visible candidate dogs separate from suggested barking dogs, and show unknown and abstained states explicitly.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_CL5.tex}

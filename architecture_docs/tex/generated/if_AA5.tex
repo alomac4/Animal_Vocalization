@@ -1,0 +1,11 @@
+\begin {table}[H]
+\caption {AA5 Acoustic Signature interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#30 & Bark audio segments from AA1 Audio \& Clock Extractor. NumPy arrays. & \pbox{3cm}{Two-second 16 kHz segments \\ Event sample bounds} & \pbox{3cm}{N/A} \\ \hline
+    \#32 & Acoustic signature to AA6 Bark Attribution. Normalized feature vectors. & \pbox{3cm}{N/A} & \pbox{3cm}{256-dimensional signature \\ Five-breed acoustic scores} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

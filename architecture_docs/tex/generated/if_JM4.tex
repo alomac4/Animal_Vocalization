@@ -1,0 +1,13 @@
+\begin {table}[H]
+\caption {JM4 Job Storage \& Retention interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#11 & Leased result file to SI3 REST API Router. Leased file response with reader counting. & \pbox{3cm}{N/A} & \pbox{3cm}{result.mp4 \\ bark-playback.mp4 \\ JSONL or CSV export \\ Reader lease release} \\ \hline
+    \#19 & Job directory lifecycle between this subsystem and JM2 Job Manager. File-system operations on the job directory. & \pbox{3cm}{Create, expire or delete job \\ Retained file list} & \pbox{3cm}{Reader count \\ Removal result} \\ \hline
+    \#24 & Rendered outputs from VA5 Video Renderer. Files written to the job directory. & \pbox{3cm}{result.mp4 (H.264 with source audio) \\ Private observation sidecar} & \pbox{3cm}{N/A} \\ \hline
+    \#35 & Approved exports from AA7 Result Publisher. Approved files in the job directory. & \pbox{3cm}{Events JSONL \\ Events CSV \\ bark-playback.mp4} & \pbox{3cm}{N/A} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

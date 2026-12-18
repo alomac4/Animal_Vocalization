@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {AA4 Mouth-Motion Analyzer interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#28 & Observation sidecar from VA4 Tracker \& ID Consensus. Private sidecar bound to the source hash. & \pbox{3cm}{Raw tracklets and boxes \\ Final display IDs \\ Original frame indices \\ Visual breed per dog} & \pbox{3cm}{N/A} \\ \hline
+    \#29 & Audio energy envelope from AA1 Audio \& Clock Extractor. NumPy arrays. & \pbox{3cm}{Source-clock RMS envelope \\ Original PCM samples} & \pbox{3cm}{N/A} \\ \hline
+    \#31 & Mouth-motion evidence to AA6 Bark Attribution. Per-event evidence records. & \pbox{3cm}{N/A} & \pbox{3cm}{Mouth score per candidate dog \\ Control margins \\ Coverage and pair count} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

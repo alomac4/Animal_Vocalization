@@ -1,0 +1,13 @@
+\begin {table}[H]
+\caption {AA7 Result Publisher interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#15 & Bark analysis result to JM3 Worker Supervisor. Size-limited JSON result file (IPC). & \pbox{3cm}{N/A} & \pbox{3cm}{Bounded result JSON \\ Bark status and intervals \\ Matches and abstentions} \\ \hline
+    \#33 & Attribution decisions from AA6 Bark Attribution. Per-event decision records. & \pbox{3cm}{Suggested dog ID or unknown \\ Match method \\ Abstention reason} & \pbox{3cm}{N/A} \\ \hline
+    \#34 & Bark events from AA2 Bark Event Detector. Validated event list. & \pbox{3cm}{Category events \\ Bark intervals and scores} & \pbox{3cm}{N/A} \\ \hline
+    \#35 & Approved exports to JM4 Job Storage \& Retention. Approved files in the job directory. & \pbox{3cm}{N/A} & \pbox{3cm}{Events JSONL \\ Events CSV \\ bark-playback.mp4} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

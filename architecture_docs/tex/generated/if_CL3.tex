@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {CL3 Job Monitor interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#1 & Connection profile from CL1 Connection Settings. In-app state, persisted with Expo SecureStore. & \pbox{3cm}{HTTPS base URL \\ Bearer token} & \pbox{3cm}{N/A} \\ \hline
+    \#3 & Status poll and cancel to SI1 Secure Tunnel. HTTPS JSON polling; idempotent DELETE. & \pbox{3cm}{Job status JSON (status, progress, counts)} & \pbox{3cm}{GET /\allowbreak{}jobs/\allowbreak{}\{id\} \\ DELETE /\allowbreak{}jobs/\allowbreak{}\{id\}} \\ \hline
+    \#36 & Completed job to CL4 Results Viewer. React component state. & \pbox{3cm}{N/A} & \pbox{3cm}{Ready job payload \\ Dog statistics \\ Bark summary} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

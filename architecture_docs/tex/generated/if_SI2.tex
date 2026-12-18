@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {SI2 Auth \& Security interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#5 & Local browser requests from CL5 Desktop Web UI. HTTP on 127.0.0.1:8002 (same PC only). & \pbox{3cm}{GET /\allowbreak{}ui, /\allowbreak{}ui/\allowbreak{}app.js, /\allowbreak{}ui/\allowbreak{}styles.css \\ Same REST calls as the phone} & \pbox{3cm}{UI HTML, CSS and JavaScript \\ API responses} \\ \hline
+    \#6 & Proxied HTTP request from SI1 Secure Tunnel. Tailscale Serve reverse proxy. & \pbox{3cm}{HTTP request forwarded to 127.0.0.1:8002} & \pbox{3cm}{HTTP response} \\ \hline
+    \#7 & Authenticated request to SI3 REST API Router. FastAPI dependency and middleware. & \pbox{3cm}{Response with security headers} & \pbox{3cm}{Request with verified bearer token} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

@@ -1,0 +1,13 @@
+\begin {table}[H]
+\caption {SI1 Secure Tunnel interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#2 & Video upload request from CL2 Video Upload. HTTPS through Tailscale Serve (port 8444), raw binary body. & \pbox{3cm}{POST /\allowbreak{}jobs \\ Raw video bytes (MP4, MOV, WebM) \\ Bearer token} & \pbox{3cm}{HTTP 202 job record (id, status) \\ HTTP 4xx error (413, 415, 429)} \\ \hline
+    \#3 & Status poll and cancel from CL3 Job Monitor. HTTPS JSON polling; idempotent DELETE. & \pbox{3cm}{GET /\allowbreak{}jobs/\allowbreak{}\{id\} \\ DELETE /\allowbreak{}jobs/\allowbreak{}\{id\}} & \pbox{3cm}{Job status JSON (status, progress, counts)} \\ \hline
+    \#4 & Result download from CL4 Results Viewer. HTTPS streamed file responses. & \pbox{3cm}{GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}video \\ GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}bark-playback \\ GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}audio-visual/\allowbreak{}\{format\}} & \pbox{3cm}{Rendered MP4 stream \\ Bark playback MP4 \\ JSONL or CSV events} \\ \hline
+    \#6 & Proxied HTTP request to SI2 Auth \& Security. Tailscale Serve reverse proxy. & \pbox{3cm}{HTTP response} & \pbox{3cm}{HTTP request forwarded to 127.0.0.1:8002} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

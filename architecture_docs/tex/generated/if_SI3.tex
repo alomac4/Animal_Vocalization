@@ -1,0 +1,13 @@
+\begin {table}[H]
+\caption {SI3 REST API Router interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#7 & Authenticated request from SI2 Auth \& Security. FastAPI dependency and middleware. & \pbox{3cm}{Request with verified bearer token} & \pbox{3cm}{Response with security headers} \\ \hline
+    \#8 & Upload stream to SI4 Upload Intake. ASGI request stream. & \pbox{3cm}{Job record or HTTP error} & \pbox{3cm}{Request body chunks \\ Content-Type and Content-Length} \\ \hline
+    \#10 & Job query and control between this subsystem and JM2 Job Manager. In-process call under the manager lock. & \pbox{3cm}{Job payload \\ Ready, failed or expired state} & \pbox{3cm}{Job ID lookup \\ Delete request} \\ \hline
+    \#11 & Leased result file from JM4 Job Storage \& Retention. Leased file response with reader counting. & \pbox{3cm}{result.mp4 \\ bark-playback.mp4 \\ JSONL or CSV export \\ Reader lease release} & \pbox{3cm}{N/A} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

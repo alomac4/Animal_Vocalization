@@ -1,0 +1,11 @@
+\begin {table}[H]
+\caption {AA3 Detection Gate Builder interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#26 & Bark proposals from AA2 Bark Event Detector. Validated event list. & \pbox{3cm}{Bark intervals (start, end) \\ Window scores} & \pbox{3cm}{N/A} \\ \hline
+    \#27 & Detection gate to VA1 Frame Decoder. Private gate JSON in the job directory. & \pbox{3cm}{N/A} & \pbox{3cm}{Padded analysis ranges \\ Unpadded draw ranges \\ Source SHA-256 and frame count} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

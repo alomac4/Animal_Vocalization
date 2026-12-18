@@ -1,0 +1,70 @@
+The Job Management Layer runs inside the FastAPI server process and coordinates the analysis workers. Trade-off: each machine-learning runtime runs in its own interpreter and subprocess (CUDA visual, CPU audio, TensorFlow Lite landmarks) instead of one shared environment. This avoids dependency conflicts between PyTorch, TensorFlow and NumPy versions and lets a crashed or timed-out worker be killed without stopping the API, at the cost of process start-up time and file-based data exchange. Only one job is processed at a time because the visual models share one GPU.
+
+\subsection{JM1 Configuration}
+Loads and validates the server settings from a private JSON file chosen at start-up.
+
+\subsubsection{Assumptions}
+The private configuration files are Git-ignored and are not overwritten by setup scripts. The PowerShell launcher selects the file and refuses to start if port 8002 is already in use.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Provide limits and timeouts (250 MiB upload, 300-second clip, two reserved jobs, 1,200-second stage timeout, 1,800-second retention).
+	\item Provide model weight paths, interpreter paths, the device (\texttt{cuda:0}), input sizes and tracking thresholds.
+	\item Keep experimental features off unless explicitly enabled (\texttt{audio\_visual\_enabled}, \texttt{bark\_attribution\_enabled}, \texttt{detection\_scope}).
+	\item Support presets: the default 640/640 matching demo, a preserved high-resolution preset (1536/960 with Real-ESRGAN \cite{Wang2021}), and the bark-interval preset.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_JM1.tex}
+
+\subsection{JM2 Job Manager}
+Keeps the in-memory job registry and runs each job through its states on a single processing worker.
+
+\subsubsection{Assumptions}
+The registry lives only in memory; a server restart loses all jobs. One Uvicorn worker serves the API.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Reserve job slots and reject new uploads when both are taken.
+	\item Queue jobs and move them through queued, validating, detecting, rendering, ready and failed, with progress and counts in the public payload.
+	\item Choose the phase order for the configured detection scope (full clip or bark intervals).
+	\item Keep the rendered video when optional audio analysis fails or times out.
+	\item Handle cancellation and deletion, and set the expiry time when a job finishes.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_JM2.tex}
+
+\subsection{JM3 Worker Supervisor}
+Starts and watches the visual and audio worker processes and turns their output into job updates.
+
+\subsubsection{Assumptions}
+The visual worker uses its own CUDA Python environment. The audio worker and the TensorFlow Lite child use their own CPU environments. FFmpeg and FFprobe are bundled with the backend.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Launch the visual worker with explicit command-line arguments and read its JSON progress lines.
+	\item Launch the audio worker with a minimal environment and read its size-limited JSON result file.
+	\item Apply the stage timeout and stop the whole process tree on timeout or cancellation.
+	\item Forward status, progress, statistics and errors to JM2.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_JM3.tex}
+
+\subsection{JM4 Job Storage \& Retention}
+Owns the temporary job directories on disk and the files kept for download.
+
+\subsubsection{Assumptions}
+There is no database and no permanent result history. Only the server writes into a job directory, using fixed file names.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Create one directory per job under the runtime folder.
+	\item Delete intermediate files (gate, sidecar, crops) as soon as the job finishes; keep only \texttt{result.mp4} and approved exports for a ready job.
+	\item Count active readers so a file is never deleted during a download.
+	\item Remove the directory on delete, on failure cleanup, or 1,800 seconds after completion.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_JM4.tex}

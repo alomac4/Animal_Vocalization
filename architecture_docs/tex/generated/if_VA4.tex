@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {VA4 Tracker \& ID Consensus interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#22 & Breed hypotheses from VA3 Breed Classifier. In-memory per-detection records. & \pbox{3cm}{Breed label (130 classes) \\ Breed confidence or unknown} & \pbox{3cm}{N/A} \\ \hline
+    \#23 & Final tracks to VA5 Video Renderer. In-memory track table. & \pbox{3cm}{N/A} & \pbox{3cm}{Final display IDs \\ Per-frame boxes \\ Breed consensus per dog} \\ \hline
+    \#28 & Observation sidecar to AA4 Mouth-Motion Analyzer, AA6 Bark Attribution. Private sidecar bound to the source hash. & \pbox{3cm}{N/A} & \pbox{3cm}{Raw tracklets and boxes \\ Final display IDs \\ Original frame indices \\ Visual breed per dog} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

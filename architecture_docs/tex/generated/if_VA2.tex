@@ -1,0 +1,11 @@
+\begin {table}[H]
+\caption {VA2 Dog Detector interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#20 & Frame batches from VA1 Frame Decoder. Bounded prefetch queue. & \pbox{3cm}{Decoded BGR frames \\ Frame index and timestamp \\ Gate selection flag} & \pbox{3cm}{N/A} \\ \hline
+    \#21 & Dog detections to VA3 Breed Classifier. In-memory arrays. & \pbox{3cm}{N/A} & \pbox{3cm}{Dog boxes (xyxy) \\ Detection confidence \\ Dog crops} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

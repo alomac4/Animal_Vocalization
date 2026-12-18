@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {CL4 Results Viewer interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#1 & Connection profile from CL1 Connection Settings. In-app state, persisted with Expo SecureStore. & \pbox{3cm}{HTTPS base URL \\ Bearer token} & \pbox{3cm}{N/A} \\ \hline
+    \#4 & Result download to SI1 Secure Tunnel. HTTPS streamed file responses. & \pbox{3cm}{Rendered MP4 stream \\ Bark playback MP4 \\ JSONL or CSV events} & \pbox{3cm}{GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}video \\ GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}bark-playback \\ GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}audio-visual/\allowbreak{}\{format\}} \\ \hline
+    \#36 & Completed job from CL3 Job Monitor. React component state. & \pbox{3cm}{Ready job payload \\ Dog statistics \\ Bark summary} & \pbox{3cm}{N/A} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

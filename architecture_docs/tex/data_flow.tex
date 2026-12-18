@@ -1,0 +1,9 @@
+This section breaks each layer into its subsystems and defines the data that flows between them. Each numbered flow connects a source subsystem to one or more destination subsystems. Table \ref{tab:flows} lists every flow with its data elements and transport mechanism; the subsystem sections that follow repeat the flows that touch each subsystem.
+
+The processing order depends on the configured detection scope:
+\begin{itemize}
+	\item \textbf{Full clip} (default): \#2 $\rightarrow$ \#6 $\rightarrow$ \#7 $\rightarrow$ \#8 $\rightarrow$ \#9 $\rightarrow$ \#13; visual pass \#16, \#20--\#24, \#17; then the audio pass \#14, \#25, \#28--\#34, \#15, \#35; then \#18 sets the job to ready.
+	\item \textbf{Bark intervals}: after \#13, audio phase 1 (\#14, \#25, \#26, \#15 with matching off) produces the detection gate \#27; the visual pass (\#16, \#20--\#24, \#17) then runs detection only inside the padded bark ranges; finally, if matching is enabled and the clip is at most 30 seconds, audio phase 2 (\#14, \#28--\#34, \#15) runs and \#35 publishes the exports. Phase-2 matches are published only if their bark proposals equal those of phase 1.
+\end{itemize}
+
+\input{tex/generated/flow_catalog.tex}

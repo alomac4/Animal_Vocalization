@@ -1,0 +1,11 @@
+\begin {table}[H]
+\caption {VA3 Breed Classifier interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#21 & Dog detections from VA2 Dog Detector. In-memory arrays. & \pbox{3cm}{Dog boxes (xyxy) \\ Detection confidence \\ Dog crops} & \pbox{3cm}{N/A} \\ \hline
+    \#22 & Breed hypotheses to VA4 Tracker \& ID Consensus. In-memory per-detection records. & \pbox{3cm}{N/A} & \pbox{3cm}{Breed label (130 classes) \\ Breed confidence or unknown} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

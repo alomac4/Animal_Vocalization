@@ -1,0 +1,31 @@
+BARK! is a private dog-video analysis system made of two parts: an Android app and a server that runs on the owner's own Windows PC. The owner picks a video on the phone and uploads it over an encrypted private network (a Tailscale tailnet) to the PC. The PC finds every dog in the video, follows each dog through the clip with a stable on-screen ID, estimates its breed, finds the time intervals that contain barking, and, as an opt-in experiment, suggests which visible dog produced each bark. The phone gets back an MP4 with boxes and labels drawn into the frames, a list of bark times that seek the video when tapped, per-dog breed statistics, and event files in JSONL and CSV format.
+
+BARK! combines a visual pipeline (dog detection, breed recognition and tracking) with audio-visual analysis: sound event detection on the soundtrack, an audio-first ``bark-interval'' mode that runs dog detection only around barks, mouth-motion evidence from dog facial landmarks, and acoustic signatures.
+
+\subsection{Scope}
+In scope:
+\begin{itemize}
+	\item uploading and processing one video at a time from an Android phone or a local browser;
+	\item dog detection, tracking with display IDs, and breed estimation over the 130 Tsinghua Dogs breeds \cite{Zou2020};
+	\item coarse bark interval detection with clickable timestamps;
+	\item experimental, opt-in bark attribution inside one video, which abstains when evidence is weak;
+	\item a rendered MP4 and JSONL/CSV event exports;
+	\item private, authenticated access and temporary storage only.
+\end{itemize}
+Out of scope: persistent dog identities or household profiles, recognizing a dog across different videos, calibrated attribution probabilities, audio source separation, emotion or ``translation'' of barks, size, age and distance estimation (distance is disabled), running models on the phone, public internet deployment, and commercial distribution (several model and dataset licenses are noncommercial).
+
+\subsection{Key Requirements}
+\begin{enumerate}
+	\item The user shall upload one video (MP4, MOV or WebM) of at most 250 MiB and 300 seconds.
+	\item All traffic shall be private and authenticated: HTTPS on the tailnet plus a bearer token. The server shall not be exposed to the public internet.
+	\item The user shall see processing progress and be able to cancel a job.
+	\item The system shall detect and track each visible dog and give it a display ID that is stable within the clip.
+	\item The system shall estimate each dog's breed and report ``unknown'' when no reliable vote exists.
+	\item The system shall detect bark intervals and show them as timestamps that seek the video.
+	\item Bark attribution shall suggest a dog only when all evidence gates pass; otherwise the source is reported as unknown.
+	\item The system shall return an MP4 with annotations rendered into the frames, plus JSONL/CSV event exports.
+	\item Media shall be temporary: removed on request, and no later than 30 minutes after a job finishes. There is no database.
+	\item All inference shall run on the PC. The app shall contain no model weights and no token.
+	\item A failure of the optional audio analysis shall not discard the rendered video.
+	\item Each processing stage shall time out after 1,200 seconds. At most two jobs may be reserved and only one processes at a time.
+\end{enumerate}

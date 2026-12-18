@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {VA5 Video Renderer interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#17 & Visual progress records to JM3 Worker Supervisor. JSON lines on worker stdout. & \pbox{3cm}{N/A} & \pbox{3cm}{Stage and progress \\ Detection and track counts \\ Dog statistics \\ Performance timings} \\ \hline
+    \#23 & Final tracks from VA4 Tracker \& ID Consensus. In-memory track table. & \pbox{3cm}{Final display IDs \\ Per-frame boxes \\ Breed consensus per dog} & \pbox{3cm}{N/A} \\ \hline
+    \#24 & Rendered outputs to JM4 Job Storage \& Retention. Files written to the job directory. & \pbox{3cm}{N/A} & \pbox{3cm}{result.mp4 (H.264 with source audio) \\ Private observation sidecar} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

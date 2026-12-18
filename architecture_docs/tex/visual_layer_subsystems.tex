@@ -1,0 +1,85 @@
+The Visual Analysis Layer is one GPU worker process (\texttt{backend/worker.py}). Trade-off: breed is estimated on a crop of each detected dog by a second model, instead of using one detector with 130 breed classes. The full-frame dog detector is better at locating dogs, and the crop model sees more detail for breed. The cost is a second model pass per detection. Display IDs are within-clip track IDs only; they are not identities across videos.
+
+\subsection{VA1 Frame Decoder}
+Decodes the video into frames in order and marks which frames are analyzed.
+
+\subsubsection{Assumptions}
+The clip is at most 300 seconds. In bark-interval mode the gate file is valid only when its source hash and frame count match the uploaded video.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Decode every frame with a bounded prefetch queue to limit memory.
+	\item Keep original frame indices and timestamps.
+	\item Read the detection gate and mark frames outside the padded bark ranges as skipped; skipped frames still advance the tracker with empty observations.
+	\item Select no frames if the gate is missing or invalid; never fall back to full-clip detection.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_VA1.tex}
+
+\subsection{VA2 Dog Detector}
+Finds dogs in each selected frame with a fine-tuned YOLO detector \cite{Tian2025} (\texttt{dog-\allowbreak openimages-\allowbreak aug-\allowbreak best.pt}).
+
+\subsubsection{Assumptions}
+The detector runs on CUDA at input size 640 (1536 in the high-resolution preset). Its confidence is a detection score, not a calibrated probability.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Run batched detection (batch 4) with a 0.25 confidence threshold.
+	\item Output full-frame dog boxes and cut a crop for each box.
+	\item Keep the full-frame box as the dog's location; the breed model never replaces it.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_VA2.tex}
+
+\subsection{VA3 Breed Classifier}
+Estimates the breed of each dog crop with a model trained on the 130 Tsinghua Dogs breeds (\texttt{breed-full-best.pt}).
+
+\subsubsection{Assumptions}
+Mixed breeds and breeds outside the 130 classes are not modeled and can be misclassified with high confidence.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Resize crops to 640 pixels (OpenCV Lanczos up to 4x; Real-ESRGAN only in the high-resolution preset).
+	\item Run batched breed inference with a 0.25 confidence threshold.
+	\item Output a breed label and confidence, or unknown, for each detection.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_VA3.tex}
+
+\subsection{VA4 Tracker \& ID Consensus}
+Links detections across frames into tracks and assigns final display IDs and breed votes.
+
+\subsubsection{Assumptions}
+Every frame is processed in order, including frames with no detections. Dense scenes can fragment tracks, so the number of IDs is not a verified dog count.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Track with OC-SORT and a Kalman motion model; confirm a track after three hits (detection 0.25, high 0.5, new-track 0.6 thresholds).
+	\item Re-link fragments by motion and color within 6 seconds and by an appearance gallery within 15 seconds.
+	\item Drop tracks below the presence thresholds (3 seconds, or 0.5 seconds in bark-interval mode).
+	\item Take a clip-level majority of known breed votes per dog; keep unknown when there is no vote.
+	\item Write the private observation sidecar (raw tracklets, final IDs, original frame indices, visual breed) for the audio matcher.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_VA4.tex}
+
+\subsection{VA5 Video Renderer}
+Re-decodes the video and encodes the result MP4 with annotations drawn into the frames.
+
+\subsubsection{Assumptions}
+The output has a constant frame rate, so seeking in variable-frame-rate sources is best effort. Distance labels are disabled.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Draw each final dog box and display ID; in bark-interval mode draw boxes and a ``Bark'' badge only inside the unpadded bark ranges.
+	\item Suppress boxes, badges and statistics if the decoded frame count does not match the gate.
+	\item Encode H.264 through FFmpeg and mux the original audio.
+	\item Report progress, counts, dog statistics and timings to JM3.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_VA5.tex}

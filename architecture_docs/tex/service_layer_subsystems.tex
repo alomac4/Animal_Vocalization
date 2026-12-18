@@ -1,0 +1,69 @@
+The Service Interface Layer receives every request that reaches the PC. Trade-off: a private tailnet with Tailscale Serve was chosen instead of a public HTTPS endpoint. It provides a trusted certificate and network-level access control without opening router ports, at the cost of requiring Tailscale on both the phone and the PC.
+
+\subsection{SI1 Secure Tunnel}
+Tailscale Serve publishes the local server to the tailnet over HTTPS on port 8444 and forwards requests to \texttt{127.0.0.1:8002}.
+
+\subsubsection{Assumptions}
+Tailscale is installed and signed in on the PC and the phone, and the tailnet allows Serve and HTTPS. Funnel (public exposure) is never enabled.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Terminate TLS with the tailnet certificate.
+	\item Forward requests from the phone (CL2--CL4) to the local FastAPI server and return its responses.
+	\item Refuse connections from devices outside the tailnet.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_SI1.tex}
+
+\subsection{SI2 Auth \& Security}
+A FastAPI dependency and middleware that authenticate each API request and add security headers to each response.
+
+\subsubsection{Assumptions}
+The token is a long random secret stored only in the Git-ignored private configuration and on the user's devices.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Require \texttt{Authorization: Bearer} on every API endpoint and compare the token in constant time.
+	\item Add Content-Security-Policy, Referrer-Policy, Permissions-Policy and X-Frame-Options headers.
+	\item Serve the static \texttt{/ui} files; their API calls are still authenticated.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_SI2.tex}
+
+\subsection{SI3 REST API Router}
+Maps each REST endpoint to a job operation and streams result files back to the client.
+
+\subsubsection{Assumptions}
+All callers have already passed SI2. Job IDs are random and created by the server.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Report the server configuration at \texttt{GET /health} (model, detection scope, limits).
+	\item Pass uploads to SI4 and return HTTP 202 with the job record.
+	\item Return the job payload at \texttt{GET /jobs/\{id\}}; return 404 for expired or removed jobs and 409 for results that are not ready.
+	\item Stream \texttt{result.mp4}, the bark playback MP4 and JSONL/CSV exports under a reader lease, so files are not deleted while a download is in progress.
+	\item Delete jobs idempotently at \texttt{DELETE /jobs/\{id\}}.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_SI3.tex}
+
+\subsection{SI4 Upload Intake}
+Receives the upload stream, enforces the upload limits, saves the file, and submits the job.
+
+\subsubsection{Assumptions}
+Uploads are self-contained video files. Playlist URLs and remote media are never fetched.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Accept only \texttt{application/octet-stream}, \texttt{video/mp4}, \texttt{video/quicktime} and \texttt{video/webm}.
+	\item Reject bodies over 250 MiB (by header and while streaming), empty bodies, and uploads that take longer than 600 seconds.
+	\item Reserve a job slot from JM2, or return 429 with \texttt{Retry-After} when both slots are taken.
+	\item Write the stream to \texttt{input.video} under a server-chosen name and compute its SHA-256 digest.
+	\item Mark the job failed and clean up if anything goes wrong during the upload.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_SI4.tex}

@@ -1,0 +1,115 @@
+The Audio Analysis Layer is experimental and runs on the CPU in its own Python environment, with DogFLW in a separate TensorFlow Lite child process. Trade-off: attribution uses fixed, hand-set evidence gates and abstains often, instead of a trained classifier that always returns an answer. No reviewed ground-truth data is available yet to calibrate a classifier, and a wrong ``this dog barked'' is worse than ``unknown''. The gate values below are demo gates, not calibrated probabilities.
+
+\subsection{AA1 Audio \& Clock Extractor}
+Reads the audio stream and the exact timing of the source with FFprobe and FFmpeg.
+
+\subsubsection{Assumptions}
+Physical alignment between the microphone and the video is not verified. A video without audio is reported as \texttt{missing\_audio}.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Read stream timestamps, frame durations, sample counts, offsets and discontinuities; never substitute the nominal frame rate.
+	\item Decode the original PCM and a 32 kHz mono model view.
+	\item Provide the RMS energy envelope to AA4 and two-second 16 kHz bark segments to AA5.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA1.tex}
+
+\subsection{AA2 Bark Event Detector}
+Scores sound events with the frozen PANNs Cnn6 model (527 AudioSet labels) and produces bark proposals.
+
+\subsubsection{Assumptions}
+The proposals are coarse and uncalibrated. Quiet, distant or overlapping barks can be missed; no score means ``not detected'', not proof of silence.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Score one-second windows with a 0.5-second hop.
+	\item Apply a 0.3 threshold to the dog, cat and bird categories; take bark intervals from the Bark class only.
+	\item Report ready, no bark, missing audio or unavailable; cap public events at 128.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA2.tex}
+
+\subsection{AA3 Detection Gate Builder}
+Converts bark intervals into the private frame-selection gate used in bark-interval mode.
+
+\subsubsection{Assumptions}
+Used only when \texttt{detection\_scope} is \texttt{bark\_intervals}. The source hash and clocks have been checked.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Map each bark interval to original presentation spans, including variable-frame-rate sources and barks shorter than one frame.
+	\item Add 1.0 second of padding (allowed range 0.5--5 seconds) for detection and tracking context.
+	\item Record the unpadded ranges where boxes may be drawn, plus the source hash and frame count.
+	\item Write an ``unavailable'' gate, which selects no frames, when bark proposals fail.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA3.tex}
+
+\subsection{AA4 Mouth-Motion Analyzer}
+Measures whether a visible dog's mouth moves in time with each bark.
+
+\subsubsection{Assumptions}
+Predicted landmarks do not prove that the mouth is visible or that the dog caused the sound. Matching handles clips up to 30 seconds, 512 mouth crops and 256 MiB of crop pixels; otherwise it abstains.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Sample dog crops at about 20 Hz around each bark, using the sidecar's display IDs.
+	\item Locate the face and predict 46 landmarks with DogFLW; compute lip separation from landmarks 38 and 41, normalized by non-mouth geometry.
+	\item Compare mouth motion with the audio RMS at zero lag, and against head-motion, shuffled and $\pm$0.5-second shifted controls.
+	\item Output a mouth score, control margins, coverage and pair count per candidate dog.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA4.tex}
+
+\subsection{AA5 Acoustic Signature}
+Computes an acoustic descriptor for each bark with a frozen five-breed DogSpeak CNN.
+
+\subsubsection{Assumptions}
+The model reached about 49\% test accuracy on its five breeds (chihuahua, German shepherd, husky, pitbull, shiba inu). Its features are exploratory and are not a trained dog-identity encoder.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Build a centered, padded two-second 16 kHz log-mel input for each bark.
+	\item Output a normalized 256-dimensional signature and five breed scores.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA5.tex}
+
+\subsection{AA6 Bark Attribution}
+Decides, for each bark, whether one visible dog can be suggested as the source.
+
+\subsubsection{Assumptions}
+Breed compatibility is a hint, never individual identity. Suggestions are within one video only; nothing is enrolled permanently.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Suggest a dog by mouth motion when its score is at least 0.65, its control margin at least 0.15, its margin over other candidates at least 0.10, coverage at least 0.5, and there are at least 6 motion pairs.
+	\item Seed a within-job signature bank only from mouth-motion matches, ignoring exact duplicate waveforms and overlapping audio.
+	\item Allow a signature fallback only with at least 2 anchors, cosine similarity at least 0.98 with a 0.02 margin, breed compatibility at least 0.5 (supported mass at least 0.2), and at least 3 visible frames.
+	\item Never let a signature match update its own bank; abstain on conflicts or ambiguity and record the reason.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA6.tex}
+
+\subsection{AA7 Result Publisher}
+Validates the audio results and writes the files that clients may download.
+
+\subsubsection{Assumptions}
+Only allow-listed fields leave the server. Private sidecars and crops are never exported.
+
+\subsubsection{Responsibilities}
+\begin{itemize}
+	\item Recheck the source hash, clocks, visual run and display-ID bindings before publishing.
+	\item Write the JSONL and CSV event exports and, when needed, the integrity-checked bark playback MP4.
+	\item Return a size-limited JSON result (bark status, intervals, suggestions, abstentions) to JM3.
+\end{itemize}
+
+\subsubsection{Subsystem Interfaces}
+\input{tex/generated/if_AA7.tex}

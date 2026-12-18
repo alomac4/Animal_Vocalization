@@ -1,0 +1,45 @@
+\begin{longtable}{ | p{0.8cm} | p{2.8cm} | p{2.3cm} | p{4.8cm} | p{3.2cm} |}
+\caption{Data flow catalog} \label{tab:flows} \\
+\hline
+ID & Data flow & Source $\rightarrow$ destination & Data elements & Mechanism \\ \hline
+\endfirsthead
+\hline
+ID & Data flow & Source $\rightarrow$ destination & Data elements & Mechanism \\ \hline
+\endhead
+\#1 & Connection profile & CL1 $\rightarrow$ CL2, CL3, CL4 & HTTPS base URL; Bearer token & In-app state, persisted with Expo SecureStore \\ \hline
+\#2 & Video upload request & CL2 $\rightarrow$ SI1 & POST /\allowbreak{}jobs; Raw video bytes (MP4, MOV, WebM); Bearer token \newline \emph{Return:} HTTP 202 job record (id, status); HTTP 4xx error (413, 415, 429) & HTTPS through Tailscale Serve (port 8444), raw binary body \\ \hline
+\#3 & Status poll and cancel & CL3 $\rightarrow$ SI1 & GET /\allowbreak{}jobs/\allowbreak{}\{id\}; DELETE /\allowbreak{}jobs/\allowbreak{}\{id\} \newline \emph{Return:} Job status JSON (status, progress, counts) & HTTPS JSON polling; idempotent DELETE \\ \hline
+\#4 & Result download & CL4 $\rightarrow$ SI1 & GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}video; GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}bark-playback; GET /\allowbreak{}jobs/\allowbreak{}\{id\}/\allowbreak{}audio-visual/\allowbreak{}\{format\} \newline \emph{Return:} Rendered MP4 stream; Bark playback MP4; JSONL or CSV events & HTTPS streamed file responses \\ \hline
+\#5 & Local browser requests & CL5 $\rightarrow$ SI2 & GET /\allowbreak{}ui, /\allowbreak{}ui/\allowbreak{}app.js, /\allowbreak{}ui/\allowbreak{}styles.css; Same REST calls as the phone \newline \emph{Return:} UI HTML, CSS and JavaScript; API responses & HTTP on 127.0.0.1:8002 (same PC only) \\ \hline
+\#6 & Proxied HTTP request & SI1 $\rightarrow$ SI2 & HTTP request forwarded to 127.0.0.1:8002 \newline \emph{Return:} HTTP response & Tailscale Serve reverse proxy \\ \hline
+\#7 & Authenticated request & SI2 $\rightarrow$ SI3 & Request with verified bearer token \newline \emph{Return:} Response with security headers & FastAPI dependency and middleware \\ \hline
+\#8 & Upload stream & SI3 $\rightarrow$ SI4 & Request body chunks; Content-Type and Content-Length \newline \emph{Return:} Job record or HTTP error & ASGI request stream \\ \hline
+\#9 & Reserved job submission & SI4 $\rightarrow$ JM2 & Job ID; input.video file; Source SHA-256 digest & In-process call (JobManager.submit) \\ \hline
+\#10 & Job query and control & SI3 $\leftrightarrow$ JM2 & Job ID lookup; Delete request \newline \emph{Return:} Job payload; Ready, failed or expired state & In-process call under the manager lock \\ \hline
+\#11 & Leased result file & JM4 $\rightarrow$ SI3 & result.mp4; bark-playback.mp4; JSONL or CSV export; Reader lease release & Leased file response with reader counting \\ \hline
+\#12 & Validated settings & JM1 $\rightarrow$ JM2 & Limits and timeouts; Model weight paths; Interpreter paths; Detection scope and opt-in flags & Settings dataclass loaded from private JSON \\ \hline
+\#13 & Processing request & JM2 $\rightarrow$ JM3 & Job directory; Phase (gate, render, match); Cancel event & Thread-pool executor with one processing worker \\ \hline
+\#14 & Audio worker launch & JM3 $\rightarrow$ AA1 & Source video path; Audio configuration path; Matching flag & Isolated CPU subprocess \\ \hline
+\#15 & Bark analysis result & AA7 $\rightarrow$ JM3 & Bounded result JSON; Bark status and intervals; Matches and abstentions & Size-limited JSON result file (IPC) \\ \hline
+\#16 & Visual worker launch & JM3 $\rightarrow$ VA1 & Source video path; Detector and breed weights; Detection gate file; Tracking parameters & CUDA subprocess command-line arguments \\ \hline
+\#17 & Visual progress records & VA5 $\rightarrow$ JM3 & Stage and progress; Detection and track counts; Dog statistics; Performance timings & JSON lines on worker stdout \\ \hline
+\#18 & Status update & JM3 $\rightarrow$ JM2 & Status and progress; Error text; Audio-visual summary & JobManager.update under the lock \\ \hline
+\#19 & Job directory lifecycle & JM2 $\leftrightarrow$ JM4 & Create, expire or delete job; Retained file list \newline \emph{Return:} Reader count; Removal result & File-system operations on the job directory \\ \hline
+\#20 & Frame batches & VA1 $\rightarrow$ VA2 & Decoded BGR frames; Frame index and timestamp; Gate selection flag & Bounded prefetch queue \\ \hline
+\#21 & Dog detections & VA2 $\rightarrow$ VA3 & Dog boxes (xyxy); Detection confidence; Dog crops & In-memory arrays \\ \hline
+\#22 & Breed hypotheses & VA3 $\rightarrow$ VA4 & Breed label (130 classes); Breed confidence or unknown & In-memory per-detection records \\ \hline
+\#23 & Final tracks & VA4 $\rightarrow$ VA5 & Final display IDs; Per-frame boxes; Breed consensus per dog & In-memory track table \\ \hline
+\#24 & Rendered outputs & VA5 $\rightarrow$ JM4 & result.mp4 (H.264 with source audio); Private observation sidecar & Files written to the job directory \\ \hline
+\#25 & Model audio view & AA1 $\rightarrow$ AA2 & 32 kHz mono waveform; Source clock map & NumPy arrays from FFmpeg PCM decode \\ \hline
+\#26 & Bark proposals & AA2 $\rightarrow$ AA3 & Bark intervals (start, end); Window scores & Validated event list \\ \hline
+\#27 & Detection gate & AA3 $\rightarrow$ VA1 & Padded analysis ranges; Unpadded draw ranges; Source SHA-256 and frame count & Private gate JSON in the job directory \\ \hline
+\#28 & Observation sidecar & VA4 $\rightarrow$ AA4, AA6 & Raw tracklets and boxes; Final display IDs; Original frame indices; Visual breed per dog & Private sidecar bound to the source hash \\ \hline
+\#29 & Audio energy envelope & AA1 $\rightarrow$ AA4 & Source-clock RMS envelope; Original PCM samples & NumPy arrays \\ \hline
+\#30 & Bark audio segments & AA1 $\rightarrow$ AA5 & Two-second 16 kHz segments; Event sample bounds & NumPy arrays \\ \hline
+\#31 & Mouth-motion evidence & AA4 $\rightarrow$ AA6 & Mouth score per candidate dog; Control margins; Coverage and pair count & Per-event evidence records \\ \hline
+\#32 & Acoustic signature & AA5 $\rightarrow$ AA6 & 256-dimensional signature; Five-breed acoustic scores & Normalized feature vectors \\ \hline
+\#33 & Attribution decisions & AA6 $\rightarrow$ AA7 & Suggested dog ID or unknown; Match method; Abstention reason & Per-event decision records \\ \hline
+\#34 & Bark events & AA2 $\rightarrow$ AA7 & Category events; Bark intervals and scores & Validated event list \\ \hline
+\#35 & Approved exports & AA7 $\rightarrow$ JM4 & Events JSONL; Events CSV; bark-playback.mp4 & Approved files in the job directory \\ \hline
+\#36 & Completed job & CL3 $\rightarrow$ CL4 & Ready job payload; Dog statistics; Bark summary & React component state \\ \hline
+\end{longtable}

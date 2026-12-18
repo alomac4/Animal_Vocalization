@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {AA2 Bark Event Detector interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#25 & Model audio view from AA1 Audio \& Clock Extractor. NumPy arrays from FFmpeg PCM decode. & \pbox{3cm}{32 kHz mono waveform \\ Source clock map} & \pbox{3cm}{N/A} \\ \hline
+    \#26 & Bark proposals to AA3 Detection Gate Builder. Validated event list. & \pbox{3cm}{N/A} & \pbox{3cm}{Bark intervals (start, end) \\ Window scores} \\ \hline
+    \#34 & Bark events to AA7 Result Publisher. Validated event list. & \pbox{3cm}{N/A} & \pbox{3cm}{Category events \\ Bark intervals and scores} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

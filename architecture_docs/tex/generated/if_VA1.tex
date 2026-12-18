@@ -1,0 +1,12 @@
+\begin {table}[H]
+\caption {VA1 Frame Decoder interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#16 & Visual worker launch from JM3 Worker Supervisor. CUDA subprocess command-line arguments. & \pbox{3cm}{Source video path \\ Detector and breed weights \\ Detection gate file \\ Tracking parameters} & \pbox{3cm}{N/A} \\ \hline
+    \#20 & Frame batches to VA2 Dog Detector. Bounded prefetch queue. & \pbox{3cm}{N/A} & \pbox{3cm}{Decoded BGR frames \\ Frame index and timestamp \\ Gate selection flag} \\ \hline
+    \#27 & Detection gate from AA3 Detection Gate Builder. Private gate JSON in the job directory. & \pbox{3cm}{Padded analysis ranges \\ Unpadded draw ranges \\ Source SHA-256 and frame count} & \pbox{3cm}{N/A} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

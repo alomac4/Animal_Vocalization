@@ -1,0 +1,13 @@
+\begin {table}[H]
+\caption {AA6 Bark Attribution interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#28 & Observation sidecar from VA4 Tracker \& ID Consensus. Private sidecar bound to the source hash. & \pbox{3cm}{Raw tracklets and boxes \\ Final display IDs \\ Original frame indices \\ Visual breed per dog} & \pbox{3cm}{N/A} \\ \hline
+    \#31 & Mouth-motion evidence from AA4 Mouth-Motion Analyzer. Per-event evidence records. & \pbox{3cm}{Mouth score per candidate dog \\ Control margins \\ Coverage and pair count} & \pbox{3cm}{N/A} \\ \hline
+    \#32 & Acoustic signature from AA5 Acoustic Signature. Normalized feature vectors. & \pbox{3cm}{256-dimensional signature \\ Five-breed acoustic scores} & \pbox{3cm}{N/A} \\ \hline
+    \#33 & Attribution decisions to AA7 Result Publisher. Per-event decision records. & \pbox{3cm}{N/A} & \pbox{3cm}{Suggested dog ID or unknown \\ Match method \\ Abstention reason} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

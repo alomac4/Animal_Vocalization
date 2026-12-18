@@ -1,0 +1,15 @@
+\begin {table}[H]
+\caption {JM2 Job Manager interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#9 & Reserved job submission from SI4 Upload Intake. In-process call (JobManager.submit). & \pbox{3cm}{Job ID \\ input.video file \\ Source SHA-256 digest} & \pbox{3cm}{N/A} \\ \hline
+    \#10 & Job query and control between this subsystem and SI3 REST API Router. In-process call under the manager lock. & \pbox{3cm}{Job ID lookup \\ Delete request} & \pbox{3cm}{Job payload \\ Ready, failed or expired state} \\ \hline
+    \#12 & Validated settings from JM1 Configuration. Settings dataclass loaded from private JSON. & \pbox{3cm}{Limits and timeouts \\ Model weight paths \\ Interpreter paths \\ Detection scope and opt-in flags} & \pbox{3cm}{N/A} \\ \hline
+    \#13 & Processing request to JM3 Worker Supervisor. Thread-pool executor with one processing worker. & \pbox{3cm}{N/A} & \pbox{3cm}{Job directory \\ Phase (gate, render, match) \\ Cancel event} \\ \hline
+    \#18 & Status update from JM3 Worker Supervisor. JobManager.update under the lock. & \pbox{3cm}{Status and progress \\ Error text \\ Audio-visual summary} & \pbox{3cm}{N/A} \\ \hline
+    \#19 & Job directory lifecycle between this subsystem and JM4 Job Storage \& Retention. File-system operations on the job directory. & \pbox{3cm}{Reader count \\ Removal result} & \pbox{3cm}{Create, expire or delete job \\ Retained file list} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}

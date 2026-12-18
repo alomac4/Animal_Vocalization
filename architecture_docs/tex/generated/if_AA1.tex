@@ -1,0 +1,13 @@
+\begin {table}[H]
+\caption {AA1 Audio \& Clock Extractor interfaces}
+\begin{center}
+    \begin{tabular}{ | p{1cm} | p{6cm} | p{3cm} | p{3cm} |}
+    \hline
+    ID & Description & Inputs & Outputs \\ \hline
+    \#14 & Audio worker launch from JM3 Worker Supervisor. Isolated CPU subprocess. & \pbox{3cm}{Source video path \\ Audio configuration path \\ Matching flag} & \pbox{3cm}{N/A} \\ \hline
+    \#25 & Model audio view to AA2 Bark Event Detector. NumPy arrays from FFmpeg PCM decode. & \pbox{3cm}{N/A} & \pbox{3cm}{32 kHz mono waveform \\ Source clock map} \\ \hline
+    \#29 & Audio energy envelope to AA4 Mouth-Motion Analyzer. NumPy arrays. & \pbox{3cm}{N/A} & \pbox{3cm}{Source-clock RMS envelope \\ Original PCM samples} \\ \hline
+    \#30 & Bark audio segments to AA5 Acoustic Signature. NumPy arrays. & \pbox{3cm}{N/A} & \pbox{3cm}{Two-second 16 kHz segments \\ Event sample bounds} \\ \hline
+    \end{tabular}
+\end{center}
+\end{table}
